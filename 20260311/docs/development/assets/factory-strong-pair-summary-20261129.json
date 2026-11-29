@@ -1,0 +1,378 @@
+{
+  "date": "2026-11-29",
+  "tasks": 27,
+  "parts": 39267,
+  "runs": 54,
+  "policy_seed": 1000,
+  "scope": "exposed full factory cohort, shared caps not equal realized evaluations",
+  "nominal_area_mm2": "14446815761.40",
+  "totals": {
+    "initial_boards": 5381,
+    "initial_utilization_pct": "90.19022809035604137523703720",
+    "SINGLE": {
+      "boards": 5362,
+      "pooled_net_utilization_pct": "90.50981300899027576280315128",
+      "candidate_starts": 2143,
+      "candidate_completed": 2120,
+      "interrupted_replays": 23,
+      "total_completed": 2174,
+      "genuine_pair_proposals": 0,
+      "single_equivalent_pair_proposals": 0,
+      "improved_tasks_vs_initial": 17,
+      "stop_reasons": {
+        "search_deadline": 23,
+        "candidate_exhausted": 3,
+        "evaluation_quota": 1
+      }
+    },
+    "PAIR_RANDOM": {
+      "boards": 5363,
+      "pooled_net_utilization_pct": "90.49293629576838684321284676",
+      "candidate_starts": 2900,
+      "candidate_completed": 2877,
+      "interrupted_replays": 23,
+      "total_completed": 2931,
+      "genuine_pair_proposals": 2893,
+      "single_equivalent_pair_proposals": 7,
+      "improved_tasks_vs_initial": 17,
+      "stop_reasons": {
+        "search_deadline": 23,
+        "evaluation_quota": 4
+      }
+    },
+    "net_boards_saved_by_PAIR": -1,
+    "paired_wins_ties_losses": {
+      "wins": 2,
+      "ties": 22,
+      "losses": 3
+    },
+    "strict_win_rate_pct": "7.407407407407407407407407407",
+    "utilization_gain_percentage_points": "-0.01687671322188891959030452",
+    "wins_in_previous24_ties": 2,
+    "required_strict_wins": 22,
+    "strict_win_threshold_met": false,
+    "positive_pooled_material_gain": false,
+    "combined_target_met": false,
+    "pair_policy_applies_tasks": 26
+  },
+  "checkpoints": {
+    "12": {
+      "common_tasks": 18,
+      "task_ids": [
+        "F03",
+        "F04",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F24",
+        "F26"
+      ],
+      "SINGLE_boards": 2571,
+      "PAIR_RANDOM_boards": 2572,
+      "wins": 1,
+      "ties": 15,
+      "losses": 2,
+      "coverage_status": {
+        "SINGLE": {
+          "time_censored": 4,
+          "available": 22,
+          "evaluation_capped": 1
+        },
+        "PAIR_RANDOM": {
+          "time_censored": 8,
+          "available": 18,
+          "evaluation_capped": 1
+        }
+      },
+      "cases": [
+        {
+          "task": "F03",
+          "SINGLE_boards": 176,
+          "PAIR_RANDOM_boards": 176
+        },
+        {
+          "task": "F04",
+          "SINGLE_boards": 221,
+          "PAIR_RANDOM_boards": 221
+        },
+        {
+          "task": "F07",
+          "SINGLE_boards": 243,
+          "PAIR_RANDOM_boards": 243
+        },
+        {
+          "task": "F08",
+          "SINGLE_boards": 201,
+          "PAIR_RANDOM_boards": 201
+        },
+        {
+          "task": "F09",
+          "SINGLE_boards": 177,
+          "PAIR_RANDOM_boards": 176
+        },
+        {
+          "task": "F10",
+          "SINGLE_boards": 152,
+          "PAIR_RANDOM_boards": 152
+        },
+        {
+          "task": "F11",
+          "SINGLE_boards": 238,
+          "PAIR_RANDOM_boards": 238
+        },
+        {
+          "task": "F13",
+          "SINGLE_boards": 98,
+          "PAIR_RANDOM_boards": 98
+        },
+        {
+          "task": "F14",
+          "SINGLE_boards": 153,
+          "PAIR_RANDOM_boards": 153
+        },
+        {
+          "task": "F15",
+          "SINGLE_boards": 86,
+          "PAIR_RANDOM_boards": 86
+        },
+        {
+          "task": "F16",
+          "SINGLE_boards": 78,
+          "PAIR_RANDOM_boards": 78
+        },
+        {
+          "task": "F17",
+          "SINGLE_boards": 276,
+          "PAIR_RANDOM_boards": 277
+        },
+        {
+          "task": "F19",
+          "SINGLE_boards": 33,
+          "PAIR_RANDOM_boards": 33
+        },
+        {
+          "task": "F20",
+          "SINGLE_boards": 29,
+          "PAIR_RANDOM_boards": 29
+        },
+        {
+          "task": "F21",
+          "SINGLE_boards": 50,
+          "PAIR_RANDOM_boards": 50
+        },
+        {
+          "task": "F22",
+          "SINGLE_boards": 105,
+          "PAIR_RANDOM_boards": 105
+        },
+        {
+          "task": "F24",
+          "SINGLE_boards": 95,
+          "PAIR_RANDOM_boards": 96
+        },
+        {
+          "task": "F26",
+          "SINGLE_boards": 160,
+          "PAIR_RANDOM_boards": 160
+        }
+      ]
+    },
+    "32": {
+      "common_tasks": 13,
+      "task_ids": [
+        "F03",
+        "F09",
+        "F10",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F24",
+        "F26"
+      ],
+      "SINGLE_boards": 1391,
+      "PAIR_RANDOM_boards": 1389,
+      "wins": 2,
+      "ties": 11,
+      "losses": 0,
+      "coverage_status": {
+        "SINGLE": {
+          "time_censored": 11,
+          "available": 15,
+          "evaluation_capped": 1
+        },
+        "PAIR_RANDOM": {
+          "time_censored": 13,
+          "available": 13,
+          "evaluation_capped": 1
+        }
+      },
+      "cases": [
+        {
+          "task": "F03",
+          "SINGLE_boards": 176,
+          "PAIR_RANDOM_boards": 175
+        },
+        {
+          "task": "F09",
+          "SINGLE_boards": 176,
+          "PAIR_RANDOM_boards": 176
+        },
+        {
+          "task": "F10",
+          "SINGLE_boards": 152,
+          "PAIR_RANDOM_boards": 152
+        },
+        {
+          "task": "F13",
+          "SINGLE_boards": 98,
+          "PAIR_RANDOM_boards": 98
+        },
+        {
+          "task": "F14",
+          "SINGLE_boards": 153,
+          "PAIR_RANDOM_boards": 153
+        },
+        {
+          "task": "F15",
+          "SINGLE_boards": 86,
+          "PAIR_RANDOM_boards": 86
+        },
+        {
+          "task": "F16",
+          "SINGLE_boards": 78,
+          "PAIR_RANDOM_boards": 78
+        },
+        {
+          "task": "F19",
+          "SINGLE_boards": 33,
+          "PAIR_RANDOM_boards": 33
+        },
+        {
+          "task": "F20",
+          "SINGLE_boards": 29,
+          "PAIR_RANDOM_boards": 29
+        },
+        {
+          "task": "F21",
+          "SINGLE_boards": 50,
+          "PAIR_RANDOM_boards": 49
+        },
+        {
+          "task": "F22",
+          "SINGLE_boards": 105,
+          "PAIR_RANDOM_boards": 105
+        },
+        {
+          "task": "F24",
+          "SINGLE_boards": 95,
+          "PAIR_RANDOM_boards": 95
+        },
+        {
+          "task": "F26",
+          "SINGLE_boards": 160,
+          "PAIR_RANDOM_boards": 160
+        }
+      ]
+    },
+    "64": {
+      "common_tasks": 9,
+      "task_ids": [
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F24"
+      ],
+      "SINGLE_boards": 726,
+      "PAIR_RANDOM_boards": 725,
+      "wins": 2,
+      "ties": 6,
+      "losses": 1,
+      "coverage_status": {
+        "SINGLE": {
+          "time_censored": 15,
+          "available": 11,
+          "evaluation_capped": 1
+        },
+        "PAIR_RANDOM": {
+          "time_censored": 17,
+          "available": 9,
+          "evaluation_capped": 1
+        }
+      },
+      "cases": [
+        {
+          "task": "F13",
+          "SINGLE_boards": 98,
+          "PAIR_RANDOM_boards": 98
+        },
+        {
+          "task": "F14",
+          "SINGLE_boards": 153,
+          "PAIR_RANDOM_boards": 153
+        },
+        {
+          "task": "F15",
+          "SINGLE_boards": 85,
+          "PAIR_RANDOM_boards": 86
+        },
+        {
+          "task": "F16",
+          "SINGLE_boards": 78,
+          "PAIR_RANDOM_boards": 78
+        },
+        {
+          "task": "F19",
+          "SINGLE_boards": 33,
+          "PAIR_RANDOM_boards": 33
+        },
+        {
+          "task": "F20",
+          "SINGLE_boards": 29,
+          "PAIR_RANDOM_boards": 28
+        },
+        {
+          "task": "F21",
+          "SINGLE_boards": 50,
+          "PAIR_RANDOM_boards": 49
+        },
+        {
+          "task": "F22",
+          "SINGLE_boards": 105,
+          "PAIR_RANDOM_boards": 105
+        },
+        {
+          "task": "F24",
+          "SINGLE_boards": 95,
+          "PAIR_RANDOM_boards": 95
+        }
+      ]
+    }
+  },
+  "geometry_records_audited": 5159,
+  "common_full_sequence_receipts_matched": 58,
+  "unique_frozen_files_unchanged": 2260,
+  "F15_84_or_fewer_found": false,
+  "new_mechanism_or_global_optimality_claim": false,
+  "production_default_changed": false
+}
