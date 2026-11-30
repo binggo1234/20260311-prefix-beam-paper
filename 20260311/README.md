@@ -35,6 +35,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [原生共享前缀会话，2026-11-30](docs/development/native-prefix-session-results-20261130.md)。C++常驻接口与Python调用已实现，19项原生检查通过；F15逐候选冷/共享证书一致，尚无整单节材或可靠加速证据。
 - [前缀接入 PackingSolver 的F15三组试验，2026-11-30](docs/development/factory-prefix-packingsolver-results-20261130.md)。空前缀、短边前缀和SINGLE访问排序候选均为82张，接口可用，未观察到额外省板。
 - [F15 最空五板的 34 件，2026-11-30](docs/development/factory-f15-five-to-four-20261130.md)。四板可行性未决，完整五板解拼回为 85 张。
 - [四件组合嵌入工厂整单的对照，2026-11-30](docs/development/factory-group-embedding-20261130.md)。在相同前两件之后调整余件，连排并采用局部成功顺序时，F15 为 85 张，F24 为 96 张，两组均在第二件分板。另将组合单独封存并重排余件，整单仍分别用 85、96 张。
