@@ -35,6 +35,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [前缀接入 PackingSolver 的F15三组试验，2026-11-30](docs/development/factory-prefix-packingsolver-results-20261130.md)。空前缀、短边前缀和SINGLE访问排序候选均为82张，接口可用，未观察到额外省板。
 - [F15 最空五板的 34 件，2026-11-30](docs/development/factory-f15-five-to-four-20261130.md)。四板可行性未决，完整五板解拼回为 85 张。
 - [四件组合嵌入工厂整单的对照，2026-11-30](docs/development/factory-group-embedding-20261130.md)。在相同前两件之后调整余件，连排并采用局部成功顺序时，F15 为 85 张，F24 为 96 张，两组均在第二件分板。另将组合单独封存并重排余件，整单仍分别用 85、96 张。
 - [两个四件组合的完整能力表，2026-11-30](docs/development/factory-local-capability-results-20261130.md)：两固定目标各24排列完整、共50次完整调用；初解均2张，K1/K2/全24最低均1张。两个组合不支持“顺序无法弥补的局部落位缺口”，不换目标挽救；只说明局部排序可解，未达到整单82/93、没有K2最低板数增量或新创新。停止这次小探针，问题回到全订单分组/补全，默认代码及前缀限制未改。

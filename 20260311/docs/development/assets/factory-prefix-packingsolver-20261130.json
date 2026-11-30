@@ -1,0 +1,88 @@
+{
+  "source_parts": 624,
+  "reports": [
+    {
+      "arm": "DIRECT",
+      "initial_boards": [
+        86,
+        87
+      ],
+      "completion_calls": 1,
+      "candidates": [
+        {
+          "complete": true,
+          "boards": 82,
+          "native_s": 51.645098874985706,
+          "allocated_s": 51.6414199169958
+        }
+      ],
+      "best_boards": 82,
+      "net_util_pct": 93.90136416744778,
+      "worker_s": 52.00822512502782,
+      "parent_s": 52.07965016702656
+    },
+    {
+      "arm": "SHORT_EDGE",
+      "initial_boards": [
+        86,
+        87
+      ],
+      "completion_calls": 2,
+      "candidates": [
+        {
+          "complete": true,
+          "boards": 82,
+          "native_s": 24.824932917021215,
+          "allocated_s": 24.81971185398288
+        },
+        {
+          "complete": true,
+          "boards": 82,
+          "native_s": 26.81613270798698,
+          "allocated_s": 26.809336749953218
+        }
+      ],
+      "best_boards": 82,
+      "net_util_pct": 93.90136416744778,
+      "worker_s": 52.010924667003565,
+      "parent_s": 52.119896541989874
+    },
+    {
+      "arm": "RANKED_SINGLE",
+      "initial_boards": [
+        86,
+        87
+      ],
+      "completion_calls": 2,
+      "candidates": [
+        {
+          "complete": true,
+          "boards": 82,
+          "native_s": 24.785638667002786,
+          "allocated_s": 24.780110229505226
+        },
+        {
+          "complete": true,
+          "boards": 82,
+          "native_s": 26.77255008299835,
+          "allocated_s": 26.768079708970618
+        }
+      ],
+      "best_boards": 82,
+      "net_util_pct": 93.90136416744778,
+      "worker_s": 52.0080794999958,
+      "parent_s": 52.097203957964666
+    }
+  ],
+  "issues": [],
+  "factory_orders": 1,
+  "total_limit_s": 60,
+  "closing_reserve_s": 6,
+  "prefix_limit_in_this_probe": 1,
+  "prefix_limit_of_research": 2,
+  "unique_nonempty_prefixes": 4,
+  "prefix_selection_overlap": 0,
+  "actual_puct_selections": 0,
+  "convergence_time_recorded": false,
+  "production_solver_changed": false
+}

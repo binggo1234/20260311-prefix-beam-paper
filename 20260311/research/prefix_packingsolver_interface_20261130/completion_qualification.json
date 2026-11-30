@@ -1,0 +1,32 @@
+[
+  {
+    "case": "one_board",
+    "boards": 1,
+    "geometry": true
+  },
+  {
+    "case": "new_board",
+    "boards": 2,
+    "geometry": true
+  },
+  {
+    "case": "two_frozen",
+    "boards": 2,
+    "geometry": true
+  },
+  {
+    "case": "unused_frozen",
+    "boards": 3,
+    "geometry": true
+  },
+  {
+    "case": "empty_prefix",
+    "boards": 1,
+    "geometry": true
+  },
+  {
+    "case": "rotation",
+    "boards": 1,
+    "geometry": true
+  }
+]
