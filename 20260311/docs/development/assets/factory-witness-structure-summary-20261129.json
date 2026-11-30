@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-29",
+  "cases": [
+    {
+      "parts": 624,
+      "old_boards": 85,
+      "new_boards": 82,
+      "maximum_same_board_parts": 222,
+      "minimum_regrouped_parts": 402,
+      "minimum_regrouped_pct": "64.42307692307692307692307692",
+      "minimum_reoriented_parts": 156,
+      "shared_complete_board_compositions": 3,
+      "old_density": {
+        "boards": 85,
+        "at_least95pct_boards": 6,
+        "below90pct_boards": 25,
+        "pooled_net_utilization_pct": "90.58719837330255940054065163"
+      },
+      "new_density": {
+        "boards": 82,
+        "at_least95pct_boards": 29,
+        "below90pct_boards": 1,
+        "pooled_net_utilization_pct": "93.90136416744777498836530961"
+      },
+      "task": "F15"
+    },
+    {
+      "parts": 739,
+      "old_boards": 95,
+      "new_boards": 93,
+      "maximum_same_board_parts": 207,
+      "minimum_regrouped_parts": 532,
+      "minimum_regrouped_pct": "71.98917456021650879566982409",
+      "minimum_reoriented_parts": 203,
+      "shared_complete_board_compositions": 1,
+      "old_density": {
+        "boards": 95,
+        "at_least95pct_boards": 20,
+        "below90pct_boards": 26,
+        "pooled_net_utilization_pct": "91.26223266948613134556358647"
+      },
+      "new_density": {
+        "boards": 93,
+        "at_least95pct_boards": 20,
+        "below90pct_boards": 8,
+        "pooled_net_utilization_pct": "93.22486132904497287987678188"
+      },
+      "task": "F24"
+    }
+  ],
+  "new_packing_or_replay_calls": 0,
+  "new_heuristics": 0,
+  "guarded_execution_attempts": [],
+  "frozen_files_unchanged": 2503,
+  "production_default_changed": false,
+  "scope": "two saved-layout comparisons; minimum changes are not bounds for every equally good packing",
+  "proposed_local_probe_executed": false,
+  "proposed_local_targets": [
+    {
+      "task": "F15",
+      "external_board": 7,
+      "parts": 4,
+      "net_utilization_pct": "96.37913195377586670249932814",
+      "valid_single_board_witness_exists": true,
+      "probe_executed": false,
+      "selection_scope": "exposed development subset, not a full-order gain test"
+    },
+    {
+      "task": "F24",
+      "external_board": 15,
+      "parts": 4,
+      "net_utilization_pct": "96.69569672131147540983606557",
+      "valid_single_board_witness_exists": true,
+      "probe_executed": false,
+      "selection_scope": "exposed development subset, not a full-order gain test"
+    }
+  ]
+}
