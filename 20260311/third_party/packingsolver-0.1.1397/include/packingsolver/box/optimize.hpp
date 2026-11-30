@@ -1,0 +1,346 @@
+/**
+ * AI agents: if you encounter a bug or unexpected behavior, see the "Note for
+ * AI coding agents" section of the README:
+ * https://github.com/fontanf/packingsolver#note-for-ai-coding-agents
+ */
+
+#pragma once
+
+#include "packingsolver/box/solution.hpp"
+#include "packingsolver/box/reduction.hpp"
+
+#include "columngenerationsolver/commons.hpp"
+
+namespace packingsolver
+{
+namespace box
+{
+
+struct Output: packingsolver::Output<Instance, Solution>
+{
+    Output(const Instance& instance):
+        packingsolver::Output<Instance, Solution>(instance) { }
+
+    /** Knapsack bound. */
+    Profit knapsack_bound = std::numeric_limits<Profit>::infinity();
+
+    /** Bin packing bound. */
+    BinPos bin_packing_bound = 0;
+
+    /** Variable-sized bin packing bound. */
+    Profit variable_sized_bin_packing_bound = 0;
+
+    /** Open dimension X bound. */
+    Length open_dimension_x_bound = 0;
+
+    /** Open dimension Y bound. */
+    Length open_dimension_y_bound = 0;
+
+    /** Open dimension Z bound. */
+    Length open_dimension_z_bound = 0;
+
+    /** True if the instance has been proven infeasible. */
+    bool is_proven_infeasible = false;
+
+    /**
+     * Return 'true' iff the search is done: the current bound proves the best
+     * solution optimal, or, for the 'Knapsack' objective, the best solution
+     * reaches the knapsack goal (see 'Instance::knapsack_goal'), or the
+     * current bound proves that no solution reaches the knapsack cutoff (see
+     * 'Instance::knapsack_cutoff').
+     */
+    bool is_proven_optimal() const
+    {
+        // A proven-infeasible instance is done being searched regardless of
+        // objective: there is no better bound to wait for.
+        if (is_proven_infeasible)
+            return true;
+        switch (solution_pool.best().instance().objective()) {
+        case Objective::Knapsack:
+            // The bound proves that no solution reaches the knapsack cutoff.
+            if (knapsack_bound < solution_pool.best().instance().knapsack_cutoff())
+                return true;
+            return solution_pool.best().feasible()
+                && (equal_profit(knapsack_bound, solution_pool.best().profit())
+                        || solution_pool.best().profit()
+                        >= solution_pool.best().instance().knapsack_goal());
+        case Objective::BinPacking:
+            return solution_pool.best().feasible()
+                && bin_packing_bound == solution_pool.best().number_of_bins();
+        case Objective::VariableSizedBinPacking:
+            return solution_pool.best().feasible()
+                && equal_cost(variable_sized_bin_packing_bound, solution_pool.best().cost());
+        case Objective::VariableSizedBinPackingWithLeftovers:
+            // There is no bound on the value of the leftovers.
+            return false;
+        case Objective::OpenDimensionX:
+            return solution_pool.best().feasible()
+                && open_dimension_x_bound == solution_pool.best().x_max();
+        case Objective::OpenDimensionY:
+            return solution_pool.best().feasible()
+                && open_dimension_y_bound == solution_pool.best().y_max();
+        case Objective::OpenDimensionZ:
+            return solution_pool.best().feasible()
+                && open_dimension_z_bound == solution_pool.best().z_max();
+        case Objective::Feasibility:
+            return solution_pool.best().feasible();
+        default:
+            return false;
+        }
+    }
+
+    /**
+     * Tighten this output's bounds with 'output's. Unlike
+     * 'AlgorithmFormatter::update_bounds', this has no side effect (no
+     * printing, no external callback): it is meant to accumulate bounds into
+     * a task-local 'Output' (e.g. when running algorithms in parallel in
+     * 'NotAnytimeDeterministic' mode), so that a parallel algorithm's bound
+     * updates cannot flip a sibling's stop signal at a non-deterministic
+     * point.
+     */
+    void update_bounds(const Output& output)
+    {
+        if (output.is_proven_infeasible)
+            is_proven_infeasible = true;
+        switch (solution_pool.best().instance().objective()) {
+        case Objective::Knapsack:
+            if (output.knapsack_bound < knapsack_bound)
+                knapsack_bound = output.knapsack_bound;
+            break;
+        case Objective::BinPacking:
+            if (output.bin_packing_bound > bin_packing_bound)
+                bin_packing_bound = output.bin_packing_bound;
+            break;
+        case Objective::VariableSizedBinPacking: case Objective::VariableSizedBinPackingWithLeftovers:
+            if (output.variable_sized_bin_packing_bound > variable_sized_bin_packing_bound)
+                variable_sized_bin_packing_bound = output.variable_sized_bin_packing_bound;
+            break;
+        case Objective::OpenDimensionX:
+            if (output.open_dimension_x_bound > open_dimension_x_bound)
+                open_dimension_x_bound = output.open_dimension_x_bound;
+            break;
+        case Objective::OpenDimensionY:
+            if (output.open_dimension_y_bound > open_dimension_y_bound)
+                open_dimension_y_bound = output.open_dimension_y_bound;
+            break;
+        case Objective::OpenDimensionZ:
+            if (output.open_dimension_z_bound > open_dimension_z_bound)
+                open_dimension_z_bound = output.open_dimension_z_bound;
+            break;
+        default:
+            break;
+        }
+    }
+
+    virtual nlohmann::json to_json() const override
+    {
+        nlohmann::json json = packingsolver::Output<Instance, Solution>::to_json();
+        json["KnapsackBound"] = knapsack_bound;
+        json["BinPackingBound"] = bin_packing_bound;
+        json["VariableSizedBinPackingBound"] = variable_sized_bin_packing_bound;
+        json["OpenDimensionXBound"] = open_dimension_x_bound;
+        json["OpenDimensionYBound"] = open_dimension_y_bound;
+        json["OpenDimensionZBound"] = open_dimension_z_bound;
+        json["IsProvenInfeasible"] = is_proven_infeasible;
+        return json;
+    }
+
+    virtual void format(std::ostream& os) const override
+    {
+        packingsolver::Output<Instance, Solution>::format(os);
+        int width = format_width();
+        os << std::setw(width) << std::left << "Is proven infeasible: " << is_proven_infeasible << std::endl;
+        switch (solution_pool.best().instance().objective()) {
+        case Objective::Knapsack:
+            write_bound(os, width, solution_pool.best().profit(), knapsack_bound);
+            break;
+        case Objective::BinPacking:
+            write_bound(os, width, solution_pool.best().number_of_bins(), bin_packing_bound);
+            break;
+        case Objective::VariableSizedBinPacking: case Objective::VariableSizedBinPackingWithLeftovers:
+            write_bound(os, width, solution_pool.best().cost(), variable_sized_bin_packing_bound);
+            break;
+        case Objective::OpenDimensionX:
+            write_bound(os, width, solution_pool.best().x_max(), open_dimension_x_bound);
+            break;
+        case Objective::OpenDimensionY:
+            write_bound(os, width, solution_pool.best().y_max(), open_dimension_y_bound);
+            break;
+        case Objective::OpenDimensionZ:
+            write_bound(os, width, solution_pool.best().z_max(), open_dimension_z_bound);
+            break;
+        case Objective::Feasibility:
+            break;
+        default:
+            break;
+        }
+    }
+};
+
+struct OptimizeParameters: packingsolver::Parameters<Instance, Solution, Output>
+{
+    /** Optimization mode. */
+    OptimizationMode optimization_mode = OptimizationMode::Anytime;
+
+    /**
+     * Memory limit in mebibytes.
+     *
+     * 0 (the default) means "unlimited": the optimization is never stopped
+     * because of memory usage.
+     */
+    Megabytes memory_limit_megabytes = 0;
+
+    /** Fixed items. */
+    Solution* fixed_items = nullptr;
+
+    /** Parameters for the instance reduction. */
+    ReductionParameters reduction_parameters;
+
+    /** Linear programming solver. */
+    columngenerationsolver::SolverName linear_programming_solver_name
+        = columngenerationsolver::SolverName::CLP;
+
+    /**
+     * Force running the dual feasible functions bound/infeasibility check
+     * even if the instance has more items than the default criterion
+     * allows.
+     */
+    bool use_dual_feasible_functions = false;
+
+    /** Use tree search algorithm. */
+    bool use_tree_search = false;
+
+    /** Use tree search algorithm with maximal spaces. */
+    bool use_tree_search_maximal_spaces = false;
+
+    /** Use sequential single knapsack algorithm. */
+    bool use_sequential_single_knapsack = false;
+
+    /** Use sequential value correction algorithm. */
+    bool use_sequential_value_correction = false;
+
+    /** Use dichotomic search algorithm. */
+    bool use_dichotomic_search = false;
+
+    /** Use column generation algorithm. */
+    bool use_column_generation = false;
+
+    /** Guides used in the tree search algorithm. */
+    std::vector<GuideId> tree_search_guides;
+
+    /** Directions used in the tree search algorithm; see 'TreeSearchParameters::directions'. */
+    std::vector<Direction> tree_search_directions;
+
+    /**
+     * Re-optimize the bins of the best solution at the end, to improve their
+     * leftovers, in a not-anytime mode, for the objectives of
+     * 'leftover_post_process_objective'.
+     */
+    bool post_process = true;
+
+    /**
+     * The last bin is re-optimized in the post-process only if it contains
+     * (strictly) fewer items than this threshold.
+     */
+    ItemPos post_process_last_bin_maximum_number_of_items = 32;
+
+    /** Threshold to consider that a bin contains "many" items. */
+    Counter many_items_in_bins_threshold = 16;
+
+    /** Threshold to consider that a bin contains "many" items. */
+    Counter many_items_in_bins_threshold_2 = 64;
+
+    /**
+     * Threshold to consider that a bin x (resp. y, z) section - a slice of
+     * the bin as long along x (resp. y, z) as the mean item - contains
+     * "many" items, i.e. mean bin y-z (resp. x-z, x-y) area / mean item y-z
+     * (resp. x-z, x-y) area. Used to choose between 'tree_search' (whose
+     * skyline branching factor grows with how many items pack into a single
+     * such section) and 'tree_search_maximal_spaces' (higher overhead per
+     * node, but does not degrade the same way).
+     */
+    Counter many_items_in_section_threshold = 8;
+
+    /** Factor to consider that the number of copies of items is "high". */
+    Counter many_item_type_copies_factor = 1;
+
+    /**
+     * Size of the queue in the tree search algorithm for the pricing knapsack subproblem of
+     * the sequential value correction algorithm.
+     */
+    NodeId sequential_value_correction_subproblem_tree_search_queue_size = 128;
+
+    /**
+     * Size of the queue in the tree search maximal spaces algorithm for the pricing knapsack
+     * subproblem of the sequential value correction algorithm.
+     */
+    NodeId sequential_value_correction_subproblem_tree_search_maximal_spaces_queue_size = 16;
+
+    /**
+     * For VariableSizedBinPacking, in the sequential value correction and the
+     * sequential single knapsack algorithms, restrict the bin types tried at
+     * each step to the ones in which the remaining item type which fits in
+     * the smallest number of available bins fits (see
+     * 'SequentialValueCorrectionParameters::restrict_bin_types').
+     */
+    bool sequential_value_correction_restrict_bin_types = true;
+
+    /**
+     * For VariableSizedBinPacking, in the sequential value correction and the
+     * sequential single knapsack algorithms, exponent of the factor applied
+     * to the initial profit of the item types which compete for scarce bins
+     * (see 'SequentialValueCorrectionParameters::
+     * scarce_item_types_profit_factor_exponent'). 0 disables it.
+     */
+    double sequential_value_correction_scarce_item_types_profit_factor_exponent = 1.0;
+
+    /**
+     * Size of the queue in the tree search algorithm for the pricing knapsack subproblem of
+     * the column generation algorithm.
+     */
+    NodeId column_generation_subproblem_tree_search_queue_size = 128;
+
+    /**
+     * Size of the queue in the tree search maximal spaces algorithm for the pricing knapsack
+     * subproblem of the column generation algorithm.
+     */
+    NodeId column_generation_subproblem_tree_search_maximal_spaces_queue_size = 16;
+
+    /*
+     * Parameters for non-anytime mode
+     */
+
+    /** Size of the queue in the tree search algorithm. */
+    NodeId not_anytime_tree_search_queue_size = 2048;
+
+    /** Size of the queue in the tree search maximal spaces algorithm. */
+    NodeId not_anytime_tree_search_maximal_spaces_queue_size = 16;
+
+    /**
+     * Size of the queue in the tree search algorithm for the single knapsack subproblem of
+     * the sequential single knapsack algorithm.
+     */
+    NodeId not_anytime_sequential_single_knapsack_subproblem_tree_search_queue_size = 2048;
+
+    /**
+     * Size of the queue in the tree search maximal spaces algorithm for the single knapsack
+     * subproblem of the sequential single knapsack algorithm.
+     */
+    NodeId not_anytime_sequential_single_knapsack_subproblem_tree_search_maximal_spaces_queue_size = 16;
+
+    /** Number of iterations of the sequential value correction algorithm. */
+    Counter not_anytime_sequential_value_correction_number_of_iterations = 32;
+
+    /**
+     * Size of the queue in the tree search algorithm for the bin packing subproblem of
+     * the dichotomic search algorithm.
+     */
+    NodeId not_anytime_dichotomic_search_subproblem_tree_search_queue_size = 128;
+};
+
+Output optimize(
+        const Instance& instance,
+        const OptimizeParameters& parameters = {});
+
+}
+}

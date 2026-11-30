@@ -7,7 +7,7 @@ set(PACKINGSOLVER_BUILD_PYTHON OFF CACHE BOOL "" FORCE)
 set(PACKINGSOLVER_USE_CLP OFF CACHE BOOL "" FORCE)
 set(PACKINGSOLVER_USE_HIGHS ON CACHE BOOL "" FORCE)
 if(NOT DEFINED PACKINGSOLVER_SOURCE_DIR)
-    message(FATAL_ERROR "Pass the verified PackingSolver 0.1.1397 source directory")
+    set(PACKINGSOLVER_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../third_party/packingsolver-0.1.1397")
 endif()
 add_subdirectory("${PACKINGSOLVER_SOURCE_DIR}" packingsolver EXCLUDE_FROM_ALL)
 add_executable(prefix_session session.cpp)
@@ -17,3 +17,9 @@ enable_testing()
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 add_test(NAME native_prefix_session_checks
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_native.py" "$<TARGET_FILE:prefix_session>")
+
+add_executable(default_rectangle ../default_packingsolver_20261130/default_rectangle.cpp)
+target_link_libraries(default_rectangle PRIVATE PackingSolver::rectangle)
+
+add_test(NAME default_rectangle_checks
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../default_packingsolver_20261130/check_default.py" "$<TARGET_FILE:default_rectangle>")

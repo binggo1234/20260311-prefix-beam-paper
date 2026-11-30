@@ -1,0 +1,77 @@
+{
+  "version": "0.1.1397",
+  "unmodified_upstream_files": 331,
+  "factory_task": "F15",
+  "parts": 624,
+  "boards": 82,
+  "net_utilization_pct": "93.90136416744777498836530961",
+  "lp_backend": "Highs",
+  "algorithm_label": "SVC it 0",
+  "bin_packing_bound": 80,
+  "worker_elapsed_seconds": 54.013935042,
+  "parent_elapsed_seconds": 54.026365958,
+  "first_recorded_time_to_final_board_count": 40.880292917,
+  "events_recorded": 7,
+  "first_attempt_failed_due_to_lp_backend_mismatch": true,
+  "first_attempt_preserved": true,
+  "independent_geometry_checks_passed": true,
+  "method_innovation_claim": false,
+  "events": [
+    {
+      "algorithm_label": "",
+      "boards": 0,
+      "elapsed_seconds": 4.773559625,
+      "feasible": false,
+      "full": false,
+      "items": 0
+    },
+    {
+      "algorithm_label": "TS g 0 d Y q 1",
+      "boards": 87,
+      "elapsed_seconds": 4.894785708,
+      "feasible": true,
+      "full": true,
+      "items": 624
+    },
+    {
+      "algorithm_label": "TS g 1 d X q 1",
+      "boards": 86,
+      "elapsed_seconds": 4.912784958,
+      "feasible": true,
+      "full": true,
+      "items": 624
+    },
+    {
+      "algorithm_label": "TS g 0 d Y q 2",
+      "boards": 85,
+      "elapsed_seconds": 5.13626375,
+      "feasible": true,
+      "full": true,
+      "items": 624
+    },
+    {
+      "algorithm_label": "TS g 0 d X q 4",
+      "boards": 84,
+      "elapsed_seconds": 6.008754625,
+      "feasible": true,
+      "full": true,
+      "items": 624
+    },
+    {
+      "algorithm_label": "TS g 0 d X q 19",
+      "boards": 83,
+      "elapsed_seconds": 10.584870417,
+      "feasible": true,
+      "full": true,
+      "items": 624
+    },
+    {
+      "algorithm_label": "SVC it 0",
+      "boards": 82,
+      "elapsed_seconds": 40.880292917,
+      "feasible": true,
+      "full": true,
+      "items": 624
+    }
+  ]
+}

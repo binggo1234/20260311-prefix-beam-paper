@@ -16,3 +16,6 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+norecursedirs = ["third_party", ".*", "build", "dist", "*.egg", "_darcs", "CVS", "node_modules", "venv", "{arch}"]
