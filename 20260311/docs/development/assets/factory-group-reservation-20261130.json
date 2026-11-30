@@ -1,0 +1,28 @@
+[
+  {
+    "task": "F15",
+    "residual_parts": 620,
+    "residual_boards": 84,
+    "reserved_boards": 1,
+    "total_boards": 85,
+    "baseline_boards": 85,
+    "net_util_pct": 90.58719837330256,
+    "all_parts_checked": 624,
+    "source_boards": 3,
+    "other_pieces_on_source_boards": 7,
+    "other_envelope_area_in_trimmed_boards": 1.811406999285787
+  },
+  {
+    "task": "F24",
+    "residual_parts": 735,
+    "residual_boards": 95,
+    "reserved_boards": 1,
+    "total_boards": 96,
+    "baseline_boards": 95,
+    "net_util_pct": 90.31158441251232,
+    "all_parts_checked": 739,
+    "source_boards": 3,
+    "other_pieces_on_source_boards": 12,
+    "other_envelope_area_in_trimmed_boards": 1.8934337482569805
+  }
+]
