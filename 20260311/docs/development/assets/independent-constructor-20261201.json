@@ -1,0 +1,53 @@
+{
+  "boards": 86,
+  "meta": {
+    "initial_boards": 86,
+    "initial_completed": 3,
+    "beam_nodes": 5063,
+    "beam_complete": true,
+    "beam_interrupted": false,
+    "beam_pruned": false,
+    "beam_attempted": true,
+    "beam_boards_completed": 86,
+    "beam_items_packed": 624,
+    "initial_interrupted": false,
+    "beam_width": 8,
+    "branch_limit": 8,
+    "node_limit": 256,
+    "events": [
+      {
+        "phase": "initial",
+        "boards": 87,
+        "elapsed_s": 0.095729125
+      },
+      {
+        "phase": "initial",
+        "boards": 86,
+        "elapsed_s": 0.193838375
+      }
+    ],
+    "area_lower_bound": 80
+  },
+  "full": true,
+  "feasible": true,
+  "net_utilization_percent": 89.53385885733393,
+  "elapsed_seconds": 4.551970334,
+  "order": "F15",
+  "parts": 624,
+  "worker_wall_seconds": 4.5924882920000005,
+  "independent_geometry_audit_passed": true,
+  "known_reference_boards": 82,
+  "board_gap_to_known82": 4,
+  "own_initial_board_gain": 0,
+  "source_identity_and_dimensions_verified": true,
+  "native_solver_used": false,
+  "date": "2026-12-01",
+  "previously_exposed": true,
+  "factory_orders_tested": 1,
+  "implementation_sha256": "ef31fb47b4f57c07f12200724201fc73ac24992a2b201707175014011246f52c",
+  "input_request_sha256": "0c2bfb37a2c151f4263e05686cda4ad2abfc0cca7774f91bec4a1c98e5b021e3",
+  "total_limit_seconds": 60,
+  "closing_reserve_seconds": 6,
+  "independent_implementation": true,
+  "independent_algorithmic_novelty_established": false
+}

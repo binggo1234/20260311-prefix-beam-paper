@@ -17,6 +17,8 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Core files
 
+- `src/inrp/independent_constructor.py`
+  - independent integer MaxRects and single-board beam constructor; see [CLI/API](docs/development/independent-constructor-usage-20261201.md)
 - `src/inrp/mcts.py`
   - main implementation of `rh_mcts_ref`, `rh_mcts_beam`, `rh_mcts_prefix_beam`, and the opt-in `rh_mcts_prefix_beam_complement`
 - `src/inrp/runner.py`
@@ -35,6 +37,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [独立矩形构造核心，2026-12-01](docs/development/independent-constructor-20261201.md)。不依赖原生排样库运行，F15完整624件86张，束搜索相对自身初解未省板，尚未保持已知82张能力。
 - [单板SVC前缀原型与来源说明，2026-12-01](docs/development/single-board-prefix-svc-20261201.md)。前缀进入单板组合生成，F15同后端三组均84张，尚无板数增量，原算法来源保留。
 - [默认组合求解器接入现有前缀，2026-12-01](docs/development/default-prefix-integration-20261201.md)。新增可运行入口，单次单件/双件前缀均通过F15完整82张核验；两次分摊预算未完成的结果保留。
 - [默认组合求解器完整源码引入，2026-11-30](docs/development/default-packingsolver-import-20261130.md)。官方0.1.1397版331文件已入库，默认组合入口通过F15完整82张核验，本次最终标签为SVC it 0。
