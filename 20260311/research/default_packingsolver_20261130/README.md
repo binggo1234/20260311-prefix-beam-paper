@@ -57,3 +57,17 @@ result.json包含best_source、best_prefix、best_boards、best_placements和产
 固定占用通过defects传入，k张已有板成本1，新板成本k+1，确保少开新板优先；始终将所有前缀板计入物理板数。该转换会形成VariableSizedBinPacking实例，默认自动调度可能随板型改变。相同新增板数下的成本次级项偏好少使用已有板的剩余空间，需要在研究对照中保留该说明。
 
 [F15集成检查与预算限制](../../docs/development/default-prefix-integration-20261201.md)。单次单件、双件前缀均核验为82张；将60秒分为两次补全时，两组均未完成余件，结果完整保留。默认一次补全是本版的工程配置，尚无前缀额外省板或搜索效率增量结论。
+
+## 隔离首轮SVC
+
+```sh
+/tmp/prefix-default-build/default_rectangle instance.json new_output_prefix 60 SVC1
+```
+
+SVC1是新增的受控调用模式，仅支持单规格BinPacking且无缺陷/卸货约束。整单层只启用原生SVC，使用NotAnytimeDeterministic模式并限制一次外层迭代。单板调用继续使用原生optimize自动选择，保留普通树搜索队列上限128、最大空闲空间搜索队列上限16，以及原生引导规则和方向选择；没有新增前缀或每板展开上限。原生预处理与下界计算保留，因此该模式不是剥离所有辅助模块后的最小源码实现。
+
+从空布局求解，不接收初始证书，未完成时按full/feasible原样记录，不继承历史布局。新增输出whole_order_mode、svc_iterations_limit和两个单板队列上限。旧三参数CLI继续使用DEFAULT模式，也可显式传DEFAULT。未知模式拒绝，已有输出保护沿用原入口。
+
+check_svc_first_pass.py包含三个合成运行，核验原生SVC路径、旋转、重复需求、完整几何及非法模式/输入和覆盖保护。原有默认入口与前缀集成检查继续执行。
+
+原生预处理与适用的逐板余料后处理均保留。SVC1的整单构造只有一轮，后处理仍可能改动板内坐标而不减少板数。首次上报完整解和整个工人结束时间分别记录。[F15首轮能力检查](../../docs/development/svc-first-pass-core-20261201.md)。

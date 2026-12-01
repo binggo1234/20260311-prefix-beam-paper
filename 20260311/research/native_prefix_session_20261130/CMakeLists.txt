@@ -38,3 +38,6 @@ target_include_directories(prefix_pricing PRIVATE "${PACKINGSOLVER_SOURCE_DIR}/s
 target_link_libraries(prefix_pricing PRIVATE PackingSolver::rectangle)
 add_test(NAME prefix_pricing_checks
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../prefix_pricing_20261201/check_pricing.py" "$<TARGET_FILE:prefix_pricing>")
+
+add_test(NAME svc_first_pass_checks
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../default_packingsolver_20261130/check_svc_first_pass.py" "$<TARGET_FILE:default_rectangle>")
