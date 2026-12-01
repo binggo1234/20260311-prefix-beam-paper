@@ -37,6 +37,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [几何排序与预截断分开检验，2026-12-01](docs/development/independent-geometry-order-20261201.md)。TYPE候选固定，原排序84/95张，largest_free排序及后移截断均84/96张，无新增省板；额外评价成本与全部负结果保留。
 - [独立核心搜索预算交互，2026-12-01](docs/development/independent-search-budget-20261201.md)。束宽8/32与节点256/1024共8次执行，宽32需配套预算才能恢复完整候选，仍未优于F15的84张/F24的95张，不构成极限证明。
 - [冻结类型覆盖规则验证F24，2026-12-01](docs/development/independent-type-coverage-f24-20261201.md)。不改实现，F24从96张降至95张；与F15合计182→179张，仍比已知强参照175张多4张，尚无全27单结论。
 - [独立核心类型覆盖对照，2026-12-01](docs/development/independent-type-coverage-20261201.md)。同输入、同初解和预算上限，F15类型优先84张、面积优先86张，完整省2张；单订单结果，仍高于已知82张。

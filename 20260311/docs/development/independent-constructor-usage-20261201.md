@@ -59,3 +59,20 @@ CLI可指定`--candidate-mode area`或`--candidate-mode type`，Python接口使�
 type模式先为每个当前可放置类型选出原评分最佳动作，再按同一评分取最多branch_limit种代表。类型不足时用原排序中的其他合法动作补足，动作上限不变。类型按原始名义宽、高、允许旋转元组定义，不额外合并交换长宽的类型。该模式覆盖的是排名靠前的不同类型，不是从全订单类型中均匀抽样。
 
 meta新增candidate_mode、initial_layout_sha256、beam_root_coverage、beam_candidate_boards和best_source。初解哈希用于确认对照初解一致；每板根覆盖只描述该空板阶段，不代表整棵搜索树覆盖率。beam_candidate_boards仅在整单候选完成时有值，因上界剪枝或超时未完成时为null。最终布局仍只在严格少板时替换初解。
+
+## 几何状态排序和截断时机消融
+
+```sh
+# A: TYPE、原状态排序、提前截断
+PYTHONPATH=src python -m inrp.independent_constructor request.json new_A.json --seconds 60 --candidate-mode type --state-order area --candidate-stage pre
+# B: 只改队列几何排序
+PYTHONPATH=src python -m inrp.independent_constructor request.json new_B.json --seconds 60 --candidate-mode type --state-order largest_free --candidate-stage pre
+# C: 在B下只后移类型内部落位选择
+PYTHONPATH=src python -m inrp.independent_constructor request.json new_C.json --seconds 60 --candidate-mode type --state-order largest_free --candidate-stage post
+```
+
+Python接口增加`state_order="area"|"largest_free"`与`candidate_stage="pre"|"post"`，默认均保留旧路径。post要求candidate_mode="type"。largest_free仅在已排面积相同时优先更大的单个空闲矩形，不把重叠空闲矩形面积相加；该指标仅用于排队，不替代最优解比较目标。
+
+post沿用pre确定的类型与逐类名额，先对这些类型的其他合法落位构造子布局，再按当前队列键选择相同数量。新增meta.child_geometry_evaluations记录束搜索子布局构造次数，额外代价需与父状态展开数区分。超时仍保留完整初解。
+
+[F15/F24结果](independent-geometry-order-20261201.md)未观察到新增省板，F24几何模式退化，因此B/C保留为实验选项，不推荐取代已验证的TYPE/area/pre参照。

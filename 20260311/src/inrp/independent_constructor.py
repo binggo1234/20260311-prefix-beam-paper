@@ -207,6 +207,57 @@ def _state_key(state):
     return tuple(sorted(state.placed))
 
 
+
+def _queue_key(state, order):
+    if order == 'area':
+        return (-state.area, _state_key(state))
+    if order == 'largest_free':
+        largest = max((w*h for _, _, w, h in state.free), default=0)
+        return (-state.area, -largest, _state_key(state))
+    raise ValueError('unknown state_order')
+
+
+def _candidate_children(data, state, actions, limit, mode, order, stage, budget, stats, selected=None):
+    """Delay within-type pose truncation without changing type quotas."""
+    budget.require_open('search')
+    if selected is None:
+        if stage == 'post':
+            actions = list(actions)
+        selected = _select_actions(data, iter(actions), limit, mode)
+    if stage == 'pre':
+        # Preserve the old lazy evaluation: a complete solution can return
+        # before constructing the other selected children.
+        for action in selected:
+            budget.require_open('search')
+            child = _advance(state, action)
+            stats['child_geometry_evaluations'] += 1
+            yield action, child
+        return
+
+    def type_key(action):
+        item = data.items[action[1]]
+        return item.width, item.height, item.rotations
+
+    quotas = {}
+    for action in selected:
+        key = type_key(action)
+        quotas[key] = quotas.get(key, 0) + 1
+    groups = {key: [] for key in quotas}
+    for action in actions:
+        budget.require_open('search')
+        key = type_key(action)
+        if key not in groups:
+            continue
+        child = _advance(state, action)
+        stats['child_geometry_evaluations'] += 1
+        groups[key].append((action, child))
+    chosen = []
+    for key, quota in quotas.items():
+        chosen.extend(heapq.nsmallest(quota, groups[key],
+                      key=lambda pair: (_queue_key(pair[1], order), pair[0])))
+    yield from sorted(chosen, key=lambda pair: pair[0])
+
+
 def _greedy_order(data, order, budget):
     remaining = list(order)
     boards = []
@@ -225,7 +276,7 @@ def _greedy_order(data, order, budget):
     return boards
 
 
-def _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_limit, candidate_mode):
+def _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_limit, candidate_mode, state_order, candidate_stage):
     frontier = [_root(data)]
     best = frontier[0]
     expanded = 0
@@ -249,26 +300,27 @@ def _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_l
                     if key in types: continue
                     types.add(key)
                     yield from _item_actions(data, state, idx, budget)
-            selected = _select_actions(data, actions(), branch_limit, candidate_mode)
+            source = list(actions()) if candidate_stage == 'post' else actions()
+            selected = _select_actions(data, iter(source), branch_limit, candidate_mode)
             if not state.placed:
                 selected_types = {(data.items[a[1]].width, data.items[a[1]].height,
                                    data.items[a[1]].rotations) for a in selected}
                 stats['beam_root_coverage'].append(dict(
                     board=stats['beam_boards_completed']+1,
                     selected_actions=len(selected), selected_types=len(selected_types)))
-            for action in selected:
-                child = _advance(state, action)
+            for action, child in _candidate_children(data, state, source, branch_limit,
+                    candidate_mode, state_order, candidate_stage, budget, stats, selected=selected):
                 key = _state_key(child)
                 children[key] = child
                 if (-child.area, key) < (-best.area, _state_key(best)):
                     best = child
                 if child.area == capacity or len(child.used) == len(remaining):
                     return child
-        frontier = sorted(children.values(), key=lambda s: (-s.area, _state_key(s)))[:beam_width]
+        frontier = sorted(children.values(), key=lambda s: _queue_key(s, state_order))[:beam_width]
     return best
 
 
-def _beam_order(data, budget, stats, max_boards, beam_width, branch_limit, node_limit, candidate_mode):
+def _beam_order(data, budget, stats, max_boards, beam_width, branch_limit, node_limit, candidate_mode, state_order, candidate_stage):
     remaining = tuple(range(len(data.items)))
     boards = []
     while remaining:
@@ -276,7 +328,7 @@ def _beam_order(data, budget, stats, max_boards, beam_width, branch_limit, node_
         if len(boards) >= max_boards:
             stats['beam_pruned'] = True
             return None
-        state = _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_limit, candidate_mode)
+        state = _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_limit, candidate_mode, state_order, candidate_stage)
         if not state.placed: raise RuntimeError('beam packing made no progress')
         boards.append(state)
         remaining = tuple(i for i in remaining if i not in state.used)
@@ -296,12 +348,19 @@ def _result(data, boards, meta):
     return ConstructiveResult(len(boards), tuple(placements), dict(meta))
 
 
-def solve(data, budget, *, beam_width=8, branch_limit=8, node_limit=256, candidate_mode='area'):
+def solve(data, budget, *, beam_width=8, branch_limit=8, node_limit=256, candidate_mode='area',
+          state_order='area', candidate_stage='pre'):
     """Return only a complete, source-valid layout; keep it on search timeout."""
     budget.require_open('search')
     _validate(data)
     if candidate_mode not in ('area', 'type'):
         raise ValueError('unknown candidate_mode')
+    if state_order not in ('area', 'largest_free'):
+        raise ValueError('unknown state_order')
+    if candidate_stage not in ('pre', 'post'):
+        raise ValueError('unknown candidate_stage')
+    if candidate_stage == 'post' and candidate_mode != 'type':
+        raise ValueError('post candidate_stage requires type candidate_mode')
     if any(type(v) is not int or v <= 0 for v in (beam_width, branch_limit, node_limit)):
         raise ValueError('search limits must be positive integers')
     indices = range(len(data.items))
@@ -317,7 +376,8 @@ def solve(data, budget, *, beam_width=8, branch_limit=8, node_limit=256, candida
                 beam_attempted=False, beam_boards_completed=0, beam_items_packed=0,
                 initial_interrupted=False, beam_width=beam_width, branch_limit=branch_limit,
                 node_limit=node_limit, events=[], candidate_mode=candidate_mode,
-                beam_root_coverage=[], beam_candidate_boards=None, best_source='initial')
+                beam_root_coverage=[], beam_candidate_boards=None, best_source='initial',
+                state_order=state_order, candidate_stage=candidate_stage, child_geometry_evaluations=0)
     best = None
     for order in orders:
         try: candidate = _greedy_order(data, order, budget)
@@ -338,7 +398,7 @@ def solve(data, budget, *, beam_width=8, branch_limit=8, node_limit=256, candida
     if len(best) > meta['area_lower_bound'] and not budget.expired(phase='search'):
         meta['beam_attempted'] = True
         try:
-            candidate = _beam_order(data,budget,meta,len(best),beam_width,branch_limit,node_limit,candidate_mode)
+            candidate = _beam_order(data,budget,meta,len(best),beam_width,branch_limit,node_limit,candidate_mode,state_order,candidate_stage)
             meta['beam_complete'] = candidate is not None
             meta['beam_candidate_boards'] = len(candidate) if candidate is not None else None
             if candidate is not None and len(candidate) < len(best):
@@ -392,12 +452,15 @@ def main():
     parser.add_argument('output',type=Path)
     parser.add_argument('--seconds',type=float,default=60)
     parser.add_argument('--candidate-mode',choices=('area','type'),default='area')
+    parser.add_argument('--state-order',choices=('area','largest_free'),default='area')
+    parser.add_argument('--candidate-stage',choices=('pre','post'),default='pre')
     args=parser.parse_args()
     try:
         budget=TotalBudget(args.seconds,min(6,args.seconds*0.1))
         if args.output.exists(): raise ValueError('output already exists')
         data=parse_request(json.loads(args.request.read_text()))
-        result=solve(data,budget,candidate_mode=args.candidate_mode)
+        result=solve(data,budget,candidate_mode=args.candidate_mode,
+                     state_order=args.state_order,candidate_stage=args.candidate_stage)
         payload=asdict(result)
         net=sum(p.width*p.height for p in data.items)
         payload['net_utilization_percent']=100*net/(result.boards*data.width*data.height)
