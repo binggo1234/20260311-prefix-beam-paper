@@ -14,4 +14,3 @@ public:
 private:
     std::shared_ptr<Node> active_root_;
 };
-
