@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-01",
+  "order": "F15",
+  "parts": 624,
+  "previously_exposed": true,
+  "native_project": "PackingSolver",
+  "native_version": "0.1.1397",
+  "outer_svc_iterations": 1,
+  "frozen_factory_binary_sha256": "820c98f518c46e7dc17eb17904dee219d520c4895d6d19a84e7641fd8cf8130f",
+  "current_guarded_binary_sha256": "434e7bbaf48282cb01e8526fbf8f6b5a76e6728a24bc942cf883c378824c82d7",
+  "search_policy_modified": false,
+  "observation_hooks_in_generated_source_copy": true,
+  "factory_solve_calls": 2,
+  "logging_modes": [
+    "OFF",
+    "ON"
+  ],
+  "limit_seconds": 60,
+  "closing_reserve_seconds": 6,
+  "configured_limits": {
+    "tree_search": 128,
+    "maximal_spaces": 16
+  },
+  "results": [
+    {
+      "mode": "OFF",
+      "boards": 82,
+      "parts": 624,
+      "full": true,
+      "feasible": true,
+      "worker_wall_seconds": 33.953356833,
+      "final_csv_sha256": "92f6b9550b381d38362171aa73d64198cd311d7be735defc2b5c78b6585e030a",
+      "final_geometry_independently_verified": true,
+      "net_utilization_percent": 93.901364167
+    },
+    {
+      "mode": "ON",
+      "boards": 82,
+      "parts": 624,
+      "full": true,
+      "feasible": true,
+      "worker_wall_seconds": 34.987415082999995,
+      "final_csv_sha256": "92f6b9550b381d38362171aa73d64198cd311d7be735defc2b5c78b6585e030a",
+      "final_geometry_independently_verified": true,
+      "net_utilization_percent": 93.901364167
+    }
+  ],
+  "comparison": {
+    "off_boards": 82,
+    "on_boards": 82,
+    "off_on_csv_identical": true,
+    "off_csv_matches_prior_native": true,
+    "on_csv_matches_prior_native": true,
+    "original_raw_inventory_and_reduced_model_bridge_verified": true,
+    "audit_recovery_without_new_solver_calls": true,
+    "first_failed_inventory_equality_log_preserved": true
+  },
+  "patterns": 82,
+  "single_board_calls": 82,
+  "sources": [
+    {
+      "backend": "tree_search",
+      "guide": 5,
+      "direction": "X",
+      "winning_queue": 128,
+      "boards": 47,
+      "patterns": 47
+    },
+    {
+      "backend": "tree_search",
+      "guide": 4,
+      "direction": "X",
+      "winning_queue": 128,
+      "boards": 21,
+      "patterns": 21
+    },
+    {
+      "backend": "tree_search",
+      "guide": 5,
+      "direction": "Y",
+      "winning_queue": 128,
+      "boards": 9,
+      "patterns": 9
+    },
+    {
+      "backend": "tree_search",
+      "guide": 4,
+      "direction": "Y",
+      "winning_queue": 128,
+      "boards": 3,
+      "patterns": 3
+    },
+    {
+      "backend": "tree_search",
+      "guide": 5,
+      "direction": "X",
+      "winning_queue": 1,
+      "boards": 1,
+      "patterns": 1
+    },
+    {
+      "backend": "maximal_spaces",
+      "guide": null,
+      "direction": null,
+      "winning_queue": 1,
+      "boards": 1,
+      "patterns": 1
+    }
+  ],
+  "unknown_boards": 0,
+  "tree_search_total_boards": 81,
+  "maximal_spaces_total_boards": 1,
+  "guide5_boards": 57,
+  "guide4_boards": 24,
+  "direction_X_boards": 69,
+  "direction_Y_boards": 12,
+  "winning_queue128_boards": 80,
+  "winning_queue1_boards": 2,
+  "first_pass_profits_equal_internal_area_power_1_1": true,
+  "original_embedding": {
+    "original_coordinate_geometry_verified": true,
+    "final_board_type_groups_match": true,
+    "no_removed_types_and_per_id_copies_verified": true,
+    "dimension_changed_types": 29,
+    "orientation_restricted_types": 107
+  },
+  "terminal_maximal_spaces_board_one_based": 82,
+  "tree_queue1_board_one_based": 33,
+  "construction_geometry_and_inventory_verified": true,
+  "labels_are_inherited_provenance_not_causal_attribution": true,
+  "queue_label_not_proof_of_required_budget": true,
+  "recovery": "original input equality audit failed after both solves; recovered offline using verified no-deletion reduction mapping; no solver rerun",
+  "later_guard_changes": "after frozen factory runs, strengthened CLI/build/path/audit checks only; observation hooks unchanged; final guarded build tested on synthetic cases",
+  "customer_dimensions_coordinates_and_type_mapping_published": false
+}
