@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation
+import hashlib
 import heapq
 import json
 from pathlib import Path
@@ -164,6 +165,38 @@ def _item_actions(data, state, idx, budget):
                 yield ((-w*h,) + fit, idx, x, y, w, h, angle)
 
 
+
+def _select_actions(data, actions, limit, mode):
+    """Keep the old ranking; optionally allocate the first slots by type."""
+    if mode == 'area':
+        return heapq.nsmallest(limit, actions)
+    if mode != 'type':
+        raise ValueError('unknown candidate_mode')
+    best_by_type = {}
+
+    def track():
+        for action in actions:
+            item = data.items[action[1]]
+            key = (item.width, item.height, item.rotations)
+            previous = best_by_type.get(key)
+            if previous is None or action < previous:
+                best_by_type[key] = action
+            yield action
+
+    # One pass obtains both the per-type representatives and the old top K.
+    # The latter fills unused slots when fewer than K types can be placed.
+    top = heapq.nsmallest(limit, track())
+    chosen = heapq.nsmallest(limit, best_by_type.values())
+    selected = set(chosen)
+    for action in top:
+        if len(chosen) >= limit:
+            break
+        if action not in selected:
+            chosen.append(action)
+            selected.add(action)
+    return sorted(chosen)
+
+
 def _advance(state, action):
     _, idx, x, y, w, h, angle = action
     return _State(_free_after(state.free, (x,y,w,h)),
@@ -192,7 +225,7 @@ def _greedy_order(data, order, budget):
     return boards
 
 
-def _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_limit):
+def _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_limit, candidate_mode):
     frontier = [_root(data)]
     best = frontier[0]
     expanded = 0
@@ -216,7 +249,14 @@ def _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_l
                     if key in types: continue
                     types.add(key)
                     yield from _item_actions(data, state, idx, budget)
-            for action in heapq.nsmallest(branch_limit, actions()):
+            selected = _select_actions(data, actions(), branch_limit, candidate_mode)
+            if not state.placed:
+                selected_types = {(data.items[a[1]].width, data.items[a[1]].height,
+                                   data.items[a[1]].rotations) for a in selected}
+                stats['beam_root_coverage'].append(dict(
+                    board=stats['beam_boards_completed']+1,
+                    selected_actions=len(selected), selected_types=len(selected_types)))
+            for action in selected:
                 child = _advance(state, action)
                 key = _state_key(child)
                 children[key] = child
@@ -228,7 +268,7 @@ def _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_l
     return best
 
 
-def _beam_order(data, budget, stats, max_boards, beam_width, branch_limit, node_limit):
+def _beam_order(data, budget, stats, max_boards, beam_width, branch_limit, node_limit, candidate_mode):
     remaining = tuple(range(len(data.items)))
     boards = []
     while remaining:
@@ -236,7 +276,7 @@ def _beam_order(data, budget, stats, max_boards, beam_width, branch_limit, node_
         if len(boards) >= max_boards:
             stats['beam_pruned'] = True
             return None
-        state = _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_limit)
+        state = _beam_board(data, remaining, budget, stats, beam_width, branch_limit, node_limit, candidate_mode)
         if not state.placed: raise RuntimeError('beam packing made no progress')
         boards.append(state)
         remaining = tuple(i for i in remaining if i not in state.used)
@@ -256,10 +296,12 @@ def _result(data, boards, meta):
     return ConstructiveResult(len(boards), tuple(placements), dict(meta))
 
 
-def solve(data, budget, *, beam_width=8, branch_limit=8, node_limit=256):
+def solve(data, budget, *, beam_width=8, branch_limit=8, node_limit=256, candidate_mode='area'):
     """Return only a complete, source-valid layout; keep it on search timeout."""
     budget.require_open('search')
     _validate(data)
+    if candidate_mode not in ('area', 'type'):
+        raise ValueError('unknown candidate_mode')
     if any(type(v) is not int or v <= 0 for v in (beam_width, branch_limit, node_limit)):
         raise ValueError('search limits must be positive integers')
     indices = range(len(data.items))
@@ -274,7 +316,8 @@ def solve(data, budget, *, beam_width=8, branch_limit=8, node_limit=256):
                 beam_complete=False, beam_interrupted=False, beam_pruned=False,
                 beam_attempted=False, beam_boards_completed=0, beam_items_packed=0,
                 initial_interrupted=False, beam_width=beam_width, branch_limit=branch_limit,
-                node_limit=node_limit, events=[])
+                node_limit=node_limit, events=[], candidate_mode=candidate_mode,
+                beam_root_coverage=[], beam_candidate_boards=None, best_source='initial')
     best = None
     for order in orders:
         try: candidate = _greedy_order(data, order, budget)
@@ -287,16 +330,20 @@ def solve(data, budget, *, beam_width=8, branch_limit=8, node_limit=256):
             best = candidate
             meta['events'].append(dict(phase='initial',boards=len(best),elapsed_s=budget.elapsed_s()))
     meta['initial_boards'] = len(best)
+    initial_geometry = tuple(_state_key(board) for board in best)
+    meta['initial_layout_sha256'] = hashlib.sha256(repr(initial_geometry).encode('ascii')).hexdigest()
     area = sum((p.width+data.tool)*(p.height+data.tool) for p in data.items)
     capacity = (data.width-2*data.trim)*(data.height-2*data.trim)
     meta['area_lower_bound'] = (area+capacity-1)//capacity
     if len(best) > meta['area_lower_bound'] and not budget.expired(phase='search'):
         meta['beam_attempted'] = True
         try:
-            candidate = _beam_order(data,budget,meta,len(best),beam_width,branch_limit,node_limit)
+            candidate = _beam_order(data,budget,meta,len(best),beam_width,branch_limit,node_limit,candidate_mode)
             meta['beam_complete'] = candidate is not None
+            meta['beam_candidate_boards'] = len(candidate) if candidate is not None else None
             if candidate is not None and len(candidate) < len(best):
                 best = candidate
+                meta['best_source'] = 'beam'
                 meta['events'].append(dict(phase='beam',boards=len(best),elapsed_s=budget.elapsed_s()))
         except BudgetExpired: meta['beam_interrupted'] = True
     budget.require_open('result_validation')
@@ -344,12 +391,13 @@ def main():
     parser.add_argument('request',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('--seconds',type=float,default=60)
+    parser.add_argument('--candidate-mode',choices=('area','type'),default='area')
     args=parser.parse_args()
     try:
         budget=TotalBudget(args.seconds,min(6,args.seconds*0.1))
         if args.output.exists(): raise ValueError('output already exists')
         data=parse_request(json.loads(args.request.read_text()))
-        result=solve(data,budget)
+        result=solve(data,budget,candidate_mode=args.candidate_mode)
         payload=asdict(result)
         net=sum(p.width*p.height for p in data.items)
         payload['net_utilization_percent']=100*net/(result.boards*data.width*data.height)

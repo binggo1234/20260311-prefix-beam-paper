@@ -3,7 +3,7 @@
 从项目根执行，不需要安装原生排样库或编译C++。
 
 ```sh
-PYTHONPATH=src python -m inrp.independent_constructor request.json new_result.json --seconds 60
+PYTHONPATH=src python -m inrp.independent_constructor request.json new_result.json --seconds 60 --candidate-mode area
 ```
 
 request.json沿用PackingRequest的名义尺寸字段，不需要导入handoff模块。
@@ -51,3 +51,11 @@ verify(instance, result)
 调用方可在读取原始输入前创建TotalBudget，随后将同一对象传入solve。新模块只依赖Python标准库和项目预算模块，不需要原有MCTS、前缀搜索、ORTools或第三方原生排样库才能运行。项目其他入口仍可能使用它们，本次没有修改项目整体依赖声明。
 
 测试：`python -m pytest tests/test_independent_constructor.py -q`。该实现属于既有MaxRects/束搜索方法的独立实现，非已验证的新算法。[F15结果与限制](independent-constructor-20261201.md)
+
+## 候选截取对照
+
+CLI可指定`--candidate-mode area`或`--candidate-mode type`，Python接口使用`solve(instance, budget, candidate_mode="type")`。默认area保留原有按面积及短边匹配排序统一截取动作的行为。
+
+type模式先为每个当前可放置类型选出原评分最佳动作，再按同一评分取最多branch_limit种代表。类型不足时用原排序中的其他合法动作补足，动作上限不变。类型按原始名义宽、高、允许旋转元组定义，不额外合并交换长宽的类型。该模式覆盖的是排名靠前的不同类型，不是从全订单类型中均匀抽样。
+
+meta新增candidate_mode、initial_layout_sha256、beam_root_coverage、beam_candidate_boards和best_source。初解哈希用于确认对照初解一致；每板根覆盖只描述该空板阶段，不代表整棵搜索树覆盖率。beam_candidate_boards仅在整单候选完成时有值，因上界剪枝或超时未完成时为null。最终布局仍只在严格少板时替换初解。

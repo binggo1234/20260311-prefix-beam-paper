@@ -37,6 +37,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [独立核心类型覆盖对照，2026-12-01](docs/development/independent-type-coverage-20261201.md)。同输入、同初解和预算上限，F15类型优先84张、面积优先86张，完整省2张；单订单结果，仍高于已知82张。
 - [独立矩形构造核心，2026-12-01](docs/development/independent-constructor-20261201.md)。不依赖原生排样库运行，F15完整624件86张，束搜索相对自身初解未省板，尚未保持已知82张能力。
 - [单板SVC前缀原型与来源说明，2026-12-01](docs/development/single-board-prefix-svc-20261201.md)。前缀进入单板组合生成，F15同后端三组均84张，尚无板数增量，原算法来源保留。
 - [默认组合求解器接入现有前缀，2026-12-01](docs/development/default-prefix-integration-20261201.md)。新增可运行入口，单次单件/双件前缀均通过F15完整82张核验；两次分摊预算未完成的结果保留。
