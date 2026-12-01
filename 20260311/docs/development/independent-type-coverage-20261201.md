@@ -51,3 +51,5 @@ F15全部624件，冻结Fleng/Fwidth输入、2440×1220mm原板、每侧5mm修�
 用户第三方文件工作区修改、许可证删除与备份保持原样，不纳入本次提交。Word主稿和既有生产求解默认入口未改。
 
 [匿名计量](assets/independent-type-coverage-20261201.json) · [CLI/API](independent-constructor-usage-20261201.md) · [独立基础版86张](independent-constructor-20261201.md)
+
+同日后续按相同实现和参数完成[F24固定对照](independent-type-coverage-f24-20261201.md)，96→95张；本篇F15试验的输入、结果和单次范围不回改。
