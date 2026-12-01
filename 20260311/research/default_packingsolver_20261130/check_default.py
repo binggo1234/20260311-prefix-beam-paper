@@ -19,6 +19,7 @@ def verify(instance, result, certificate):
         if r['TYPE'] != 'ITEM':
             continue
         bid, tid, x, y, w, h = (int(r[k]) for k in ('BIN','ID','X','Y','LX','LY'))
+        assert int(r['COPIES']) in (1, bins[bid])
         item = instance['item_types'][tid]
         assert (w,h)==(item['x'],item['y']) or (not item['oriented'] and (w,h)==(item['y'],item['x']))
         assert min(x,y)>=0 and x+w<=stock['x'] and y+h<=stock['y']

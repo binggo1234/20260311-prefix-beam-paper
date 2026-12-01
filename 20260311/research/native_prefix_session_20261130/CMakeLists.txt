@@ -26,3 +26,9 @@ add_test(NAME default_rectangle_checks
 
 add_test(NAME default_prefix_integration_checks
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../default_packingsolver_20261130/check_prefix_solver.py" "$<TARGET_FILE:default_rectangle>")
+
+add_executable(prefix_svc ../single_board_prefix_svc_20261201/prefix_svc.cpp)
+target_include_directories(prefix_svc PRIVATE "${PACKINGSOLVER_SOURCE_DIR}/src")
+target_link_libraries(prefix_svc PRIVATE PackingSolver::rectangle)
+add_test(NAME single_board_prefix_svc_checks
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../single_board_prefix_svc_20261201/check_pilot.py" "$<TARGET_FILE:prefix_svc>")

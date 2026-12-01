@@ -79,7 +79,7 @@ def audit(spec, certificate):
                 raise ValueError('invalid copies')
             patterns[bid] = (tid, copies)
         elif kind == 'ITEM':
-            if int(row['COPIES']) != 1:
+            if int(row['COPIES']) < 1:
                 raise ValueError('invalid item copies')
             items[bid].append(row)
         elif kind != 'DEFECT':
@@ -94,6 +94,8 @@ def audit(spec, certificate):
         usage[tid] += copies
         if usage[tid] > spec['bin_types'][tid]['copies']:
             raise ValueError('bin copies exceeded')
+        if any(int(row['COPIES']) not in (1, copies) for row in items[bid]):
+            raise ValueError('item copies differ from board pattern')
         for _ in range(copies):
             if tid < spec['frozen_boards']:
                 board = tid+1

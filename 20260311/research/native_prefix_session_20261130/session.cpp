@@ -1,7 +1,7 @@
 // Research session using PackingSolver 0.1.1397 and its native branching scheme.
 // Upstream algorithms remain attributed to Florian Fontan under the MIT license.
 #include "packingsolver/rectangle/instance_builder.hpp"
-#include "rectangle/tree_search.hpp"
+#include "rooted_branching.hpp"
 #include "treesearchsolver/iterative_beam_search_2.hpp"
 
 #include <chrono>
@@ -16,18 +16,6 @@ using Clock = std::chrono::steady_clock;
 using namespace packingsolver;
 using namespace packingsolver::rectangle;
 
-class PrefixBranchingScheme: public BranchingScheme
-{
-public:
-    PrefixBranchingScheme(const Instance& instance, const Parameters& parameters):
-        BranchingScheme(instance, parameters), active_root_(BranchingScheme::root()) { }
-
-    const std::shared_ptr<Node> root() const { return active_root_; }
-    void activate(const std::shared_ptr<Node>& node) { active_root_ = node; }
-
-private:
-    std::shared_ptr<Node> active_root_;
-};
 
 class PrefixSession
 {

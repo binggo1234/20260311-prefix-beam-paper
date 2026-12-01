@@ -49,3 +49,19 @@ def test_duplicate_prefix_identity_is_rejected():
 def test_exact_integer_envelope_contract(placement):
     with pytest.raises(ValueError):
         validate({1: (60, 60)}, [placement], 100, 60)
+
+
+def test_upstream_repeated_board_item_copies_are_expanded_once():
+    spec = build({3: (40, 60), 7: (40, 60)}, [], 100, 60)
+    cert = HEADER+'BIN,0,2,0,0,0,100,60,\nITEM,0,2,0,0,0,40,60,0\n'
+    result = audit(spec, cert)
+    assert result['boards'] == 2
+    assert len(result['placements']) == 2
+    assert {p['uid'] for p in result['placements']} == {3, 7}
+
+
+def test_inconsistent_item_and_board_copies_are_rejected():
+    spec = build({3: (40, 60), 7: (40, 60)}, [], 100, 60)
+    cert = HEADER+'BIN,0,2,0,0,0,100,60,\nITEM,0,3,0,0,0,40,60,0\n'
+    with pytest.raises(ValueError):
+        audit(spec, cert)

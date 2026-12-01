@@ -35,6 +35,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [单板SVC前缀原型与来源说明，2026-12-01](docs/development/single-board-prefix-svc-20261201.md)。前缀进入单板组合生成，F15同后端三组均84张，尚无板数增量，原算法来源保留。
 - [默认组合求解器接入现有前缀，2026-12-01](docs/development/default-prefix-integration-20261201.md)。新增可运行入口，单次单件/双件前缀均通过F15完整82张核验；两次分摊预算未完成的结果保留。
 - [默认组合求解器完整源码引入，2026-11-30](docs/development/default-packingsolver-import-20261130.md)。官方0.1.1397版331文件已入库，默认组合入口通过F15完整82张核验，本次最终标签为SVC it 0。
 - [原生共享前缀会话，2026-11-30](docs/development/native-prefix-session-results-20261130.md)。C++常驻接口与Python调用已实现，19项原生检查通过；F15逐候选冷/共享证书一致，尚无整单节材或可靠加速证据。

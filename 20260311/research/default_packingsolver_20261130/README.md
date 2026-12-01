@@ -8,7 +8,7 @@
 
 ```sh
 cmake -S research/native_prefix_session_20261130 -B /tmp/prefix-default-build -DCMAKE_BUILD_TYPE=Release
-cmake --build /tmp/prefix-default-build --target default_rectangle prefix_session -j 4
+cmake --build /tmp/prefix-default-build --target default_rectangle prefix_session prefix_svc -j 4
 ctest --test-dir /tmp/prefix-default-build --output-on-failure
 python research/default_packingsolver_20261130/verify_vendor.py
 ```
