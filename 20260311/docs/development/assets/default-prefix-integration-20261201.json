@@ -1,0 +1,120 @@
+{
+  "task": "F15",
+  "parts": 624,
+  "reports": [
+    {
+      "mode": "DIRECT",
+      "initial_boards": [
+        86,
+        87
+      ],
+      "native_calls": 1,
+      "best_boards": 82,
+      "best_prefix_length": 0,
+      "net_utilization_pct": 93.90136416744778,
+      "candidates": [
+        {
+          "prefix_length": 0,
+          "complete": true,
+          "boards": 82,
+          "status": "completed",
+          "native_label": "SVC it 0",
+          "allowance_s": 52.479753666
+        }
+      ],
+      "elapsed_s": 48.32887725
+    },
+    {
+      "mode": "SINGLE",
+      "initial_boards": [
+        86,
+        87
+      ],
+      "native_calls": 2,
+      "best_boards": 86,
+      "best_prefix_length": 0,
+      "net_utilization_pct": 89.53385885733393,
+      "candidates": [
+        {
+          "prefix_length": 1,
+          "complete": false,
+          "boards": null,
+          "status": "incomplete",
+          "native_label": "",
+          "allowance_s": 26.012814249999998
+        },
+        {
+          "prefix_length": 1,
+          "complete": false,
+          "boards": null,
+          "status": "incomplete",
+          "native_label": "",
+          "allowance_s": 29.062841083
+        }
+      ],
+      "elapsed_s": 50.629170792000004
+    },
+    {
+      "mode": "PAIR",
+      "initial_boards": [
+        86,
+        87
+      ],
+      "native_calls": 2,
+      "best_boards": 86,
+      "best_prefix_length": 0,
+      "net_utilization_pct": 89.53385885733393,
+      "candidates": [
+        {
+          "prefix_length": 2,
+          "complete": false,
+          "boards": null,
+          "status": "incomplete",
+          "native_label": "",
+          "allowance_s": 26.012144729
+        },
+        {
+          "prefix_length": 2,
+          "complete": false,
+          "boards": null,
+          "status": "incomplete",
+          "native_label": "",
+          "allowance_s": 29.087036417
+        }
+      ],
+      "elapsed_s": 50.639917542
+    }
+  ],
+  "verified_complete_layouts": 7,
+  "geometry_records": 4368,
+  "frozen_files_unchanged": true,
+  "actual_puct_selections": 0,
+  "issues": [],
+  "single_call_diagnostics": [
+    {
+      "mode": "SINGLE",
+      "prefix_length": 1,
+      "complete": true,
+      "candidate_boards": 82,
+      "best_boards": 82,
+      "native_label": "SVC it 0",
+      "elapsed_s": 48.3028225,
+      "purpose": "single-call integration diagnostic, outside fixed three-arm comparison"
+    },
+    {
+      "mode": "PAIR",
+      "prefix_length": 2,
+      "complete": true,
+      "candidate_boards": 82,
+      "best_boards": 82,
+      "native_label": "SVC it 0",
+      "elapsed_s": 48.306852292,
+      "purpose": "single-call integration diagnostic, outside fixed three-arm comparison"
+    }
+  ],
+  "published_default_evaluations": 1,
+  "repository_tests_passed": 547,
+  "repository_tests_skipped": 3,
+  "ctest_targets_passed": 3,
+  "upstream_files_unmodified": 331
+}

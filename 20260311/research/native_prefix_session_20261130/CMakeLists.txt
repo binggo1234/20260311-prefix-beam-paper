@@ -23,3 +23,6 @@ target_link_libraries(default_rectangle PRIVATE PackingSolver::rectangle)
 
 add_test(NAME default_rectangle_checks
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../default_packingsolver_20261130/check_default.py" "$<TARGET_FILE:default_rectangle>")
+
+add_test(NAME default_prefix_integration_checks
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../default_packingsolver_20261130/check_prefix_solver.py" "$<TARGET_FILE:default_rectangle>")
