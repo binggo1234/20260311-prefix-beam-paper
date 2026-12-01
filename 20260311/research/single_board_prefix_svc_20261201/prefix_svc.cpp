@@ -3,7 +3,7 @@
 #include "packingsolver/rectangle/instance_builder.hpp"
 #include "packingsolver/rectangle/algorithm_formatter.hpp"
 #include "algorithms/sequential_value_correction.hpp"
-#include "../native_prefix_session_20261130/rooted_branching.hpp"
+#include "../native_prefix_session_20261130/prefix_roots.hpp"
 #include "treesearchsolver/iterative_beam_search_2.hpp"
 #include <chrono>
 #include <cmath>
@@ -64,26 +64,10 @@ int main(int argc, char** argv)
             config.direction = Direction::X;
             config.guide_id = 4;
             PrefixBranchingScheme branching(subproblem, config);
-            using Node = PrefixBranchingScheme::Node;
-            std::vector<std::shared_ptr<Node>> roots = {branching.root()};
-            long preparation_expansions = 0;
             int depth = mode == "DIRECT"? 0: mode == "SINGLE"? 1: 2;
-            for (int level = 0; level < depth; ++level) {
-                std::vector<std::shared_ptr<Node>> next;
-                for (const auto& root: roots) {
-                    auto children = branching.children(root);
-                    ++preparation_expansions;
-                    if (children.empty())
-                        next.push_back(root);
-                    else
-                        next.insert(next.end(), children.begin(), children.end());
-                }
-                std::stable_sort(next.begin(), next.end(),
-                        [&](const std::shared_ptr<Node>& a, const std::shared_ptr<Node>& b) { return branching(a, b); });
-                if (next.size() > 2)
-                    next.resize(2);
-                roots = std::move(next);
-            }
+            auto selection = guided_prefix_roots(branching, depth);
+            const auto& roots = selection.roots;
+            long preparation_expansions = selection.preparation_expansions;
             SolutionPool<Instance, Solution> pool(subproblem, 1);
             Json evaluations = Json::array();
             long board_nodes = 0;

@@ -8,7 +8,7 @@
 
 ```sh
 cmake -S . -B build -DPACKINGSOLVER_SOURCE_DIR=/absolute/path/packingsolver-0.1.1397 -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target prefix_session default_rectangle prefix_svc -j 4
+cmake --build build --target prefix_session default_rectangle prefix_svc prefix_pricing -j 4
 ctest --test-dir build --output-on-failure
 ```
 

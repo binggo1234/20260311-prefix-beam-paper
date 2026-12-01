@@ -32,3 +32,9 @@ target_include_directories(prefix_svc PRIVATE "${PACKINGSOLVER_SOURCE_DIR}/src")
 target_link_libraries(prefix_svc PRIVATE PackingSolver::rectangle)
 add_test(NAME single_board_prefix_svc_checks
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../single_board_prefix_svc_20261201/check_pilot.py" "$<TARGET_FILE:prefix_svc>")
+
+add_executable(prefix_pricing ../prefix_pricing_20261201/prefix_pricing.cpp)
+target_include_directories(prefix_pricing PRIVATE "${PACKINGSOLVER_SOURCE_DIR}/src")
+target_link_libraries(prefix_pricing PRIVATE PackingSolver::rectangle)
+add_test(NAME prefix_pricing_checks
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../prefix_pricing_20261201/check_pricing.py" "$<TARGET_FILE:prefix_pricing>")

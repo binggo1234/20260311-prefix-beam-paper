@@ -12,7 +12,7 @@
 
 ```sh
 cmake -S research/native_prefix_session_20261130 -B /tmp/prefix-default-build -DCMAKE_BUILD_TYPE=Release
-cmake --build /tmp/prefix-default-build --target prefix_session default_rectangle prefix_svc -j 4
+cmake --build /tmp/prefix-default-build --target prefix_session default_rectangle prefix_svc prefix_pricing -j 4
 ctest --test-dir /tmp/prefix-default-build --output-on-failure
 /tmp/prefix-default-build/prefix_svc input.json new_output_prefix PAIR 256 30
 ```
