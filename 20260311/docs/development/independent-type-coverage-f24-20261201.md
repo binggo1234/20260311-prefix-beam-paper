@@ -51,3 +51,5 @@ area的搜索没有生成完整96张候选，最终96张是已核验的完整初
 本轮算法实现零改动。主仓库回归检查574项通过、3项既有可选集成跳过。用户已有第三方工作区修改、许可证删除、备份及Word主稿保持原样，不纳入提交。
 
 [匿名计量与两单汇总](assets/independent-type-coverage-f24-20261201.json) · [F15机制对照](independent-type-coverage-20261201.md) · [CLI/API](independent-constructor-usage-20261201.md)
+
+同日继续完成[搜索宽度与节点预算交互检查](independent-search-budget-20261201.md)，保留全部负结果与后续预算检查。较宽队列未进一步减少84／95张，不回改本篇类型覆盖收益。
