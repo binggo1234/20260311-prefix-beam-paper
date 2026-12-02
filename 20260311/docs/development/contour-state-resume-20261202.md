@@ -61,3 +61,5 @@ BoardCompletion表示一个合法的单板子集。all_items_placed只说明本�
 旧MaxRects/TYPE完整构造保持84/95张参照；主稿、生产代码入口、客户数据和用户第三方工作区保持。新单板状态、原始尺寸、身份映射及重放脚本留QA，GitHub只发布自有源码、测试及匿名聚合结果。
 
 [匿名结果](assets/contour-state-resume-20261202.json) · [实现](../../src/inrp/contour_constructor.py) · [接口/几何检查](../../tests/test_contour_constructor.py)
+
+后续：[固定两处差距的候选覆盖与成本优化](contour-cost-coverage-20261202.md)。保留上述原轮记录；同预算同期对照第1板改善至99.8525%，第42板不变，仍未达到两份参照。

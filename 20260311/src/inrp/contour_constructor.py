@@ -76,6 +76,7 @@ def _problem(data, request_scope, budget):
     key = hashlib.sha256(json.dumps(binding,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
     _open(budget)
     return dict(data=data, key=key, request_scope=request_scope, sizes=sizes, profits=profits,
+                items={i.part_id:i for i in data.items},
                 ids=tuple(i.part_id for i in data.items),
                 width=data.width-2*data.trim, height=data.height-2*data.trim)
 
@@ -114,6 +115,69 @@ def _derived(problem, placed, direction, budget=None):
     profit = math.fsum(problem['profits'][p.part_id] for p in placed)
     return BoardState(problem['key'],problem['request_scope'],direction,placed,
         tuple(i for i in problem['ids'] if i not in used),tuple(segments),area,profit,guide_area)
+
+
+
+class _SearchNode:
+    """Internal geometry with remaining IDs materialized only on expansion/export."""
+    __slots__ = ('data_key','request_scope','direction','placed','contour','area',
+                 'profit','guide_area','_base_remaining','_removed','_remaining')
+
+    def __init__(self,parent,piece,contour,area,profit,guide_area):
+        self.data_key = parent.data_key
+        self.request_scope = parent.request_scope
+        self.direction = parent.direction
+        self.placed = parent.placed+(piece,)
+        self.contour = contour
+        self.area = area
+        self.profit = profit
+        self.guide_area = guide_area
+        self._base_remaining = parent.remaining
+        self._removed = piece.part_id
+        self._remaining = None
+
+    @property
+    def remaining(self):
+        if self._remaining is None:
+            self._remaining = tuple(uid for uid in self._base_remaining if uid != self._removed)
+        return self._remaining
+
+
+def _as_state(node):
+    if isinstance(node,BoardState):
+        return node
+    return BoardState(node.data_key,node.request_scope,node.direction,node.placed,
+                      node.remaining,node.contour,node.area,node.profit,node.guide_area)
+
+
+def _advance(problem,parent,piece,budget=None,*,floor=None,profit_terms=None):
+    _open(budget)
+    w,h = problem['sizes'][piece.part_id,piece.angle]
+    x,y = piece.x,piece.y
+    if parent.direction == 'Y':
+        x,y,w,h = y,x,h,w
+    end = y+h
+    segments = []
+    for a,b,right in parent.contour:
+        _open(budget)
+        cuts = [a]
+        if a < y < b:cuts.append(y)
+        if a < end < b:cuts.append(end)
+        cuts.append(b)
+        for start,stop in zip(cuts,cuts[1:]):
+            edge = max(right,x+w) if start < end and y < stop else right
+            if segments and segments[-1][2] == edge:
+                segments[-1] = (segments[-1][0],stop,edge)
+            else:
+                segments.append((start,stop,edge))
+    if floor is None:
+        floor = max((p.x if parent.direction=='X' else p.y for p in parent.placed),default=0)
+    floor = max(floor,x)
+    guide_area = sum(max(floor,right)*(b-a) for a,b,right in segments)
+    if profit_terms is None:
+        profit_terms = tuple(problem['profits'][p.part_id] for p in parent.placed)
+    profit = math.fsum(profit_terms+(problem['profits'][piece.part_id],))
+    return _SearchNode(parent,piece,tuple(segments),parent.area+w*h,profit,guide_area)
 
 
 def _make_state(problem, placements, direction, budget):
@@ -170,7 +234,7 @@ def _actions(problem, state, budget):
     boxes = tuple(_boxes(problem,state.placed,state.direction))
     width,height = ((problem['width'],problem['height']) if state.direction=='X'
                     else (problem['height'],problem['width']))
-    items = {i.part_id:i for i in problem['data'].items}
+    items = problem['items']
     types = set()
     for uid in state.remaining:
         _open(budget)
@@ -237,14 +301,16 @@ def complete_board(data, budget, *, request_scope=None, state=None, direction=No
                 for parent in frontier:
                     _open(budget)
                     meta['nodes_expanded'] += 1
+                    floor = max((p.x if direction=='X' else p.y for p in parent.placed),default=0)
+                    terms = tuple(problem['profits'][p.part_id] for p in parent.placed)
                     for piece in _actions(problem,parent,budget):
-                        child = _derived(problem,parent.placed+(piece,),direction,budget)
+                        child = _advance(problem,parent,piece,budget,floor=floor,profit_terms=terms)
                         meta['children_evaluated'] += 1
                         if _best_key(child) < _best_key(best):
                             best = child
-                        if not child.remaining:
+                        if len(child.placed) == len(problem['ids']):
                             meta['passes_completed'].append(size)
-                            return BoardCompletion(best,meta)
+                            return BoardCompletion(_as_state(best),meta)
                         children[_identity(child)] = child
                         if len(children) > 2*size:
                             keep = heapq.nsmallest(size,children.values(),key=_queue_key)
@@ -253,4 +319,4 @@ def complete_board(data, budget, *, request_scope=None, state=None, direction=No
             meta['passes_completed'].append(size)
     except BudgetExpired:
         meta['interrupted'] = True
-    return BoardCompletion(best,meta)
+    return BoardCompletion(_as_state(best),meta)

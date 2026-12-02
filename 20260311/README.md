@@ -39,6 +39,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [固定两处差距：候选覆盖与成本优化，2026-12-02](docs/development/contour-cost-coverage-20261202.md)。两份见证均可几何重放；24,717个子状态等价，固定浅层工作约2.83–2.98倍加速。同3秒早期收益比98.38%→99.85%，中段94.87%不变；均未达到参照，无整单省板或新前缀策略。649项通过、3项跳过。
 - [独立单板状态恢复接口，2026-12-02](docs/development/contour-state-resume-20261202.md)。默认无自动前缀选择，显式订单scope与共同预算，26项新检查通过；早/中重放收益98.38%/94.87%，尾部19件达到参照。尚未提供完整订单82张能力，原完整构造未改。
 - [SVC单板入口约简消融与独立实现范围，2026-12-02](docs/development/svc-inner-reduction-20261202.md)。固定外层off＋guide5，单板入口约简on/off两组均完整82张；关闭组82张采用标签全部为轮廓guide5。独立底座范围明确为轮廓状态、收益目标/队列及首轮逐板补全，暂缓复杂约简；现有独立核心未改。
 - [外层off＋仅guide5联合兼容，2026-12-02](docs/development/svc-joint-compatibility-20261202.md)。F15单次冷启动仍完整82张、净利用率93.901%，首次完整约8.462秒；原始几何、逐板参数及映射核验通过。单板内部约简/辅助搜索仍保留，没有新81张或独立核心增益。

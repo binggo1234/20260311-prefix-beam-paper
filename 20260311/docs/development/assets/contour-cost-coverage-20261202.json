@@ -1,0 +1,402 @@
+{
+  "date": "2026-12-02",
+  "baseline_commit": "681bee7b4caf808079346220cc4648f4e4ba32a1",
+  "scope": "two fixed single-board replay targets, not full-order packing",
+  "unchanged": {
+    "candidate_family": true,
+    "profit_and_guide": true,
+    "tie_breaking": true,
+    "queue_sizes": [
+      1,
+      128
+    ],
+    "automatic_prefix_selection": false
+  },
+  "coverage": [
+    {
+      "board": 1,
+      "direction": "X",
+      "known_geometry_reachable": true,
+      "profit_matches_recorded": true,
+      "geometry_and_source_valid": true,
+      "original_native_uids_matched": false
+    },
+    {
+      "board": 1,
+      "direction": "Y",
+      "known_geometry_reachable": true,
+      "profit_matches_recorded": true,
+      "geometry_and_source_valid": true,
+      "original_native_uids_matched": false
+    },
+    {
+      "board": 42,
+      "direction": "X",
+      "known_geometry_reachable": true,
+      "profit_matches_recorded": true,
+      "geometry_and_source_valid": true,
+      "original_native_uids_matched": false
+    },
+    {
+      "board": 42,
+      "direction": "Y",
+      "known_geometry_reachable": true,
+      "profit_matches_recorded": true,
+      "geometry_and_source_valid": true,
+      "original_native_uids_matched": false
+    }
+  ],
+  "coverage_limit": "Canonical interchangeable input copies reproduce geometry and profit; no proof of beam retention or global completeness.",
+  "baseline_profile": [
+    {
+      "board": 1,
+      "profile_elapsed_seconds": 0.6210904580000001,
+      "full_state_rebuild_cumulative_seconds": 0.441070285
+    },
+    {
+      "board": 42,
+      "profile_elapsed_seconds": 0.5783971670000001,
+      "full_state_rebuild_cumulative_seconds": 0.406241049
+    }
+  ],
+  "fixed_work": [
+    {
+      "board": 1,
+      "children_verified": 10943,
+      "candidate_order_and_all_fields_equal": true,
+      "per_parent_top128_equal": true,
+      "fixed160_expansion_state_and_counters_equal": true,
+      "times": {
+        "baseline": [
+          0.26816733299999995,
+          0.27164579099999986,
+          0.270172042
+        ],
+        "optimized": [
+          0.09067654199999997,
+          0.0901344999999999,
+          0.09157087499999994
+        ]
+      },
+      "baseline_median_seconds": 0.270172042,
+      "optimized_median_seconds": 0.09067654199999997,
+      "median_speed_ratio": 2.97951417247473
+    },
+    {
+      "board": 42,
+      "children_verified": 13774,
+      "candidate_order_and_all_fields_equal": true,
+      "per_parent_top128_equal": true,
+      "fixed160_expansion_state_and_counters_equal": true,
+      "times": {
+        "baseline": [
+          0.2604177500000002,
+          0.6069819999999995,
+          0.2804328329999999
+        ],
+        "optimized": [
+          0.09857783299999934,
+          0.0991389999999992,
+          0.10134029199999972
+        ]
+      },
+      "baseline_median_seconds": 0.2804328329999999,
+      "optimized_median_seconds": 0.0991389999999992,
+      "median_speed_ratio": 2.828683293154078
+    }
+  ],
+  "fixed_work_timing_protocol": "Three paired repetitions AB,BA,AB; medians include every result. Not whole-solver acceleration.",
+  "timed_protocol": {
+    "schedule": [
+      {
+        "board": 1,
+        "version": "baseline"
+      },
+      {
+        "board": 1,
+        "version": "optimized"
+      },
+      {
+        "board": 42,
+        "version": "baseline"
+      },
+      {
+        "board": 42,
+        "version": "optimized"
+      }
+    ],
+    "runs_each": 1,
+    "seconds_per_case": 3,
+    "reserve_seconds": 0.15,
+    "directions": [
+      "X",
+      "Y"
+    ],
+    "queue_sizes": [
+      1,
+      128
+    ],
+    "direction_caps": "X half remaining search time, Y remaining search time, shared parent deadline",
+    "no_tuning_or_retries": true
+  },
+  "timed_results": [
+    {
+      "board": 1,
+      "version": "baseline",
+      "reference_packed_parts": 5,
+      "independent_packed_parts": 2,
+      "profit_ratio": 0.9838056366681294,
+      "meets_recorded_reference": false,
+      "geometry_and_state_verified": true,
+      "worker_wall_seconds": 2.8521690829999997,
+      "directions": [
+        {
+          "direction": "X",
+          "nodes_expanded": 79,
+          "children_evaluated": 49210,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "node_depth_histogram": {
+            "1": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "128": {
+              "0": 1,
+              "1": 75
+            }
+          }
+        },
+        {
+          "direction": "Y",
+          "nodes_expanded": 79,
+          "children_evaluated": 49021,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "node_depth_histogram": {
+            "1": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "128": {
+              "0": 1,
+              "1": 75
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 1,
+      "version": "optimized",
+      "reference_packed_parts": 5,
+      "independent_packed_parts": 3,
+      "profit_ratio": 0.9985249068997825,
+      "meets_recorded_reference": false,
+      "geometry_and_state_verified": true,
+      "worker_wall_seconds": 2.852019791,
+      "directions": [
+        {
+          "direction": "X",
+          "nodes_expanded": 235,
+          "children_evaluated": 93351,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "node_depth_histogram": {
+            "1": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "128": {
+              "0": 1,
+              "1": 128,
+              "2": 103
+            }
+          }
+        },
+        {
+          "direction": "Y",
+          "nodes_expanded": 231,
+          "children_evaluated": 93914,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "node_depth_histogram": {
+            "1": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "128": {
+              "0": 1,
+              "1": 128,
+              "2": 99
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 42,
+      "version": "baseline",
+      "reference_packed_parts": 6,
+      "independent_packed_parts": 7,
+      "profit_ratio": 0.9486594077449712,
+      "meets_recorded_reference": false,
+      "geometry_and_state_verified": true,
+      "worker_wall_seconds": 2.8515193340000007,
+      "directions": [
+        {
+          "direction": "X",
+          "nodes_expanded": 111,
+          "children_evaluated": 58058,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "node_depth_histogram": {
+            "1": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1,
+              "4": 1,
+              "5": 1,
+              "6": 1,
+              "7": 1
+            },
+            "128": {
+              "0": 1,
+              "1": 102
+            }
+          }
+        },
+        {
+          "direction": "Y",
+          "nodes_expanded": 111,
+          "children_evaluated": 57029,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "node_depth_histogram": {
+            "1": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1,
+              "4": 1,
+              "5": 1,
+              "6": 1,
+              "7": 1,
+              "8": 1
+            },
+            "128": {
+              "0": 1,
+              "1": 101
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 42,
+      "version": "optimized",
+      "reference_packed_parts": 6,
+      "independent_packed_parts": 7,
+      "profit_ratio": 0.9486594077449712,
+      "meets_recorded_reference": false,
+      "geometry_and_state_verified": true,
+      "worker_wall_seconds": 2.8514662909999995,
+      "directions": [
+        {
+          "direction": "X",
+          "nodes_expanded": 210,
+          "children_evaluated": 104837,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "node_depth_histogram": {
+            "1": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1,
+              "4": 1,
+              "5": 1,
+              "6": 1,
+              "7": 1
+            },
+            "128": {
+              "0": 1,
+              "1": 128,
+              "2": 73
+            }
+          }
+        },
+        {
+          "direction": "Y",
+          "nodes_expanded": 218,
+          "children_evaluated": 102218,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "node_depth_histogram": {
+            "1": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1,
+              "4": 1,
+              "5": 1,
+              "6": 1,
+              "7": 1,
+              "8": 1
+            },
+            "128": {
+              "0": 1,
+              "1": 128,
+              "2": 80
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "unit_and_regression_passed": 649,
+    "skipped": 3,
+    "contour_cases_passed": 30,
+    "new_parameterized_cases": 4,
+    "review_differential_children": 2600,
+    "fixed_work_children_verified": 24717
+  },
+  "source_sha256": {
+    "baseline_sha256": "e3d29423deede723c61e8ebe7bec28741500882f63a49ecb43e425ee66054c5c",
+    "optimized_sha256": "d96695e3aaf48667d2b08e323af5346b0cf8e29540617c6ec6e9113cd8fc0258",
+    "tests_sha256": "760b9e3cf6e9bd22d57627be40a83e27a7e999b0849621f8002143381c605c0a"
+  },
+  "limitations": [
+    "Single timed run per version/target; not a stability or generalization study.",
+    "Profit ratio is not material utilization. Known reference is feasible, not certified optimal.",
+    "Both targets remain below recorded reference. Middle target profit unchanged.",
+    "No full-order experiment, no independent 82-board result, no prefix increment tested.",
+    "Cooperative budget checks; final state export can materialize remaining IDs after interruption."
+  ],
+  "existing_full_order_board_counts_unchanged": [
+    84,
+    95
+  ]
+}

@@ -136,3 +136,24 @@ def test_explicit_request_scope_required(scope):
     data=windmill()
     with pytest.raises(ValueError,match='scope'):_make_state_api(data,request_scope=scope)
     with pytest.raises(ValueError,match='scope'):_complete_api(data,TotalBudget(2,0.1),request_scope=scope)
+
+
+@pytest.mark.parametrize('direction',['X','Y'])
+@pytest.mark.parametrize('tool',[0,20])
+def test_incremental_children_equal_full_geometry_rebuild(direction,tool):
+    import inrp.contour_constructor as core
+    data=ConstructiveInstance(1200,1200,tuple(Item(str(i),'s'+str(i),500,300) for i in range(4)),trim=30,tool=tool)
+    problem=core._problem(data,'incremental-order',None)
+    state=core.make_state(data,request_scope='incremental-order',direction=direction)
+    for depth in range(4):
+        actions=list(core._actions(problem,state,None))
+        if not actions:break
+        for piece in actions:
+            node=core._advance(problem,state,piece,None)
+            actual=core._as_state(node)
+            expected=core._derived(problem,state.placed+(piece,),direction)
+            assert actual==expected
+            assert state.placed==expected.placed[:-1]
+        # Exercise multi-segment updates, both orientations and closed gaps.
+        piece=actions[len(actions)//2]
+        state=core._as_state(core._advance(problem,state,piece,None))
