@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-02",
+  "implementation": "independent single-board contour-guided edge-intersection prototype",
+  "automatic_prefix_selection": false,
+  "whole_order_solver_implemented": false,
+  "full_order_82_reproduced": false,
+  "request_scope_required": true,
+  "shared_search_budget_required": true,
+  "tests": {
+    "new_cases": 26,
+    "full_suite_passed": 645,
+    "full_suite_skipped": 3
+  },
+  "probe_version": 2,
+  "original_harness_failure_preserved": true,
+  "algorithm_changed_after_harness_failure": false,
+  "failed_v1_direction_calls": 1,
+  "completed_v2_direction_calls": 5,
+  "seconds_per_target": 3,
+  "closing_reserve_seconds": 0.15,
+  "direction_cap_rule": "half remaining search time for X; all remaining for Y; shared absolute parent deadline",
+  "queue_sizes": [
+    1,
+    128
+  ],
+  "reference_is_recorded_feasible_profit_not_proven_optimum": true,
+  "not_matching_budget_native_runtime_comparison": true,
+  "results": [
+    {
+      "board": 1,
+      "remaining_parts": 624,
+      "reference_packed_parts": 5,
+      "independent_packed_parts": 2,
+      "profit_ratio": 0.9838056366681294,
+      "meets_recorded_reference": false,
+      "all_input_items_placed": false,
+      "geometry_and_state_verified": true,
+      "worker_wall_seconds": 2.852319583
+    },
+    {
+      "board": 42,
+      "remaining_parts": 408,
+      "reference_packed_parts": 6,
+      "independent_packed_parts": 7,
+      "profit_ratio": 0.9486594077449712,
+      "meets_recorded_reference": false,
+      "all_input_items_placed": false,
+      "geometry_and_state_verified": true,
+      "worker_wall_seconds": 2.851617917
+    },
+    {
+      "board": 82,
+      "remaining_parts": 19,
+      "reference_packed_parts": 19,
+      "independent_packed_parts": 19,
+      "profit_ratio": 1.0000000000000004,
+      "meets_recorded_reference": true,
+      "all_input_items_placed": true,
+      "geometry_and_state_verified": true,
+      "worker_wall_seconds": 0.016097875000000705
+    }
+  ],
+  "direction_metrics": [
+    {
+      "board": 1,
+      "directions": [
+        {
+          "direction": "X",
+          "nodes_expanded": 78,
+          "children_evaluated": 48441,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "packed_parts": 2,
+          "all_input_items_placed": false
+        },
+        {
+          "direction": "Y",
+          "nodes_expanded": 78,
+          "children_evaluated": 48556,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "packed_parts": 2,
+          "all_input_items_placed": false
+        }
+      ]
+    },
+    {
+      "board": 42,
+      "directions": [
+        {
+          "direction": "X",
+          "nodes_expanded": 110,
+          "children_evaluated": 57154,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "packed_parts": 7,
+          "all_input_items_placed": false
+        },
+        {
+          "direction": "Y",
+          "nodes_expanded": 107,
+          "children_evaluated": 54852,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "packed_parts": 8,
+          "all_input_items_placed": false
+        }
+      ]
+    },
+    {
+      "board": 82,
+      "directions": [
+        {
+          "direction": "X",
+          "nodes_expanded": 19,
+          "children_evaluated": 285,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": false,
+          "packed_parts": 19,
+          "all_input_items_placed": true
+        }
+      ]
+    }
+  ],
+  "matched_recorded_references": 1,
+  "original_independent_order_constructor_modified": false,
+  "old_order_reference_boards": {
+    "F15": 84,
+    "F24": 95
+  },
+  "current_core_sha256": "e3d29423deede723c61e8ebe7bec28741500882f63a49ecb43e425ee66054c5c",
+  "customer_geometry_identity_and_states_published": false
+}
