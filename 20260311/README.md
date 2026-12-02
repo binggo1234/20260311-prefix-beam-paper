@@ -17,6 +17,8 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Core files
 
+- `src/inrp/contour_order.py`
+  - opt-in experimental full-order contour driver with complete-incumbent fallback; [API](docs/development/contour-order-usage-20261202.md), [all27 results](docs/development/contour-full-cohort-20261202.md)
 - `src/inrp/contour_constructor.py`
   - independent single-board contour prototype with scoped resumable geometry; [API and measured gaps](docs/development/contour-state-resume-20261202.md)
 - `src/inrp/independent_constructor.py`
@@ -39,6 +41,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [完整27单轮廓/TYPE对照，2026-12-02](docs/development/contour-full-cohort-20261202.md)。54次最终方案均核验；轮廓2胜11平14负、5381对5346张，汇总净利用率90.1902%对90.7807%。轮廓候选仅10/27齐套，其余采用初解；不提升为主方法。新增逐板驱动及9项检查，全仓658通过/3跳过，原构造与前缀未改。
 - [固定两例的遍历热点与见证存活，2026-12-02](docs/development/contour-traversal-survival-20261202.md)。两例X/Y均有见证路径通过宽128队列保留至完整深度；固定浅层约67.76%/59.27%坐标对必然无支撑。完成层诊断自然找到同收益见证，不替代原3秒结果；本轮仅诊断，算法和前缀未改。649项通过、3项跳过。
 - [固定两处差距：候选覆盖与成本优化，2026-12-02](docs/development/contour-cost-coverage-20261202.md)。两份见证均可几何重放；24,717个子状态等价，固定浅层工作约2.83–2.98倍加速。同3秒早期收益比98.38%→99.85%，中段94.87%不变；均未达到参照，无整单省板或新前缀策略。649项通过、3项跳过。
 - [独立单板状态恢复接口，2026-12-02](docs/development/contour-state-resume-20261202.md)。默认无自动前缀选择，显式订单scope与共同预算，26项新检查通过；早/中重放收益98.38%/94.87%，尾部19件达到参照。尚未提供完整订单82张能力，原完整构造未改。

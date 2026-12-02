@@ -51,3 +51,5 @@ cProfile中，原候选函数的 `_open` 累计开销约占候选函数累计时
 原始坐标、UID、完整存活状态、脚本和剖析留本地QA，公开匿名计数和结论。主稿、用户已有第三方改动及旧完整构造保持，84/95张完整订单记录不变；本轮没有新增完整订单实验或前缀消融。
 
 [匿名结果](assets/contour-traversal-survival-20261202.json) · [上轮成本优化](contour-cost-coverage-20261202.md) · [单板实现](../../src/inrp/contour_constructor.py)
+
+后续按用户要求完成[全27单轮廓/TYPE对照](contour-full-cohort-20261202.md)：新增逐板驱动，2胜11平14负、轮廓候选10/27齐套；未实施上述坐标遍历优化。
