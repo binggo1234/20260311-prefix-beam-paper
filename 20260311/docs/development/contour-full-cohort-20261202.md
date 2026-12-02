@@ -86,3 +86,5 @@ F10的完整轮廓候选152张，TYPE153张，净利用率91.530010%→92.132181
 客户原始尺寸、Upi映射、坐标、完整证书和执行脚本留本地QA。公开自有驱动、测试及匿名表格；主稿、用户第三方修改/许可证删除/备份保持原样，不纳入提交。
 
 [完整逐单CSV](assets/contour-full-cohort-20261202.csv) · [匿名JSON与协议](assets/contour-full-cohort-20261202.json) · [驱动API及元数据](contour-order-usage-20261202.md) · [实现](../../src/inrp/contour_order.py) · [测试](../../tests/test_contour_order.py)
+
+后续[失效原因审计](contour-failure-audit-20261202.md)进一步发现最终选中状态缺少补全/封板保证、切片退化及收益代理偏差；后续优先级以该审计为准。本篇原始矩阵和结果不回改。
