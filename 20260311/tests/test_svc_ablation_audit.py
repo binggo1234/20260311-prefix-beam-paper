@@ -46,3 +46,12 @@ def test_audit_cross_checks_preregistered_group_and_result(change):
     elif change=='result_mode':result['experiment_policy']['mode']='BASE'
     else:result['search_policy_modified']=False
     with pytest.raises(ValueError):audit.audit_ablation(data,expected_mode=expected,result=result)
+
+
+def test_joint_outer_off_and_guide5_are_both_verified():
+    data=trace();policy=data['experiment_policy'];policy['mode']='OUTER_OFF_GUIDE5'
+    policy['svc_subproblem_settings'][0]['tree_search_guides']=[5]
+    data['records'][1]['algorithm_label']='TS g 5 d X q 1'
+    result=dict(experiment_policy=copy.deepcopy(policy),search_policy_modified=True)
+    out=audit.audit_ablation(data,expected_mode='OUTER_OFF_GUIDE5',result=result)
+    assert out['requested_main_search_guides']==[5] and not out['outer_reduction_enabled']

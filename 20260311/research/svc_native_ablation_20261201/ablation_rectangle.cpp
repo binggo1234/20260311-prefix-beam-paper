@@ -8,7 +8,7 @@ int main(int argc, char** argv)
 {
     try {
         if (argc != 5 && argc != 6)
-            throw std::invalid_argument("usage: svc_native_ablation instance.json new_prefix seconds ON|OFF [BASE|OUTER_OFF|GUIDE4|GUIDE5]");
+            throw std::invalid_argument("usage: svc_native_ablation instance.json new_prefix seconds ON|OFF [BASE|OUTER_OFF|GUIDE4|GUIDE5|OUTER_OFF_GUIDE5]");
         graduate_svc_ablation::select(argc == 6? argv[5]: "BASE");
         graduate_svc_trace::state().enrich_json = graduate_svc_ablation::decorate;
         return native_trace_main(5, argv);

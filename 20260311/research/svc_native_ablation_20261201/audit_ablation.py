@@ -1,4 +1,4 @@
-"""Validate the intended single-factor policy separately from SVC geometry."""
+"""Validate pre-registered single or joint parameter controls and SVC geometry."""
 import json
 from pathlib import Path
 import sys
@@ -13,12 +13,12 @@ def audit_ablation(trace, *, expected_mode, result):
     require(result['experiment_policy']==policy,'result and trace policy metadata differ')
     modified=mode!='BASE'
     require(trace['search_policy_modified'] is modified and result['search_policy_modified'] is modified,'policy modified markers disagree')
-    require(mode in ('BASE','OUTER_OFF','GUIDE4','GUIDE5'),'unknown policy')
+    require(mode in ('BASE','OUTER_OFF','GUIDE4','GUIDE5','OUTER_OFF_GUIDE5'),'unknown policy')
     require(policy['root_parameters_observed'] is True,'root parameters not observed')
-    require(policy['root_reduction_enabled']==(mode!='OUTER_OFF'),'wrong outer reduction')
+    require(policy['root_reduction_enabled']==(mode not in ('OUTER_OFF','OUTER_OFF_GUIDE5')),'wrong outer reduction')
     settings=policy['svc_subproblem_settings']
     require(policy['svc_subproblem_calls']==len(settings),'policy callback count mismatch')
-    expected={'GUIDE4':[4],'GUIDE5':[5]}.get(mode,[])
+    expected={'GUIDE4':[4],'GUIDE5':[5],'OUTER_OFF_GUIDE5':[5]}.get(mode,[])
     for row in settings:
         require(row['reduction_enabled'] is True,'internal reduction changed')
         require(row['tree_search_guides']==expected,'wrong SVC main-search guides')

@@ -61,3 +61,5 @@ A进入SVC时29类型内部尺寸变化、107类型内部方向受限；B对应�
 本例历史暴露，未验证F24或全27单，未改变独立核心仍为84/95张的现状。所有板数都是本次可行结果，不作最优性证明。
 
 [匿名结果](assets/svc-native-ablation-20261201.json) · [构建/调用](../../research/svc_native_ablation_20261201/README.md) · [前轮路径追溯](svc-board-trace-20261201.md) · [原生guide源码](https://github.com/fontanf/packingsolver/blob/master/src/rectangle/tree_search.hpp)
+
+后续2026-12-02已完成一次[外层off＋仅guide5联合兼容检查](svc-joint-compatibility-20261202.md)，结果另列；不回写本轮四组预注册协议或历史结果。

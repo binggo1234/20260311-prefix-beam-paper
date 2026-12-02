@@ -19,7 +19,7 @@ def main():
         instance=dict(objective='bin-packing',bin_types=[dict(x=10,y=10,copies=30)],
                       item_types=[dict(x=6,y=4,copies=12,oriented=False)])
         source.write_text(json.dumps(instance));base_csv=None
-        for mode in ('BASE','OUTER_OFF','GUIDE4','GUIDE5'):
+        for mode in ('BASE','OUTER_OFF','GUIDE4','GUIDE5','OUTER_OFF_GUIDE5'):
             prefix=folder/mode
             args=[str(binary),str(source),str(prefix),'8','ON',mode]
             process=subprocess.run(args,capture_output=True,text=True,timeout=12)
@@ -33,12 +33,12 @@ def main():
             assert stdout['search_policy_modified']==result['search_policy_modified']==trace['search_policy_modified']==(mode!='BASE')
             audit_ablation(trace,expected_mode=mode,result=result)
             policy=trace['experiment_policy']
-            assert policy['mode']==mode and policy['root_reduction_enabled']==(mode!='OUTER_OFF')
+            assert policy['mode']==mode and policy['root_reduction_enabled']==(mode not in ('OUTER_OFF','OUTER_OFF_GUIDE5'))
             assert policy['svc_subproblem_calls']==audit['subproblems']>0
             assert all(row['reduction_enabled'] for row in policy['svc_subproblem_settings'])
-            expected={'GUIDE4':[4],'GUIDE5':[5]}.get(mode,[])
+            expected={'GUIDE4':[4],'GUIDE5':[5],'OUTER_OFF_GUIDE5':[5]}.get(mode,[])
             assert all(row['tree_search_guides']==expected for row in policy['svc_subproblem_settings'])
-            if mode in ('GUIDE4','GUIDE5'):
+            if mode in ('GUIDE4','GUIDE5','OUTER_OFF_GUIDE5'):
                 assert all(s['guide']==expected[0] for s in audit['sources'] if s['backend']=='tree_search')
             if mode=='BASE':base_csv=prefix.with_suffix('.csv').read_bytes()
             before=prefix.with_suffix('.csv').read_bytes()
@@ -51,7 +51,7 @@ def main():
         assert prefix.with_suffix('.csv').read_bytes()==base_csv
         p=subprocess.run([str(binary),str(source),str(folder/'bad'),'8','ON','UNKNOWN'],capture_output=True,text=True,timeout=12)
         assert p.returncode!=0 and 'policy' in p.stderr
-        print(json.dumps(dict(policy_cases=4,legacy_base_compatible=True,geometry_verified=True,subproblem_policy_verified=True)))
+        print(json.dumps(dict(policy_cases=5,legacy_base_compatible=True,geometry_verified=True,subproblem_policy_verified=True)))
 
 
 if __name__=='__main__':main()
