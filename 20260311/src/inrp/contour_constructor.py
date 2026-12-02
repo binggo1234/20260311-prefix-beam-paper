@@ -320,3 +320,47 @@ def complete_board(data, budget, *, request_scope=None, state=None, direction=No
     except BudgetExpired:
         meta['interrupted'] = True
     return BoardCompletion(_as_state(best),meta)
+
+
+def finish_board(data,budget,*,request_scope=None,state=None,direction=None):
+    """Extend a fixed selected state by the existing q1 guide until closed.
+
+    Closure is explicit: interruption returns a legal prefix with closed=False.
+    The search API's best visited subset is not itself a closure certificate.
+    """
+    if budget is None or not callable(getattr(budget,'require_open',None)):
+        raise ValueError('a shared budget is required')
+    problem=_problem(data,request_scope,budget)
+    direction=direction if direction is not None else (state.direction if isinstance(state,BoardState) else 'X')
+    if state is None:
+        seed=_make_state(problem,(),direction,budget)
+    else:
+        if not isinstance(state,BoardState) or state.direction!=direction or state.data_key!=problem['key'] or state.request_scope!=request_scope:
+            raise ValueError('state is not bound to this request and direction')
+        seed=_make_state(problem,state.placed,direction,budget)
+        if seed!=state:raise ValueError('state derived fields do not match its source geometry')
+    current=seed
+    meta=dict(automatic_prefix_selection=False,seed_placements=len(seed.placed),
+        nodes_expanded=0,children_evaluated=0,closed=False,interrupted=False,
+        direction=direction,completion_policy='existing q1 guide with fixed seed')
+    try:
+        while current.remaining:
+            _open(budget)
+            meta['nodes_expanded']+=1
+            floor=max((p.x if direction=='X' else p.y for p in current.placed),default=0)
+            terms=tuple(problem['profits'][p.part_id] for p in current.placed)
+            chosen=None
+            for piece in _actions(problem,current,budget):
+                child=_advance(problem,current,piece,budget,floor=floor,profit_terms=terms)
+                meta['children_evaluated']+=1
+                if chosen is None or _queue_key(child)<_queue_key(chosen):chosen=child
+            if chosen is None:
+                meta['closed']=True
+                break
+            current=chosen
+        else:
+            meta['closed']=True
+    except BudgetExpired:
+        meta['interrupted']=True
+    meta['appended_items']=len(current.placed)-len(seed.placed)
+    return BoardCompletion(_as_state(current),meta)

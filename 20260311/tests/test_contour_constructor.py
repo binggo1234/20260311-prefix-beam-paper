@@ -157,3 +157,54 @@ def test_incremental_children_equal_full_geometry_rebuild(direction,tool):
         # Exercise multi-segment updates, both orientations and closed gaps.
         piece=actions[len(actions)//2]
         state=core._as_state(core._advance(problem,state,piece,None))
+
+
+@pytest.mark.parametrize('direction',['X','Y'])
+def test_finish_board_preserves_seed_and_closes_selected_subset(direction):
+    from inrp.contour_constructor import finish_board
+    data=ConstructiveInstance(1000,1000,(Item('small','s',100,100,(0,)),Item('large','l',900,1000,(0,))))
+    seed=make_state(data,(BoardPlacement('small',0,0,0),),direction=direction)
+    result=finish_board(data,TotalBudget(2,0.1),request_scope='unit-order',state=seed)
+    assert result.meta['closed'] and not result.meta['interrupted']
+    assert result.all_items_placed and len(result.state.placed)==2
+    assert result.state.placed[:1]==seed.placed and seed.remaining==('large',)
+    assert make_state(data,result.state.placed,direction=direction)==result.state
+
+
+def test_finish_closed_board_does_not_mean_whole_demand_fits():
+    from inrp.contour_constructor import finish_board
+    data=ConstructiveInstance(1000,1000,(Item('A','A',700,600,(0,)),Item('B','B',700,600,(0,))))
+    result=finish_board(data,TotalBudget(2,0.1),request_scope='unit-order')
+    assert result.meta['closed'] and not result.all_items_placed
+    assert len(result.state.placed)==1 and len(result.state.remaining)==1
+
+
+def test_finish_interrupt_does_not_claim_selected_state_is_closed():
+    from inrp.contour_constructor import finish_board
+    data=ConstructiveInstance(1200,1000,tuple(Item(str(i),'s'+str(i),500,300) for i in range(6)))
+    seed=make_state(data,(BoardPlacement('0',0,0),))
+    class Calls:
+        def __init__(self):self.n=0
+        def require_open(self,phase):
+            self.n+=1
+            if self.n>25:raise BudgetExpired('fixed-call-boundary')
+    result=finish_board(data,Calls(),request_scope='unit-order',state=seed)
+    assert result.meta['interrupted'] and not result.meta['closed']
+    assert result.state.placed[:1]==seed.placed
+    assert make_state(data,result.state.placed)==result.state
+
+
+def test_finish_rejects_unbound_or_forged_state_and_missing_budget():
+    from inrp.contour_constructor import finish_board
+    data=windmill();seed=make_state(data)
+    with pytest.raises(ValueError):finish_board(data,None,request_scope='unit-order')
+    with pytest.raises(ValueError):finish_board(data,TotalBudget(2,0.1),request_scope='other',state=seed)
+    with pytest.raises(ValueError):finish_board(data,TotalBudget(2,0.1),request_scope='unit-order',state=replace(seed,profit=1))
+
+
+def test_finish_respects_tool_rotation_and_geometry_on_export():
+    from inrp.contour_constructor import finish_board
+    data=ConstructiveInstance(1400,1000,(Item('A','A',600,400),Item('B','B',600,400)),trim=50,tool=100)
+    result=finish_board(data,TotalBudget(2,0.1),request_scope='unit-order',direction='Y')
+    assert result.meta['closed'] and result.all_items_placed
+    assert make_state(data,result.state.placed,direction='Y')==result.state

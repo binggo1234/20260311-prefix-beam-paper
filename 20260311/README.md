@@ -41,6 +41,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [闭合补全与基础优先全批验证，2026-12-02](docs/development/contour-closure-budget-20261202.md)。原32见证均完成补全，本次4638候选封板检查0追加遗漏，基础齐套16/27；对TYPE仍0胜14平13负、5374对5346张，材料验收未通过。多件订单宽趟未齐套，未采用宽候选；667项通过/3跳过，收益/候选/前缀保持。
 - [PackingSolver固定源码与自有代码差距，2026-12-02](docs/development/packingsolver-code-gap-map-20261202.md)。明确Knapsack子集接口没有普遍补满保证、SSK单趟1.0与SVC多轮1.1不同、全局timer/类型库存/模式与收益反馈的层次。优先修自有封板与预算，再等价加速，外层模式/收益修正和列生成后置；本轮无算法改动或新实验。
 - [全27单失效原因审计，2026-12-02](docs/development/contour-failure-audit-20261202.md)。32/828张齐套轮廓候选板仍可合法追加，同检查TYPE为0/825；24张追加板各方向q1均已完成，指向最终选中状态的封板契约。17单未齐套中16单保持已封板时已必然落后TYPE；另证实高收益/低面积模式偏好。本轮只审计，不改算法、不重跑矩阵。
 - [完整27单轮廓/TYPE对照，2026-12-02](docs/development/contour-full-cohort-20261202.md)。54次最终方案均核验；轮廓2胜11平14负、5381对5346张，汇总净利用率90.1902%对90.7807%。轮廓候选仅10/27齐套，其余采用初解；不提升为主方法。新增逐板驱动及9项检查，全仓658通过/3跳过，原构造与前缀未改。
