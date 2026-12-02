@@ -24,6 +24,14 @@ def verify(root):
     text=(root/'src/rectangle/optimize.cpp').read_text()
     if text.count('#define GRADUATE_SVC_TRACE')!=1 or text.count('#include "svc_trace.hpp"')!=1:
         raise ValueError('overlay observation include missing')
+    policy_hook='graduate_svc_ablation::configure_svc_subproblem(kp_parameters);'
+    if data.get('svc_experiment_policy_hook',False):
+        if text.count('#include "svc_ablation_policy.hpp"')!=1 or text.count(policy_hook)!=1:
+            raise ValueError('overlay SVC policy control missing')
+        start=text.index('void optimize_sequential_value_correction(')
+        end=text.index('\nvoid optimize_dichotomic_search(',start)
+        if text[start:end].count(policy_hook)!=1:raise ValueError('overlay policy scope mismatch')
+    elif policy_hook in text:raise ValueError('unmarked SVC policy overlay')
     return dict(version=data['version'],observation_hooks=3,source_and_license_hashes_verified=True)
 
 

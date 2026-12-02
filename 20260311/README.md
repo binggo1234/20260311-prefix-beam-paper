@@ -37,6 +37,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [分开控制外层约简与单板guide，2026-12-01](docs/development/svc-native-ablation-20261201.md)。F15原组合82张、仅关闭外层约简82张、仅guide4为83张、仅guide5为82张；四份源几何及实验组元数据核验通过。没有新81张，联合关闭外层＋仅guide5尚未测试，独立核心未改。
 - [首轮SVC逐板来源追溯，2026-12-01](docs/development/svc-board-trace-20261201.md)。F15记录开关均保持82张，且与旧证书完全一致；81张主轮廓、1张最大空闲空间，guide5/4分别57/24张。内部预处理改变29型尺寸、107型方向标记；来源频数不作机制增益归因。
 - [几何排序与预截断分开检验，2026-12-01](docs/development/independent-geometry-order-20261201.md)。TYPE候选固定，原排序84/95张，largest_free排序及后移截断均84/96张，无新增省板；额外评价成本与全部负结果保留。
 - [独立核心搜索预算交互，2026-12-01](docs/development/independent-search-budget-20261201.md)。束宽8/32与节点256/1024共8次执行，宽32需配套预算才能恢复完整候选，仍未优于F15的84张/F24的95张，不构成极限证明。

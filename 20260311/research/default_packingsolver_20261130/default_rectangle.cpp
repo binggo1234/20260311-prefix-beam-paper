@@ -43,6 +43,9 @@ int main(int argc, char** argv)
             parameters.optimization_mode = packingsolver::OptimizationMode::NotAnytimeDeterministic;
             parameters.not_anytime_sequential_value_correction_number_of_iterations = 1;
         }
+#ifdef GRADUATE_NATIVE_PARAMETER_HOOK
+        GRADUATE_NATIVE_PARAMETER_HOOK(parameters);
+#endif
         // Match the official Python wheel: this build links HiGHS, not CLP.
         parameters.linear_programming_solver_name = columngenerationsolver::SolverName::Highs;
         double preparation_seconds = std::chrono::duration<double>(Clock::now()-started).count();
@@ -75,6 +78,9 @@ int main(int argc, char** argv)
             {"full", solution.full()}, {"feasible", solution.feasible()},
             {"boards", solution.number_of_bins()}, {"items", solution.number_of_items()},
             {"bin_packing_bound", output.bin_packing_bound}};
+#ifdef GRADUATE_NATIVE_RESULT_HOOK
+        GRADUATE_NATIVE_RESULT_HOOK(result);
+#endif
         std::ofstream(prefix + ".events.json") << events.dump(2) << std::endl;
         std::ofstream(prefix + ".json") << result.dump(2) << std::endl;
         std::cout << result.dump() << std::endl;

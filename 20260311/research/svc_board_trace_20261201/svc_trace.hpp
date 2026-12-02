@@ -3,6 +3,7 @@
 #include "packingsolver/rectangle/optimize.hpp"
 #include <algorithm>
 #include <fstream>
+#include <functional>
 #include <mutex>
 
 namespace graduate_svc_trace {
@@ -14,6 +15,7 @@ using Pool = packingsolver::SolutionPool<Instance, Solution>;
 struct State {
     bool enabled = false;
     Json records = Json::array();
+    std::function<void(Json&)> enrich_json;
     std::mutex mutex;
 };
 
@@ -83,6 +85,7 @@ inline void write(const std::string& path)
         {"tree_queue_configured_limit", defaults.sequential_value_correction_subproblem_tree_search_queue_size},
         {"maximal_spaces_queue_configured_limit", defaults.sequential_value_correction_subproblem_tree_search_maximal_spaces_queue_size},
         {"records", state().records}, {"scope", "SVC construction before outer leftover postprocessing"}};
+    if (state().enrich_json) state().enrich_json(data);
     std::ofstream file(path);
     if (!file) throw std::runtime_error("cannot write SVC trace");
     file << data.dump(2) << std::endl;

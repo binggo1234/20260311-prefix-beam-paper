@@ -21,7 +21,10 @@ struct PrefixReservation {
     PrefixReservation& operator=(const PrefixReservation&) = delete;
 };
 
-int main(int argc, char** argv)
+#ifndef GRADUATE_TRACE_ENTRY_NAME
+#define GRADUATE_TRACE_ENTRY_NAME main
+#endif
+int GRADUATE_TRACE_ENTRY_NAME(int argc, char** argv)
 {
     try {
         if (argc != 5)
