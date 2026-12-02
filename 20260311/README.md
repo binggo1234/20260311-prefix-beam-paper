@@ -37,6 +37,7 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [SVC单板入口约简消融与独立实现范围，2026-12-02](docs/development/svc-inner-reduction-20261202.md)。固定外层off＋guide5，单板入口约简on/off两组均完整82张；关闭组82张采用标签全部为轮廓guide5。独立底座范围明确为轮廓状态、收益目标/队列及首轮逐板补全，暂缓复杂约简；现有独立核心未改。
 - [外层off＋仅guide5联合兼容，2026-12-02](docs/development/svc-joint-compatibility-20261202.md)。F15单次冷启动仍完整82张、净利用率93.901%，首次完整约8.462秒；原始几何、逐板参数及映射核验通过。单板内部约简/辅助搜索仍保留，没有新81张或独立核心增益。
 - [分开控制外层约简与单板guide，2026-12-01](docs/development/svc-native-ablation-20261201.md)。F15原组合82张、仅关闭外层约简82张、仅guide4为83张、仅guide5为82张；四份源几何及实验组元数据核验通过。没有新81张，联合关闭外层＋仅guide5尚未测试，独立核心未改。
 - [首轮SVC逐板来源追溯，2026-12-01](docs/development/svc-board-trace-20261201.md)。F15记录开关均保持82张，且与旧证书完全一致；81张主轮廓、1张最大空闲空间，guide5/4分别57/24张。内部预处理改变29型尺寸、107型方向标记；来源频数不作机制增益归因。

@@ -55,3 +55,17 @@ def test_joint_outer_off_and_guide5_are_both_verified():
     result=dict(experiment_policy=copy.deepcopy(policy),search_policy_modified=True)
     out=audit.audit_ablation(data,expected_mode='OUTER_OFF_GUIDE5',result=result)
     assert out['requested_main_search_guides']==[5] and not out['outer_reduction_enabled']
+
+
+@pytest.mark.parametrize('observed_inner',[False,True])
+def test_inner_off_mode_checks_actual_subproblem_reduction(observed_inner):
+    data=trace();policy=data['experiment_policy'];policy['mode']='OUTER_OFF_GUIDE5_INNER_OFF'
+    policy['svc_subproblem_settings'][0].update(tree_search_guides=[5],reduction_enabled=observed_inner)
+    data['records'][1]['algorithm_label']='TS g 5 d X q 1'
+    result=dict(experiment_policy=copy.deepcopy(policy),search_policy_modified=True)
+    if observed_inner:
+        with pytest.raises(ValueError):audit.audit_ablation(data,expected_mode=policy['mode'],result=result)
+    else:
+        out=audit.audit_ablation(data,expected_mode=policy['mode'],result=result)
+        assert out['requested_main_search_guides']==[5]
+        assert not out['outer_reduction_enabled'] and not out['internal_reduction_enabled']

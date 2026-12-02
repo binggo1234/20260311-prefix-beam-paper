@@ -41,3 +41,5 @@ svc_native_ablation instance.json new_output_prefix 60 ON OUTER_OFF_GUIDE5
 下一项应固定这个联合参照，只检查SVC单板内部约简是否仍必需，再据结果确定独立实现边界；该内部约简消融尚未实施。不新增评分、不扩大订单矩阵，也不因本例单次成功切换全部默认配置。
 
 [匿名结果](assets/svc-joint-compatibility-20261202.json) · [前轮四组分离对照](svc-native-ablation-20261201.md) · [调用说明](../../research/svc_native_ablation_20261201/README.md)
+
+后续已完成[SVC单板入口约简同期A/B检验](svc-inner-reduction-20261202.md)，结果及独立实现范围另列，本页单次联合兼容记录保持原样。

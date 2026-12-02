@@ -13,14 +13,15 @@ def audit_ablation(trace, *, expected_mode, result):
     require(result['experiment_policy']==policy,'result and trace policy metadata differ')
     modified=mode!='BASE'
     require(trace['search_policy_modified'] is modified and result['search_policy_modified'] is modified,'policy modified markers disagree')
-    require(mode in ('BASE','OUTER_OFF','GUIDE4','GUIDE5','OUTER_OFF_GUIDE5'),'unknown policy')
+    require(mode in ('BASE','OUTER_OFF','GUIDE4','GUIDE5','OUTER_OFF_GUIDE5','OUTER_OFF_GUIDE5_INNER_OFF'),'unknown policy')
     require(policy['root_parameters_observed'] is True,'root parameters not observed')
-    require(policy['root_reduction_enabled']==(mode not in ('OUTER_OFF','OUTER_OFF_GUIDE5')),'wrong outer reduction')
+    require(policy['root_reduction_enabled']==(mode not in ('OUTER_OFF','OUTER_OFF_GUIDE5','OUTER_OFF_GUIDE5_INNER_OFF')),'wrong outer reduction')
     settings=policy['svc_subproblem_settings']
     require(policy['svc_subproblem_calls']==len(settings),'policy callback count mismatch')
-    expected={'GUIDE4':[4],'GUIDE5':[5],'OUTER_OFF_GUIDE5':[5]}.get(mode,[])
+    expected={'GUIDE4':[4],'GUIDE5':[5],'OUTER_OFF_GUIDE5':[5],'OUTER_OFF_GUIDE5_INNER_OFF':[5]}.get(mode,[])
+    expected_inner=mode!='OUTER_OFF_GUIDE5_INNER_OFF'
     for row in settings:
-        require(row['reduction_enabled'] is True,'internal reduction changed')
+        require(row['reduction_enabled'] is expected_inner,'wrong SVC-entry reduction')
         require(row['tree_search_guides']==expected,'wrong SVC main-search guides')
         require(row['tree_queue_limit']==128 and row['maximal_spaces_queue_limit']==16,'queue configuration changed')
         require(row['post_process'] is False,'single-board postprocess changed')
@@ -31,10 +32,10 @@ def audit_ablation(trace, *, expected_mode, result):
     if expected:
         other_guides=[s for s in construction['sources'] if s['backend']=='tree_search' and s['guide'] not in expected]
     return dict(mode=mode,outer_reduction_enabled=policy['root_reduction_enabled'],
-        internal_reduction_enabled=True,requested_main_search_guides=expected,
+        internal_reduction_enabled=expected_inner,requested_main_search_guides=expected,
         subproblem_policy_verified=True,registered_group_and_result_policy_verified=True,construction=construction,
         inherited_sources_outside_requested_main_guides=other_guides,
-        scope='Only outer reduction or SVC main-search guide parameters; auxiliary reduction searches retained')
+        scope='Pre-registered root and SVC-entry controls; other solver entries follow native rules')
 
 
 if __name__=='__main__':

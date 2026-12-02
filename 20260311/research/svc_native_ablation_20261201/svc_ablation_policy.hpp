@@ -17,14 +17,14 @@ inline State& state() { static State data; return data; }
 
 inline void select(const std::string& mode)
 {
-    if (mode != "BASE" && mode != "OUTER_OFF" && mode != "GUIDE4" && mode != "GUIDE5" && mode != "OUTER_OFF_GUIDE5")
+    if (mode != "BASE" && mode != "OUTER_OFF" && mode != "GUIDE4" && mode != "GUIDE5" && mode != "OUTER_OFF_GUIDE5" && mode != "OUTER_OFF_GUIDE5_INNER_OFF")
         throw std::invalid_argument("unknown SVC ablation policy");
     state().mode = mode;
 }
 
 inline void configure_root(Parameters& parameters)
 {
-    if ((state().mode == "OUTER_OFF" || state().mode == "OUTER_OFF_GUIDE5")) parameters.reduction_parameters.reduce = false;
+    if ((state().mode == "OUTER_OFF" || state().mode == "OUTER_OFF_GUIDE5" || state().mode == "OUTER_OFF_GUIDE5_INNER_OFF")) parameters.reduction_parameters.reduce = false;
     state().root_reduction_enabled = parameters.reduction_parameters.reduce;
     state().root_seen = true;
 }
@@ -32,7 +32,8 @@ inline void configure_root(Parameters& parameters)
 inline void configure_svc_subproblem(Parameters& parameters)
 {
     if (state().mode == "GUIDE4") parameters.tree_search_guides = {4};
-    if ((state().mode == "GUIDE5" || state().mode == "OUTER_OFF_GUIDE5")) parameters.tree_search_guides = {5};
+    if ((state().mode == "GUIDE5" || state().mode == "OUTER_OFF_GUIDE5" || state().mode == "OUTER_OFF_GUIDE5_INNER_OFF")) parameters.tree_search_guides = {5};
+    if (state().mode == "OUTER_OFF_GUIDE5_INNER_OFF") parameters.reduction_parameters.reduce = false;
     std::lock_guard<std::mutex> lock(state().mutex);
     state().settings.push_back({{"reduction_enabled", parameters.reduction_parameters.reduce},
         {"tree_search_guides", parameters.tree_search_guides},
@@ -47,7 +48,7 @@ inline Json metadata()
     return {{"mode", state().mode}, {"root_parameters_observed", state().root_seen},
         {"root_reduction_enabled", state().root_reduction_enabled},
         {"svc_subproblem_calls", state().settings.size()}, {"svc_subproblem_settings", state().settings},
-        {"scope", "Selected outer reduction and/or SVC single-board main-search controls; internal reductions and their auxiliary searches retained"}};
+        {"scope", "Parameters observed at root and SVC single-board entry; other solver entries and postprocessing follow native rules"}};
 }
 
 inline void decorate(Json& data)
