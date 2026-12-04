@@ -41,6 +41,8 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [2026-12-04 standalone typed contour](docs/development/standalone-typed-contour-20261204.md): project-owned standard-C++ search completes F15 in82 boards without PackingSolver/TreeSearchSolver runtime; old contour85. Established mechanisms are attributed; no prefix novelty claim.
+
 - [2026-12-04 attributed native single-board bridge](docs/development/native-board-bridge-20261204.md): project order/inventory driver plus PackingSolver board backend reproduces F15 82 from empty; independent contour remains85. Native dependency is explicit; no prefix or original-method gain claimed.
 
 - [2026-12-04 supported candidate traversal](docs/development/contour-supported-candidates-20261204.md): fixed-work action/state parity and reduced candidate cost; paired full F15 remains 85 boards, with no material saving.
