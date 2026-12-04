@@ -252,8 +252,9 @@ def _actions(problem, state, budget):
                 w,h = h,w
             if w > width or h > height:
                 continue
-            xs = sorted({0,width-w} | {x+s for x,_,s,_ in boxes if x+s <= width-w})
-            ys = sorted({0,height-h} | {y+t for _,y,_,t in boxes if y+t <= height-h})
+            # Nonzero wall coordinates need a placed edge to supply support.
+            xs = sorted({0} | {x+s for x,_,s,_ in boxes if x+s <= width-w})
+            ys = sorted({0} | {y+t for _,y,_,t in boxes if y+t <= height-h})
             for y in ys:
                 for x in xs:
                     _open(budget)

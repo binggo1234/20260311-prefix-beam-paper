@@ -208,3 +208,70 @@ def test_finish_respects_tool_rotation_and_geometry_on_export():
     result=finish_board(data,TotalBudget(2,0.1),request_scope='unit-order',direction='Y')
     assert result.meta['closed'] and result.all_items_placed
     assert make_state(data,result.state.placed,direction='Y')==result.state
+
+
+def test_empty_board_candidates_finish_with_only_supported_corner_work():
+    import inrp.contour_constructor as core
+    data=ConstructiveInstance(1000,800,tuple(Item(str(i),'s'+str(i),
+        200+100*i,200,(0,)) for i in range(3)))
+    problem=core._problem(data,'root-work',None)
+    state=core.make_state(data,request_scope='root-work')
+    class WorkBudget:
+        def __init__(self):self.calls=0
+        def require_open(self,phase):
+            self.calls+=1
+            if self.calls>6:raise BudgetExpired('root-work')
+    # Each distinct type has one supported corner on an empty board. Work on
+    # its other three wall corners must not exhaust the allowance first.
+    actual=list(core._actions(problem,state,WorkBudget()))
+    assert actual==[BoardPlacement('0',0,0),BoardPlacement('1',0,0),BoardPlacement('2',0,0)]
+
+
+@pytest.mark.parametrize('direction',['X','Y'])
+@pytest.mark.parametrize('tool',[0,1])
+@pytest.mark.parametrize('allow_rotation',[False,True])
+def test_candidate_order_matches_integer_grid_with_wall_and_floating_seed(direction,tool,allow_rotation):
+    import inrp.contour_constructor as core
+    data=ConstructiveInstance(12,10,(
+        Item('A','sA',3,2,(0,)),Item('B','sB',2,1,(0,)),
+        Item('C','sC',5,3),Item('D','sD',2,2),
+        Item('E','sE',9,1,(0,)),Item('F','sF',5,3)),
+        trim=1,tool=tool,allow_rotation=allow_rotation)
+    seed=(BoardPlacement('A',0,0),BoardPlacement('B',5,4))
+    state=core.make_state(data,seed,request_scope='grid',direction=direction)
+    problem=core._problem(data,'grid',None)
+    # Independent exhaustive integer-grid oracle: do not reuse candidate,
+    # support, overlap or box helpers from the implementation.
+    width,height=data.width-2*data.trim,data.height-2*data.trim
+    items={i.part_id:i for i in data.items};boxes=[]
+    for piece in seed:
+        item=items[piece.part_id]
+        w,h=(item.height,item.width) if piece.angle==90 else (item.width,item.height)
+        box=(piece.x,piece.y,w+tool,h+tool)
+        boxes.append(box if direction=='X' else (box[1],box[0],box[3],box[2]))
+    if direction=='Y':width,height=height,width
+    expected=[];types=set()
+    for uid in state.remaining:
+        item=items[uid];kind=(item.width,item.height,item.rotations)
+        if kind in types:continue
+        types.add(kind)
+        for angle in item.rotations:
+            if angle==90 and not allow_rotation:continue
+            w,h=(item.height,item.width) if angle==90 else (item.width,item.height)
+            w,h=w+tool,h+tool
+            if direction=='Y':w,h=h,w
+            for y in range(height-h+1):
+                for x in range(width-w+1):
+                    left=x==0 or any(a+c==x and y<b+d and b<y+h for a,b,c,d in boxes)
+                    below=y==0 or any(b+d==y and x<a+c and a<x+w for a,b,c,d in boxes)
+                    overlap=any(x<a+c and a<x+w and y<b+d and b<y+h for a,b,c,d in boxes)
+                    if left and below and not overlap:
+                        px,py=(x,y) if direction=='X' else (y,x)
+                        expected.append(BoardPlacement(uid,px,py,angle))
+    actual=list(core._actions(problem,state,None))
+    assert actual==expected
+    if tool==1:
+        # C's right wall coincides with A's right edge; removing it would
+        # lose a legal placement. E spans the full usable board width.
+        assert BoardPlacement('C',4,0) in actual
+        assert BoardPlacement('E',0,6) in actual

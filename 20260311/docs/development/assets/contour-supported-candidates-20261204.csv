@@ -1,0 +1,3 @@
+version,boards,net_utilization_percent,initial_boards,elapsed_seconds,basic_seconds,wide_seconds,wide_boards_completed,wide_items_packed,wide_complete,geometry_verified
+baseline,85,90.58719837330256,86,54.038785959,5.847157542,47.839627667,16,63,False,True
+optimized,85,90.58719837330256,86,54.039197208000004,4.197587166,49.494991875000004,17,74,False,True
