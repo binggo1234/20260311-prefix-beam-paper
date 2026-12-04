@@ -41,3 +41,8 @@ add_test(NAME prefix_pricing_checks
 
 add_test(NAME svc_first_pass_checks
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../default_packingsolver_20261130/check_svc_first_pass.py" "$<TARGET_FILE:default_rectangle>")
+
+add_executable(native_board ../native_board_bridge_20261204/board.cpp)
+target_link_libraries(native_board PRIVATE PackingSolver::rectangle)
+add_test(NAME native_board_bridge_checks
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../native_board_bridge_20261204/check_backend.py" "$<TARGET_FILE:native_board>")

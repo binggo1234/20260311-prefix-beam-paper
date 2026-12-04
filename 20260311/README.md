@@ -41,6 +41,8 @@ This directory is the actual project root used by the solver and experiment scri
 
 ## Development notes
 
+- [2026-12-04 attributed native single-board bridge](docs/development/native-board-bridge-20261204.md): project order/inventory driver plus PackingSolver board backend reproduces F15 82 from empty; independent contour remains85. Native dependency is explicit; no prefix or original-method gain claimed.
+
 - [2026-12-04 supported candidate traversal](docs/development/contour-supported-candidates-20261204.md): fixed-work action/state parity and reduced candidate cost; paired full F15 remains 85 boards, with no material saving.
 
 - [闭合补全与基础优先全批验证，2026-12-02](docs/development/contour-closure-budget-20261202.md)。原32见证均完成补全，本次4638候选封板检查0追加遗漏，基础齐套16/27；对TYPE仍0胜14平13负、5374对5346张，材料验收未通过。多件订单宽趟未齐套，未采用宽候选；667项通过/3跳过，收益/候选/前缀保持。

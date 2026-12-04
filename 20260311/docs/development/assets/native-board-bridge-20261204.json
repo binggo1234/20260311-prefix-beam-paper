@@ -1,0 +1,209 @@
+{
+  "summary": {
+    "date": "2026-12-04",
+    "order": "F15",
+    "parts": 624,
+    "conditions": {
+      "stock_mm": [
+        2440,
+        1220
+      ],
+      "trim_mm": 5,
+      "tool_diameter_mm": 6,
+      "rotations": [
+        0,
+        90
+      ],
+      "grain": false
+    },
+    "same_initial_layout": true,
+    "initial_boards": 86,
+    "current_contour_boards": 85,
+    "native_board_bridge_boards": 82,
+    "boards_saved_vs_current": 3,
+    "current_net_utilization_percent": 90.58719837330256,
+    "bridge_net_utilization_percent": 93.90136416744778,
+    "gain_percentage_points": 3.314165794145225,
+    "native_board_calls": 82,
+    "native_output_items": 624,
+    "settings_verified_all_calls": true,
+    "known_native_first_pass_patterns_equal": 82,
+    "known_native_first_pass_patterns_compared": 82,
+    "native_whole_order_framework_called": false,
+    "historical_layout_or_seed_supplied": false,
+    "independent_contour_82_achieved": false,
+    "method": "Project sequential inventory driver + PackingSolver0.1.1397 single-board backend",
+    "full_source_and_geometry_verified": true,
+    "no_full27_claim": true
+  },
+  "paired_runs": [
+    {
+      "arm": "CURRENT",
+      "status": "passed",
+      "boards": 85,
+      "net_utilization_percent": 90.58719837330256,
+      "items": 624,
+      "elapsed_seconds": 54.041159292,
+      "initial_boards": 86,
+      "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+      "initial_seconds": 0.291680708,
+      "best_source": "contour",
+      "source_geometry_and_inventory_verified": true,
+      "output_sha256": "066924ae8a38041da9be083dec035b677bd21ec5eb2ccb12a0ac0140d01ac8fb",
+      "candidate_complete": true,
+      "candidate_boards": 85,
+      "wide_complete": false,
+      "worker_wall_seconds": 54.089632791
+    },
+    {
+      "arm": "BRIDGE",
+      "status": "passed",
+      "boards": 82,
+      "net_utilization_percent": 93.90136416744778,
+      "items": 624,
+      "elapsed_seconds": 8.90803725,
+      "initial_boards": 86,
+      "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+      "initial_seconds": 0.302565667,
+      "best_source": "native_board_candidate",
+      "source_geometry_and_inventory_verified": true,
+      "output_sha256": "fa86df62ee96d22b37cb30bb9acc34e47dc963e7339ea4752b6a0167268635ac",
+      "candidate_complete": true,
+      "candidate_boards": 82,
+      "interrupted": false,
+      "backend_error": null,
+      "single_board_calls": 82,
+      "winning_labels": {
+        "TS g 5 d X q 128": 65,
+        "TS g 5 d X q 1": 2,
+        "TS g 5 d Y q 128": 14,
+        "TS g 5 d Y q 1": 1
+      },
+      "native_subprocess_calls": 82,
+      "worker_wall_seconds": 8.965598
+    }
+  ],
+  "offline_saved_prefix_tail_diagnosis": [
+    {
+      "version": "baseline",
+      "source_prefix_boards": 16,
+      "source_prefix_parts": 63,
+      "remaining_parts": 561,
+      "tail_evaluation_seconds": 0.278587041,
+      "completions": [
+        {
+          "rule": "short",
+          "tail_boards": 71,
+          "total_boards": 87
+        },
+        {
+          "rule": "area",
+          "tail_boards": 70,
+          "total_boards": 86
+        },
+        {
+          "rule": "long",
+          "tail_boards": 71,
+          "total_boards": 87
+        }
+      ],
+      "all_source_geometry_and_inventory_verified": true,
+      "offline_saved_prefix": true,
+      "not_a_new_60s_result": true
+    },
+    {
+      "version": "optimized",
+      "source_prefix_boards": 17,
+      "source_prefix_parts": 74,
+      "remaining_parts": 550,
+      "tail_evaluation_seconds": 0.233536625,
+      "completions": [
+        {
+          "rule": "short",
+          "tail_boards": 69,
+          "total_boards": 86
+        },
+        {
+          "rule": "area",
+          "tail_boards": 69,
+          "total_boards": 86
+        },
+        {
+          "rule": "long",
+          "tail_boards": 70,
+          "total_boards": 87
+        }
+      ],
+      "all_source_geometry_and_inventory_verified": true,
+      "offline_saved_prefix": true,
+      "not_a_new_60s_result": true
+    }
+  ],
+  "acceptance": "Bridge82 reproduced, independent contour remains85; no innovation or prefix increment established",
+  "protocol": {
+    "total_seconds": 60,
+    "closing_reserve": 6,
+    "watchdog": 70,
+    "runs_each": 1,
+    "order": [
+      "CURRENT",
+      "BRIDGE"
+    ],
+    "cold_start": true,
+    "no_tuning_or_retries": true
+  },
+  "pre_review_paired_runs": [
+    {
+      "arm": "CURRENT",
+      "status": "passed",
+      "boards": 85,
+      "net_utilization_percent": 90.58719837330256,
+      "items": 624,
+      "elapsed_seconds": 54.038918292,
+      "initial_boards": 86,
+      "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+      "initial_seconds": 0.288056875,
+      "best_source": "contour",
+      "source_geometry_and_inventory_verified": true,
+      "output_sha256": "60c0b587d96057b1b54c0a67eb77cefe0442ff4a290c221b9fd8c345bc53f29e",
+      "candidate_complete": true,
+      "candidate_boards": 85,
+      "wide_complete": false,
+      "worker_wall_seconds": 54.086542541
+    },
+    {
+      "arm": "BRIDGE",
+      "status": "passed",
+      "boards": 82,
+      "net_utilization_percent": 93.90136416744778,
+      "items": 624,
+      "elapsed_seconds": 9.042267375,
+      "initial_boards": 86,
+      "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+      "initial_seconds": 0.294219291,
+      "best_source": "native_board_candidate",
+      "source_geometry_and_inventory_verified": true,
+      "output_sha256": "15699d7832a98dc1d413225d319c9a3adee789c02c7bf258bf23a764819d2b1a",
+      "candidate_complete": true,
+      "candidate_boards": 82,
+      "interrupted": false,
+      "backend_error": null,
+      "single_board_calls": 82,
+      "winning_labels": {
+        "TS g 5 d X q 128": 65,
+        "TS g 5 d X q 1": 2,
+        "TS g 5 d Y q 128": 14,
+        "TS g 5 d Y q 1": 1
+      },
+      "native_subprocess_calls": 82,
+      "worker_wall_seconds": 9.097685917
+    }
+  ],
+  "revision_note": "Post-review safety fixes; original pair preserved, separately frozen revised pair, no search-policy tuning",
+  "tests": {
+    "bridge_passed": 18,
+    "full_passed": 694,
+    "skipped": 3,
+    "native_CTest_passed": 7
+  }
+}
