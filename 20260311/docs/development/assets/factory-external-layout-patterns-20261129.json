@@ -1,0 +1,38 @@
+{
+  "F15": {
+    "SINGLE": {
+      "boards": 85,
+      "distinct_geometric_patterns": 85,
+      "boards_beyond_unique_geometric_patterns": 0,
+      "distinct_shape_multisets": 85,
+      "boards_at_least95pct_product_utilization": 6,
+      "pooled_net_utilization_pct": "90.58719837330255940054065163"
+    },
+    "EXTERNAL": {
+      "boards": 82,
+      "distinct_geometric_patterns": 82,
+      "boards_beyond_unique_geometric_patterns": 0,
+      "distinct_shape_multisets": 82,
+      "boards_at_least95pct_product_utilization": 29,
+      "pooled_net_utilization_pct": "93.90136416744777498836530961"
+    }
+  },
+  "F24": {
+    "SINGLE": {
+      "boards": 95,
+      "distinct_geometric_patterns": 95,
+      "boards_beyond_unique_geometric_patterns": 0,
+      "distinct_shape_multisets": 95,
+      "boards_at_least95pct_product_utilization": 20,
+      "pooled_net_utilization_pct": "91.26223266948613134556358647"
+    },
+    "EXTERNAL": {
+      "boards": 93,
+      "distinct_geometric_patterns": 92,
+      "boards_beyond_unique_geometric_patterns": 1,
+      "distinct_shape_multisets": 92,
+      "boards_at_least95pct_product_utilization": 20,
+      "pooled_net_utilization_pct": "93.22486132904497287987678188"
+    }
+  }
+}

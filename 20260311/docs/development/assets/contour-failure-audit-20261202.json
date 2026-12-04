@@ -1,0 +1,2092 @@
+{
+  "date": "2026-12-02",
+  "baseline_commit": "a43f462566bbab4ede7c8b37b56413875fd9a217",
+  "scope": "saved54-run audit, two fixed first-board microprofiles, deterministic contract examples; no new full-order run or algorithm edit",
+  "saved_log_summary": {
+    "full_candidate_cases": 10,
+    "partial_cases": 17,
+    "excess_boards_full_group": 3,
+    "excess_boards_partial_group": 32,
+    "partial_prefixes_already_forced_above_type": 16,
+    "partial_prefixes_cannot_strictly_beat_type": 17,
+    "partial_prefix_tie_only_cases": [
+      "F21"
+    ],
+    "q128_completed_directions": 10,
+    "all_directions": 14139,
+    "q1_completed_directions": 4087,
+    "closed_boards_without_completed_q1": 4960,
+    "all_closed_boards": 7074
+  },
+  "saved_case_metrics": [
+    {
+      "case": "F01",
+      "parts": 2819,
+      "complete": false,
+      "type_boards": 350,
+      "initial_boards": 350,
+      "final_boards": 350,
+      "delta_final_vs_type": 0,
+      "committed_boards": 569,
+      "committed_parts": 1291,
+      "unplaced_parts": 1528,
+      "committed_prefix_minimum_full_boards": 570,
+      "minimum_prefix_excess_vs_type": 220,
+      "completed_board_directions": 1138,
+      "q1_completed": 4,
+      "q128_completed": 0,
+      "q1_completion_percent": 0.351493848857645,
+      "boards_with_no_direction_q1_completed": 567,
+      "boards_packing_one_piece": 143,
+      "median_parts_per_committed_board": 2,
+      "first_board_allowance": 0.1485315199386503,
+      "last_board_allowance": 0.0071309434074074305,
+      "median_allowance": 0.08680470800775193,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.00703951748148145,
+      "terminal_validation_expiry_directions": 2
+    },
+    {
+      "case": "F02",
+      "parts": 2429,
+      "complete": false,
+      "type_boards": 390,
+      "initial_boards": 394,
+      "final_boards": 394,
+      "delta_final_vs_type": 4,
+      "committed_boards": 533,
+      "committed_parts": 1885,
+      "unplaced_parts": 544,
+      "committed_prefix_minimum_full_boards": 534,
+      "minimum_prefix_excess_vs_type": 144,
+      "completed_board_directions": 1066,
+      "q1_completed": 96,
+      "q128_completed": 0,
+      "q1_completion_percent": 9.00562851782364,
+      "boards_with_no_direction_q1_completed": 484,
+      "boards_packing_one_piece": 56,
+      "median_parts_per_committed_board": 4,
+      "first_board_allowance": 0.13861639027777778,
+      "last_board_allowance": 0.0025225820909092317,
+      "median_allowance": 0.1181033021764706,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.0024437500000000036,
+      "terminal_validation_expiry_directions": 1
+    },
+    {
+      "case": "F03",
+      "parts": 1234,
+      "complete": false,
+      "type_boards": 173,
+      "initial_boards": 176,
+      "final_boards": 176,
+      "delta_final_vs_type": 3,
+      "committed_boards": 174,
+      "committed_parts": 1232,
+      "unplaced_parts": 2,
+      "committed_prefix_minimum_full_boards": 175,
+      "minimum_prefix_excess_vs_type": 2,
+      "completed_board_directions": 348,
+      "q1_completed": 344,
+      "q128_completed": 0,
+      "q1_completion_percent": 98.85057471264368,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 6.0,
+      "first_board_allowance": 0.3244918755153374,
+      "last_board_allowance": 0.21597858399999836,
+      "median_allowance": 0.3161286790950158,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F04",
+      "parts": 1713,
+      "complete": false,
+      "type_boards": 217,
+      "initial_boards": 221,
+      "final_boards": 221,
+      "delta_final_vs_type": 4,
+      "committed_boards": 231,
+      "committed_parts": 1688,
+      "unplaced_parts": 25,
+      "committed_prefix_minimum_full_boards": 232,
+      "minimum_prefix_excess_vs_type": 15,
+      "completed_board_directions": 462,
+      "q1_completed": 213,
+      "q128_completed": 0,
+      "q1_completion_percent": 46.103896103896105,
+      "boards_with_no_direction_q1_completed": 109,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 7,
+      "first_board_allowance": 0.25397497012195125,
+      "last_board_allowance": 0.005324541000000238,
+      "median_allowance": 0.2468053005319149,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F05",
+      "parts": 2373,
+      "complete": false,
+      "type_boards": 404,
+      "initial_boards": 404,
+      "final_boards": 404,
+      "delta_final_vs_type": 0,
+      "committed_boards": 541,
+      "committed_parts": 1948,
+      "unplaced_parts": 425,
+      "committed_prefix_minimum_full_boards": 542,
+      "minimum_prefix_excess_vs_type": 138,
+      "completed_board_directions": 1082,
+      "q1_completed": 92,
+      "q128_completed": 0,
+      "q1_completion_percent": 8.502772643253234,
+      "boards_with_no_direction_q1_completed": 493,
+      "boards_packing_one_piece": 49,
+      "median_parts_per_committed_board": 4,
+      "first_board_allowance": 0.13379315508021392,
+      "last_board_allowance": 0.0019569017857143933,
+      "median_allowance": 0.1159913769379845,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.0018846726071427408,
+      "terminal_validation_expiry_directions": 2
+    },
+    {
+      "case": "F06",
+      "parts": 2465,
+      "complete": false,
+      "type_boards": 307,
+      "initial_boards": 307,
+      "final_boards": 307,
+      "delta_final_vs_type": 0,
+      "committed_boards": 488,
+      "committed_parts": 1395,
+      "unplaced_parts": 1070,
+      "committed_prefix_minimum_full_boards": 489,
+      "minimum_prefix_excess_vs_type": 182,
+      "completed_board_directions": 976,
+      "q1_completed": 53,
+      "q128_completed": 0,
+      "q1_completion_percent": 5.430327868852459,
+      "boards_with_no_direction_q1_completed": 459,
+      "boards_packing_one_piece": 85,
+      "median_parts_per_committed_board": 3.0,
+      "first_board_allowance": 0.17475292224295774,
+      "last_board_allowance": 0.005732453036363629,
+      "median_allowance": 0.10694581634231215,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.005624518181818158,
+      "terminal_validation_expiry_directions": 2
+    },
+    {
+      "case": "F07",
+      "parts": 2109,
+      "complete": false,
+      "type_boards": 245,
+      "initial_boards": 245,
+      "final_boards": 245,
+      "delta_final_vs_type": 0,
+      "committed_boards": 352,
+      "committed_parts": 1225,
+      "unplaced_parts": 884,
+      "committed_prefix_minimum_full_boards": 353,
+      "minimum_prefix_excess_vs_type": 108,
+      "completed_board_directions": 704,
+      "q1_completed": 91,
+      "q128_completed": 0,
+      "q1_completion_percent": 12.926136363636363,
+      "boards_with_no_direction_q1_completed": 300,
+      "boards_packing_one_piece": 22,
+      "median_parts_per_committed_board": 4.0,
+      "first_board_allowance": 0.21364406249999998,
+      "last_board_allowance": 0.010533958323529232,
+      "median_allowance": 0.1708544789808823,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.010217117647058708,
+      "terminal_validation_expiry_directions": 2
+    },
+    {
+      "case": "F08",
+      "parts": 1649,
+      "complete": false,
+      "type_boards": 198,
+      "initial_boards": 202,
+      "final_boards": 202,
+      "delta_final_vs_type": 4,
+      "committed_boards": 238,
+      "committed_parts": 1498,
+      "unplaced_parts": 151,
+      "committed_prefix_minimum_full_boards": 239,
+      "minimum_prefix_excess_vs_type": 41,
+      "completed_board_directions": 476,
+      "q1_completed": 169,
+      "q128_completed": 0,
+      "q1_completion_percent": 35.50420168067227,
+      "boards_with_no_direction_q1_completed": 148,
+      "boards_packing_one_piece": 6,
+      "median_parts_per_committed_board": 7.0,
+      "first_board_allowance": 0.275262518962963,
+      "last_board_allowance": 0.0007846083999993425,
+      "median_allowance": 0.2663070924090991,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.0006203749999997398,
+      "terminal_validation_expiry_directions": 2
+    },
+    {
+      "case": "F09",
+      "parts": 1244,
+      "complete": false,
+      "type_boards": 175,
+      "initial_boards": 178,
+      "final_boards": 178,
+      "delta_final_vs_type": 3,
+      "committed_boards": 176,
+      "committed_parts": 1243,
+      "unplaced_parts": 1,
+      "committed_prefix_minimum_full_boards": 177,
+      "minimum_prefix_excess_vs_type": 2,
+      "completed_board_directions": 352,
+      "q1_completed": 337,
+      "q128_completed": 0,
+      "q1_completion_percent": 95.73863636363636,
+      "boards_with_no_direction_q1_completed": 4,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 6.0,
+      "first_board_allowance": 0.31844427509638557,
+      "last_board_allowance": 0.2321328749999978,
+      "median_allowance": 0.3108037222013701,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F10",
+      "parts": 1114,
+      "complete": true,
+      "type_boards": 153,
+      "initial_boards": 154,
+      "final_boards": 152,
+      "delta_final_vs_type": -1,
+      "committed_boards": 152,
+      "committed_parts": 1114,
+      "unplaced_parts": 0,
+      "committed_prefix_minimum_full_boards": 152,
+      "minimum_prefix_excess_vs_type": -1,
+      "completed_board_directions": 303,
+      "q1_completed": 299,
+      "q128_completed": 0,
+      "q1_completion_percent": 98.67986798679868,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 6.5,
+      "first_board_allowance": 0.3655633206896552,
+      "last_board_allowance": 0.2790662499999996,
+      "median_allowance": 0.35459182310292997,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F11",
+      "parts": 2082,
+      "complete": false,
+      "type_boards": 240,
+      "initial_boards": 240,
+      "final_boards": 240,
+      "delta_final_vs_type": 0,
+      "committed_boards": 371,
+      "committed_parts": 1319,
+      "unplaced_parts": 763,
+      "committed_prefix_minimum_full_boards": 372,
+      "minimum_prefix_excess_vs_type": 132,
+      "completed_board_directions": 742,
+      "q1_completed": 122,
+      "q128_completed": 0,
+      "q1_completion_percent": 16.442048517520217,
+      "boards_with_no_direction_q1_completed": 304,
+      "boards_packing_one_piece": 48,
+      "median_parts_per_committed_board": 4,
+      "first_board_allowance": 0.22051577427391303,
+      "last_board_allowance": 0.0037626724137932253,
+      "median_allowance": 0.1662856029714286,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.003628367793103554,
+      "terminal_validation_expiry_directions": 1
+    },
+    {
+      "case": "F12",
+      "parts": 2460,
+      "complete": false,
+      "type_boards": 364,
+      "initial_boards": 364,
+      "final_boards": 364,
+      "delta_final_vs_type": 0,
+      "committed_boards": 559,
+      "committed_parts": 1485,
+      "unplaced_parts": 975,
+      "committed_prefix_minimum_full_boards": 560,
+      "minimum_prefix_excess_vs_type": 196,
+      "completed_board_directions": 1118,
+      "q1_completed": 35,
+      "q128_completed": 0,
+      "q1_completion_percent": 3.1305903398926653,
+      "boards_with_no_direction_q1_completed": 539,
+      "boards_packing_one_piece": 96,
+      "median_parts_per_committed_board": 3,
+      "first_board_allowance": 0.14303262914327486,
+      "last_board_allowance": 0.005015453947368361,
+      "median_allowance": 0.09660787195121949,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.0049239086315789665,
+      "terminal_validation_expiry_directions": 2
+    },
+    {
+      "case": "F13",
+      "parts": 787,
+      "complete": true,
+      "type_boards": 98,
+      "initial_boards": 99,
+      "final_boards": 99,
+      "delta_final_vs_type": 1,
+      "committed_boards": 99,
+      "committed_parts": 787,
+      "unplaced_parts": 0,
+      "committed_prefix_minimum_full_boards": 99,
+      "minimum_prefix_excess_vs_type": 1,
+      "completed_board_directions": 197,
+      "q1_completed": 182,
+      "q128_completed": 0,
+      "q1_completion_percent": 92.38578680203045,
+      "boards_with_no_direction_q1_completed": 7,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 7,
+      "first_board_allowance": 0.5689508009680851,
+      "last_board_allowance": 0.24403204100000409,
+      "median_allowance": 0.5540262278297873,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F14",
+      "parts": 989,
+      "complete": true,
+      "type_boards": 151,
+      "initial_boards": 153,
+      "final_boards": 152,
+      "delta_final_vs_type": 1,
+      "committed_boards": 152,
+      "committed_parts": 989,
+      "unplaced_parts": 0,
+      "committed_prefix_minimum_full_boards": 152,
+      "minimum_prefix_excess_vs_type": 1,
+      "completed_board_directions": 303,
+      "q1_completed": 303,
+      "q128_completed": 0,
+      "q1_completion_percent": 100.0,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 6.0,
+      "first_board_allowance": 0.37771712381560285,
+      "last_board_allowance": 0.23094795800000156,
+      "median_allowance": 0.3627760897256729,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F15",
+      "parts": 624,
+      "complete": true,
+      "type_boards": 84,
+      "initial_boards": 86,
+      "final_boards": 85,
+      "delta_final_vs_type": 1,
+      "committed_boards": 85,
+      "committed_parts": 624,
+      "unplaced_parts": 0,
+      "committed_prefix_minimum_full_boards": 85,
+      "minimum_prefix_excess_vs_type": 1,
+      "completed_board_directions": 169,
+      "q1_completed": 169,
+      "q128_completed": 0,
+      "q1_completion_percent": 100.0,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 7,
+      "first_board_allowance": 0.671221969275,
+      "last_board_allowance": 0.4829844169999973,
+      "median_allowance": 0.646406208325,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F16",
+      "parts": 546,
+      "complete": true,
+      "type_boards": 78,
+      "initial_boards": 78,
+      "final_boards": 78,
+      "delta_final_vs_type": 0,
+      "committed_boards": 78,
+      "committed_parts": 546,
+      "unplaced_parts": 0,
+      "committed_prefix_minimum_full_boards": 78,
+      "minimum_prefix_excess_vs_type": 0,
+      "completed_board_directions": 156,
+      "q1_completed": 156,
+      "q128_completed": 0,
+      "q1_completion_percent": 100.0,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 7.0,
+      "first_board_allowance": 0.7365684771643836,
+      "last_board_allowance": 0.5529953329999984,
+      "median_allowance": 0.7058679113866366,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F17",
+      "parts": 2135,
+      "complete": false,
+      "type_boards": 273,
+      "initial_boards": 277,
+      "final_boards": 277,
+      "delta_final_vs_type": 4,
+      "committed_boards": 401,
+      "committed_parts": 1465,
+      "unplaced_parts": 670,
+      "committed_prefix_minimum_full_boards": 402,
+      "minimum_prefix_excess_vs_type": 129,
+      "completed_board_directions": 802,
+      "q1_completed": 144,
+      "q128_completed": 0,
+      "q1_completion_percent": 17.955112219451372,
+      "boards_with_no_direction_q1_completed": 327,
+      "boards_packing_one_piece": 43,
+      "median_parts_per_committed_board": 4,
+      "first_board_allowance": 0.19387970706106872,
+      "last_board_allowance": 0.00326122175000013,
+      "median_allowance": 0.16134831148780493,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.003257311740740826,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F18",
+      "parts": 2137,
+      "complete": false,
+      "type_boards": 294,
+      "initial_boards": 299,
+      "final_boards": 299,
+      "delta_final_vs_type": 5,
+      "committed_boards": 409,
+      "committed_parts": 1500,
+      "unplaced_parts": 637,
+      "committed_prefix_minimum_full_boards": 410,
+      "minimum_prefix_excess_vs_type": 116,
+      "completed_board_directions": 818,
+      "q1_completed": 205,
+      "q128_completed": 0,
+      "q1_completion_percent": 25.061124694376527,
+      "boards_with_no_direction_q1_completed": 300,
+      "boards_packing_one_piece": 41,
+      "median_parts_per_committed_board": 4,
+      "first_board_allowance": 0.17898271024734982,
+      "last_board_allowance": 0.0031432983199999854,
+      "median_allowance": 0.16447705092222226,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.003013704999999902,
+      "terminal_validation_expiry_directions": 1
+    },
+    {
+      "case": "F19",
+      "parts": 202,
+      "complete": true,
+      "type_boards": 33,
+      "initial_boards": 33,
+      "final_boards": 33,
+      "delta_final_vs_type": 0,
+      "committed_boards": 33,
+      "committed_parts": 202,
+      "unplaced_parts": 0,
+      "committed_prefix_minimum_full_boards": 33,
+      "minimum_prefix_excess_vs_type": 0,
+      "completed_board_directions": 65,
+      "q1_completed": 65,
+      "q128_completed": 0,
+      "q1_completion_percent": 100.0,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 6,
+      "first_board_allowance": 1.9986424722222222,
+      "last_board_allowance": 0.4843652079999998,
+      "median_allowance": 1.9033704479166669,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F20",
+      "parts": 178,
+      "complete": true,
+      "type_boards": 28,
+      "initial_boards": 28,
+      "final_boards": 27,
+      "delta_final_vs_type": -1,
+      "committed_boards": 27,
+      "committed_parts": 178,
+      "unplaced_parts": 0,
+      "committed_prefix_minimum_full_boards": 27,
+      "minimum_prefix_excess_vs_type": -1,
+      "completed_board_directions": 53,
+      "q1_completed": 53,
+      "q128_completed": 10,
+      "q1_completion_percent": 100.0,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 6,
+      "first_board_allowance": 2.075843153846154,
+      "last_board_allowance": 3.0,
+      "median_allowance": 2.0760159545454546,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F21",
+      "parts": 301,
+      "complete": false,
+      "type_boards": 50,
+      "initial_boards": 50,
+      "final_boards": 50,
+      "delta_final_vs_type": 0,
+      "committed_boards": 49,
+      "committed_parts": 300,
+      "unplaced_parts": 1,
+      "committed_prefix_minimum_full_boards": 50,
+      "minimum_prefix_excess_vs_type": 0,
+      "completed_board_directions": 98,
+      "q1_completed": 98,
+      "q128_completed": 0,
+      "q1_completion_percent": 100.0,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 6,
+      "first_board_allowance": 1.2540334622093023,
+      "last_board_allowance": 0.7384086250000053,
+      "median_allowance": 1.166347263857143,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F22",
+      "parts": 851,
+      "complete": true,
+      "type_boards": 104,
+      "initial_boards": 105,
+      "final_boards": 105,
+      "delta_final_vs_type": 1,
+      "committed_boards": 105,
+      "committed_parts": 851,
+      "unplaced_parts": 0,
+      "committed_prefix_minimum_full_boards": 105,
+      "minimum_prefix_excess_vs_type": 1,
+      "completed_board_directions": 209,
+      "q1_completed": 209,
+      "q128_completed": 0,
+      "q1_completion_percent": 100.0,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 8,
+      "first_board_allowance": 0.5399215303030304,
+      "last_board_allowance": 0.29919116599999995,
+      "median_allowance": 0.5243206309387756,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F23",
+      "parts": 1,
+      "complete": true,
+      "type_boards": 1,
+      "initial_boards": 1,
+      "final_boards": 1,
+      "delta_final_vs_type": 0,
+      "committed_boards": 1,
+      "committed_parts": 1,
+      "unplaced_parts": 0,
+      "committed_prefix_minimum_full_boards": 1,
+      "minimum_prefix_excess_vs_type": 0,
+      "completed_board_directions": 1,
+      "q1_completed": 1,
+      "q128_completed": 0,
+      "q1_completion_percent": 100.0,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 1,
+      "median_parts_per_committed_board": 1,
+      "first_board_allowance": 3.0,
+      "last_board_allowance": 3.0,
+      "median_allowance": 3.0,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F24",
+      "parts": 739,
+      "complete": true,
+      "type_boards": 95,
+      "initial_boards": 96,
+      "final_boards": 96,
+      "delta_final_vs_type": 1,
+      "committed_boards": 96,
+      "committed_parts": 739,
+      "unplaced_parts": 0,
+      "committed_prefix_minimum_full_boards": 96,
+      "minimum_prefix_excess_vs_type": 1,
+      "completed_board_directions": 191,
+      "q1_completed": 191,
+      "q128_completed": 0,
+      "q1_completion_percent": 100.0,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 6.0,
+      "first_board_allowance": 0.5952335560222223,
+      "last_board_allowance": 0.44086470899999597,
+      "median_allowance": 0.5774506659338383,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F25",
+      "parts": 2416,
+      "complete": false,
+      "type_boards": 367,
+      "initial_boards": 369,
+      "final_boards": 369,
+      "delta_final_vs_type": 2,
+      "committed_boards": 523,
+      "committed_parts": 1840,
+      "unplaced_parts": 576,
+      "committed_prefix_minimum_full_boards": 524,
+      "minimum_prefix_excess_vs_type": 157,
+      "completed_board_directions": 1046,
+      "q1_completed": 81,
+      "q128_completed": 0,
+      "q1_completion_percent": 7.74378585086042,
+      "boards_with_no_direction_q1_completed": 481,
+      "boards_packing_one_piece": 60,
+      "median_parts_per_committed_board": 4,
+      "first_board_allowance": 0.14601523924927534,
+      "last_board_allowance": 0.0026016654411764465,
+      "median_allowance": 0.1192271413043478,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.0025218467941174752,
+      "terminal_validation_expiry_directions": 2
+    },
+    {
+      "case": "F26",
+      "parts": 1189,
+      "complete": false,
+      "type_boards": 157,
+      "initial_boards": 160,
+      "final_boards": 160,
+      "delta_final_vs_type": 3,
+      "committed_boards": 158,
+      "committed_parts": 1184,
+      "unplaced_parts": 5,
+      "committed_prefix_minimum_full_boards": 159,
+      "minimum_prefix_excess_vs_type": 2,
+      "completed_board_directions": 316,
+      "q1_completed": 310,
+      "q128_completed": 0,
+      "q1_completion_percent": 98.10126582278481,
+      "boards_with_no_direction_q1_completed": 0,
+      "boards_packing_one_piece": 0,
+      "median_parts_per_committed_board": 7.0,
+      "first_board_allowance": 0.3559412533557047,
+      "last_board_allowance": 0.23165358400000002,
+      "median_allowance": 0.34955574174752657,
+      "terminal_board_failed": false,
+      "terminal_board_allowance_seconds": null,
+      "terminal_validation_expiry_directions": 0
+    },
+    {
+      "case": "F27",
+      "parts": 2481,
+      "complete": false,
+      "type_boards": 317,
+      "initial_boards": 317,
+      "final_boards": 317,
+      "delta_final_vs_type": 0,
+      "committed_boards": 474,
+      "committed_parts": 1578,
+      "unplaced_parts": 903,
+      "committed_prefix_minimum_full_boards": 475,
+      "minimum_prefix_excess_vs_type": 158,
+      "completed_board_directions": 948,
+      "q1_completed": 65,
+      "q128_completed": 0,
+      "q1_completion_percent": 6.856540084388186,
+      "boards_with_no_direction_q1_completed": 438,
+      "boards_packing_one_piece": 67,
+      "median_parts_per_committed_board": 4.0,
+      "first_board_allowance": 0.1683653766891892,
+      "last_board_allowance": 0.0045322752093023095,
+      "median_allowance": 0.12606804899092566,
+      "terminal_board_failed": true,
+      "terminal_board_allowance_seconds": 0.004423147302325462,
+      "terminal_validation_expiry_directions": 0
+    }
+  ],
+  "budget_accounting": {
+    "summary": {
+      "uncapped_first_cases": 26,
+      "pre_first_allocation_max_seconds": 5.5787245,
+      "pre_first_allocation_median_seconds": 1.5366907294999947,
+      "terminal_failed_boards": 12,
+      "terminal_failed_boards_with_validation_expiry": 10
+    },
+    "cases": [
+      {
+        "case": "F01",
+        "initial_envelope_board_lower_bound": 326,
+        "first_allowance_seconds": 0.1485315199386503,
+        "pre_first_board_allocation_elapsed_seconds": 5.5787245,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 2,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.5067376659999994,
+        "terminal_board_allowance_seconds": 0.00703951748148145
+      },
+      {
+        "case": "F02",
+        "initial_envelope_board_lower_bound": 360,
+        "first_allowance_seconds": 0.13861639027777778,
+        "pre_first_board_allocation_elapsed_seconds": 4.0980994999999965,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 1,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.025873209000003783,
+        "terminal_board_allowance_seconds": 0.0024437500000000036
+      },
+      {
+        "case": "F03",
+        "initial_envelope_board_lower_bound": 163,
+        "first_allowance_seconds": 0.3244918755153374,
+        "pre_first_board_allocation_elapsed_seconds": 1.107824291,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F04",
+        "initial_envelope_board_lower_bound": 205,
+        "first_allowance_seconds": 0.25397497012195125,
+        "pre_first_board_allocation_elapsed_seconds": 1.935131124999991,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F05",
+        "initial_envelope_board_lower_bound": 374,
+        "first_allowance_seconds": 0.13379315508021392,
+        "pre_first_board_allocation_elapsed_seconds": 3.961359999999992,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 2,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.0003464580000027695,
+        "terminal_board_allowance_seconds": 0.0018846726071427408
+      },
+      {
+        "case": "F06",
+        "initial_envelope_board_lower_bound": 284,
+        "first_allowance_seconds": 0.17475292224295774,
+        "pre_first_board_allocation_elapsed_seconds": 4.370170082999998,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 2,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.2501660419999965,
+        "terminal_board_allowance_seconds": 0.005624518181818158
+      },
+      {
+        "case": "F07",
+        "initial_envelope_board_lower_bound": 236,
+        "first_allowance_seconds": 0.21364406249999998,
+        "pre_first_board_allocation_elapsed_seconds": 3.5800012500000022,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 2,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.21640258299999715,
+        "terminal_board_allowance_seconds": 0.010217117647058708
+      },
+      {
+        "case": "F08",
+        "initial_envelope_board_lower_bound": 189,
+        "first_allowance_seconds": 0.275262518962963,
+        "pre_first_board_allocation_elapsed_seconds": 1.9753839159999913,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 2,
+        "remaining_parent_search_time_lower_bound_at_failure": 0,
+        "terminal_board_allowance_seconds": 0.0006203749999997398
+      },
+      {
+        "case": "F09",
+        "initial_envelope_board_lower_bound": 166,
+        "first_allowance_seconds": 0.31844427509638557,
+        "pre_first_board_allocation_elapsed_seconds": 1.1382503339999985,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F10",
+        "initial_envelope_board_lower_bound": 145,
+        "first_allowance_seconds": 0.3655633206896552,
+        "pre_first_board_allocation_elapsed_seconds": 0.9933184999999938,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F11",
+        "initial_envelope_board_lower_bound": 230,
+        "first_allowance_seconds": 0.22051577427391303,
+        "pre_first_board_allocation_elapsed_seconds": 3.2813719170000013,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 1,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.05924487499999742,
+        "terminal_board_allowance_seconds": 0.003628367793103554
+      },
+      {
+        "case": "F12",
+        "initial_envelope_board_lower_bound": 342,
+        "first_allowance_seconds": 0.14303262914327486,
+        "pre_first_board_allocation_elapsed_seconds": 5.082840832999999,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 2,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.21919675000000183,
+        "terminal_board_allowance_seconds": 0.0049239086315789665
+      },
+      {
+        "case": "F13",
+        "initial_envelope_board_lower_bound": 94,
+        "first_allowance_seconds": 0.5689508009680851,
+        "pre_first_board_allocation_elapsed_seconds": 0.5186247089999938,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F14",
+        "initial_envelope_board_lower_bound": 141,
+        "first_allowance_seconds": 0.37771712381560285,
+        "pre_first_board_allocation_elapsed_seconds": 0.7418855419999986,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F15",
+        "initial_envelope_board_lower_bound": 80,
+        "first_allowance_seconds": 0.671221969275,
+        "pre_first_board_allocation_elapsed_seconds": 0.30224245800000205,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F16",
+        "initial_envelope_board_lower_bound": 73,
+        "first_allowance_seconds": 0.7365684771643836,
+        "pre_first_board_allocation_elapsed_seconds": 0.2305011669999999,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F17",
+        "initial_envelope_board_lower_bound": 262,
+        "first_allowance_seconds": 0.19387970706106872,
+        "pre_first_board_allocation_elapsed_seconds": 3.2035167499999986,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.03743562500000053,
+        "terminal_board_allowance_seconds": 0.003257311740740826
+      },
+      {
+        "case": "F18",
+        "initial_envelope_board_lower_bound": 283,
+        "first_allowance_seconds": 0.17898271024734982,
+        "pre_first_board_allocation_elapsed_seconds": 3.347892999999999,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 1,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.029012000000001592,
+        "terminal_board_allowance_seconds": 0.003013704999999902
+      },
+      {
+        "case": "F19",
+        "initial_envelope_board_lower_bound": 27,
+        "first_allowance_seconds": 1.9986424722222222,
+        "pre_first_board_allocation_elapsed_seconds": 0.036653250000000526,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F20",
+        "initial_envelope_board_lower_bound": 26,
+        "first_allowance_seconds": 2.075843153846154,
+        "pre_first_board_allocation_elapsed_seconds": 0.028078000000000713,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F21",
+        "initial_envelope_board_lower_bound": 43,
+        "first_allowance_seconds": 1.2540334622093023,
+        "pre_first_board_allocation_elapsed_seconds": 0.07656112499999779,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F22",
+        "initial_envelope_board_lower_bound": 99,
+        "first_allowance_seconds": 0.5399215303030304,
+        "pre_first_board_allocation_elapsed_seconds": 0.5477684999999965,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F23",
+        "initial_envelope_board_lower_bound": 1,
+        "first_allowance_seconds": 3.0,
+        "pre_first_board_allocation_elapsed_seconds": null,
+        "preparation_recovery_is_uncapped": false,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F24",
+        "initial_envelope_board_lower_bound": 90,
+        "first_allowance_seconds": 0.5952335560222223,
+        "pre_first_board_allocation_elapsed_seconds": 0.4289799579999922,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F25",
+        "initial_envelope_board_lower_bound": 345,
+        "first_allowance_seconds": 0.14601523924927534,
+        "pre_first_board_allocation_elapsed_seconds": 3.6247424590000037,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 2,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.03311412499999733,
+        "terminal_board_allowance_seconds": 0.0025218467941174752
+      },
+      {
+        "case": "F26",
+        "initial_envelope_board_lower_bound": 149,
+        "first_allowance_seconds": 0.3559412533557047,
+        "pre_first_board_allocation_elapsed_seconds": 0.9647532500000011,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": false,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": null,
+        "terminal_board_allowance_seconds": null
+      },
+      {
+        "case": "F27",
+        "initial_envelope_board_lower_bound": 296,
+        "first_allowance_seconds": 0.1683653766891892,
+        "pre_first_board_allocation_elapsed_seconds": 4.1638485,
+        "preparation_recovery_is_uncapped": true,
+        "preparation_includes_JSON_initials_and_setup": true,
+        "terminal_board_failed": true,
+        "terminal_validation_expired_directions": 0,
+        "remaining_parent_search_time_lower_bound_at_failure": 0.12956924999999586,
+        "terminal_board_allowance_seconds": 0.004423147302325462
+      }
+    ]
+  },
+  "appendability_check": {
+    "protocol": "For each saved board, reconstruct demand before that board and check first legal current X-view insertion of a later item; independently verify witness. No insertion applied to stored layout and no optimization.",
+    "checked_type_boards": 825,
+    "checked_contour_boards": 828,
+    "type_appendable_boards": 0,
+    "contour_appendable_boards": 32,
+    "independent_decimal_verification": {
+      "verified_insertions": 32,
+      "at_least_one_direction_q1_completed": 26,
+      "all_attempted_directions_q1_completed": 24,
+      "unique_case_item_witnesses": 18,
+      "no_search_called": true
+    },
+    "cases": [
+      {
+        "case": "F10",
+        "arms": {
+          "TYPE": {
+            "boards": 153,
+            "checked_boards": 153,
+            "appendable_boards": 0
+          },
+          "CONTOUR": {
+            "boards": 152,
+            "checked_boards": 152,
+            "appendable_boards": 5
+          }
+        }
+      },
+      {
+        "case": "F13",
+        "arms": {
+          "TYPE": {
+            "boards": 98,
+            "checked_boards": 98,
+            "appendable_boards": 0
+          },
+          "CONTOUR": {
+            "boards": 99,
+            "checked_boards": 99,
+            "appendable_boards": 10
+          }
+        }
+      },
+      {
+        "case": "F14",
+        "arms": {
+          "TYPE": {
+            "boards": 151,
+            "checked_boards": 151,
+            "appendable_boards": 0
+          },
+          "CONTOUR": {
+            "boards": 152,
+            "checked_boards": 152,
+            "appendable_boards": 2
+          }
+        }
+      },
+      {
+        "case": "F15",
+        "arms": {
+          "TYPE": {
+            "boards": 84,
+            "checked_boards": 84,
+            "appendable_boards": 0
+          },
+          "CONTOUR": {
+            "boards": 85,
+            "checked_boards": 85,
+            "appendable_boards": 2
+          }
+        }
+      },
+      {
+        "case": "F16",
+        "arms": {
+          "TYPE": {
+            "boards": 78,
+            "checked_boards": 78,
+            "appendable_boards": 0
+          },
+          "CONTOUR": {
+            "boards": 78,
+            "checked_boards": 78,
+            "appendable_boards": 3
+          }
+        }
+      },
+      {
+        "case": "F19",
+        "arms": {
+          "TYPE": {
+            "boards": 33,
+            "checked_boards": 33,
+            "appendable_boards": 0
+          },
+          "CONTOUR": {
+            "boards": 33,
+            "checked_boards": 33,
+            "appendable_boards": 2
+          }
+        }
+      },
+      {
+        "case": "F20",
+        "arms": {
+          "TYPE": {
+            "boards": 28,
+            "checked_boards": 28,
+            "appendable_boards": 0
+          },
+          "CONTOUR": {
+            "boards": 27,
+            "checked_boards": 27,
+            "appendable_boards": 0
+          }
+        }
+      },
+      {
+        "case": "F22",
+        "arms": {
+          "TYPE": {
+            "boards": 104,
+            "checked_boards": 104,
+            "appendable_boards": 0
+          },
+          "CONTOUR": {
+            "boards": 105,
+            "checked_boards": 105,
+            "appendable_boards": 1
+          }
+        }
+      },
+      {
+        "case": "F23",
+        "arms": {
+          "TYPE": {
+            "boards": 1,
+            "checked_boards": 1,
+            "appendable_boards": 0
+          },
+          "CONTOUR": {
+            "boards": 1,
+            "checked_boards": 1,
+            "appendable_boards": 0
+          }
+        }
+      },
+      {
+        "case": "F24",
+        "arms": {
+          "TYPE": {
+            "boards": 95,
+            "checked_boards": 95,
+            "appendable_boards": 0
+          },
+          "CONTOUR": {
+            "boards": 96,
+            "checked_boards": 96,
+            "appendable_boards": 7
+          }
+        }
+      }
+    ],
+    "limitations": [
+      "32 witnesses cover18distinct case-item pairs; insertion opportunities overlap and cannot be summed into32moves or32boards saved.",
+      "Zero found under current candidate family is not an optimality certificate.",
+      "This check covers10complete contour cases, not the missing partial-prefix geometries."
+    ]
+  },
+  "controlled_contract_examples": {
+    "legal_subset_sealing_counterexample": {
+      "fixed_call_limit": 10,
+      "returned_legal_nonempty": true,
+      "returned_items": 1,
+      "q1_complete": false,
+      "interrupted": true,
+      "packing_with_complete_q1_fits_all_on_one_board": true,
+      "sealing_this_subset_requires_at_least_two_boards": true
+    },
+    "tail_area_lower_bound_counterexample": {
+      "area_board_lower_bound": 1,
+      "geometric_minimum_boards": 2,
+      "remaining_search_seconds": 2,
+      "formula_board_allowance_seconds": 2.0,
+      "reservation_for_second_board_seconds": 0,
+      "proof": "fixed orientation: neither horizontal nor vertical separation fits; each item alone fits",
+      "also_requires_two_with_90_degree_rotation": true
+    }
+  },
+  "first_board_microprofiles": [
+    {
+      "case": "F01",
+      "parts": 2819,
+      "q1_times_seconds": [
+        0.06869795799999999,
+        0.06581504199999999,
+        0.06621783300000003
+      ],
+      "q1_median_seconds": 0.06621783300000003,
+      "q1_meta": {
+        "automatic_prefix_selection": false,
+        "seed_placements": 0,
+        "nodes_expanded": 4,
+        "children_evaluated": 3305,
+        "passes_completed": [
+          1
+        ],
+        "interrupted": false,
+        "direction": "X",
+        "queue_sizes": [
+          1
+        ]
+      },
+      "fixed_state_and_counters_equal": true,
+      "root_physical_action_orders_X_Y_equal": true,
+      "root_actions": 2257,
+      "profile_functions": [
+        {
+          "module": "contour_constructor.py",
+          "name": "complete_board",
+          "line": 271,
+          "calls": 1,
+          "self_seconds": 0.0035765050000000002,
+          "cumulative_seconds": 0.123568042
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_actions",
+          "line": 232,
+          "calls": 3309,
+          "self_seconds": 0.022471631000000002,
+          "cumulative_seconds": 0.08296574500000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_open",
+          "line": 48,
+          "calls": 64229,
+          "self_seconds": 0.006118923,
+          "cumulative_seconds": 0.045884422
+        },
+        {
+          "module": "contour_order.py",
+          "name": "require_open",
+          "line": 21,
+          "calls": 64229,
+          "self_seconds": 0.011294634000000001,
+          "cumulative_seconds": 0.039765499
+        },
+        {
+          "module": "budget.py",
+          "name": "require_open",
+          "line": 79,
+          "calls": 64229,
+          "self_seconds": 0.008804707,
+          "cumulative_seconds": 0.021761207
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_advance",
+          "line": 153,
+          "calls": 3305,
+          "self_seconds": 0.005225715000000001,
+          "cumulative_seconds": 0.015087356000000001
+        },
+        {
+          "module": "budget.py",
+          "name": "now",
+          "line": 63,
+          "calls": 128458,
+          "self_seconds": 0.009013884,
+          "cumulative_seconds": 0.013481656000000002
+        },
+        {
+          "module": "budget.py",
+          "name": "expired",
+          "line": 75,
+          "calls": 64229,
+          "self_seconds": 0.006184502000000001,
+          "cumulative_seconds": 0.012956500000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_problem",
+          "line": 53,
+          "calls": 1,
+          "self_seconds": 0.0018466020000000001,
+          "cumulative_seconds": 0.010367125000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_identity",
+          "line": 220,
+          "calls": 16522,
+          "self_seconds": 0.002309647,
+          "cumulative_seconds": 0.007176284000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_best_key",
+          "line": 228,
+          "calls": 6610,
+          "self_seconds": 0.000837768,
+          "cumulative_seconds": 0.003910932000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_queue_key",
+          "line": 224,
+          "calls": 4956,
+          "self_seconds": 0.000797749,
+          "cumulative_seconds": 0.0037882260000000004
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 262,
+          "calls": 24220,
+          "self_seconds": 0.0018050610000000002,
+          "cumulative_seconds": 0.0032434720000000003
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 261,
+          "calls": 57817,
+          "self_seconds": 0.0029067570000000003,
+          "cumulative_seconds": 0.0029067570000000003
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 260,
+          "calls": 54901,
+          "self_seconds": 0.0026359060000000004,
+          "cumulative_seconds": 0.0026359060000000004
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 221,
+          "calls": 38303,
+          "self_seconds": 0.00213062,
+          "cumulative_seconds": 0.00213062
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 176,
+          "calls": 10964,
+          "self_seconds": 0.001031321,
+          "cumulative_seconds": 0.001511603
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_overlaps",
+          "line": 93,
+          "calls": 12032,
+          "self_seconds": 0.0014384110000000001,
+          "cumulative_seconds": 0.0014384110000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<setcomp>",
+          "line": 256,
+          "calls": 9025,
+          "self_seconds": 0.000994577,
+          "cumulative_seconds": 0.000994577
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<setcomp>",
+          "line": 255,
+          "calls": 9025,
+          "self_seconds": 0.0009706710000000001,
+          "cumulative_seconds": 0.0009706710000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "guide_value",
+          "line": 214,
+          "calls": 4956,
+          "self_seconds": 0.000817564,
+          "cumulative_seconds": 0.000941807
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "__init__",
+          "line": 126,
+          "calls": 3305,
+          "self_seconds": 0.0008305960000000001,
+          "cumulative_seconds": 0.0009019360000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<dictcomp>",
+          "line": 317,
+          "calls": 1651,
+          "self_seconds": 0.00020791800000000002,
+          "cumulative_seconds": 0.0008805880000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "remaining",
+          "line": 139,
+          "calls": 1052,
+          "self_seconds": 0.000272098,
+          "cumulative_seconds": 0.000511631
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 142,
+          "calls": 8454,
+          "self_seconds": 0.00023953300000000003,
+          "cumulative_seconds": 0.00023953300000000003
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 75,
+          "calls": 2820,
+          "self_seconds": 0.000235137,
+          "cumulative_seconds": 0.000235137
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_make_state",
+          "line": 183,
+          "calls": 1,
+          "self_seconds": 8.340000000000001e-07,
+          "cumulative_seconds": 0.00014350000000000002
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_derived",
+          "line": 99,
+          "calls": 1,
+          "self_seconds": 7.3663e-05,
+          "cumulative_seconds": 0.000142666
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<dictcomp>",
+          "line": 79,
+          "calls": 1,
+          "self_seconds": 9.9083e-05,
+          "cumulative_seconds": 9.9083e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 80,
+          "calls": 2820,
+          "self_seconds": 6.721e-05,
+          "cumulative_seconds": 6.721e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 117,
+          "calls": 2820,
+          "self_seconds": 6.346100000000001e-05,
+          "cumulative_seconds": 6.346100000000001e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_as_state",
+          "line": 146,
+          "calls": 1,
+          "self_seconds": 9.170000000000001e-07,
+          "cumulative_seconds": 2.0830000000000002e-06
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_boxes",
+          "line": 84,
+          "calls": 11,
+          "self_seconds": 1.54e-06,
+          "cumulative_seconds": 1.54e-06
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 305,
+          "calls": 10,
+          "self_seconds": 8.33e-07,
+          "cumulative_seconds": 8.33e-07
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 304,
+          "calls": 10,
+          "self_seconds": 7.5e-07,
+          "cumulative_seconds": 7.5e-07
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 112,
+          "calls": 2,
+          "self_seconds": 4.1700000000000004e-07,
+          "cumulative_seconds": 5.000000000000001e-07
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 290,
+          "calls": 2,
+          "self_seconds": 2.92e-07,
+          "cumulative_seconds": 2.92e-07
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 111,
+          "calls": 1,
+          "self_seconds": 1.2500000000000002e-07,
+          "cumulative_seconds": 1.2500000000000002e-07
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<setcomp>",
+          "line": 113,
+          "calls": 1,
+          "self_seconds": 1.2500000000000002e-07,
+          "cumulative_seconds": 1.2500000000000002e-07
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 106,
+          "calls": 1,
+          "self_seconds": 8.400000000000001e-08,
+          "cumulative_seconds": 8.400000000000001e-08
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<setcomp>",
+          "line": 102,
+          "calls": 1,
+          "self_seconds": 8.3e-08,
+          "cumulative_seconds": 8.3e-08
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 114,
+          "calls": 1,
+          "self_seconds": 8.3e-08,
+          "cumulative_seconds": 8.3e-08
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 115,
+          "calls": 1,
+          "self_seconds": 4.1e-08,
+          "cumulative_seconds": 4.1e-08
+        }
+      ]
+    },
+    {
+      "case": "F15",
+      "parts": 624,
+      "q1_times_seconds": [
+        0.011391125000000002,
+        0.010885792000000005,
+        0.01098795800000002
+      ],
+      "q1_median_seconds": 0.01098795800000002,
+      "q1_meta": {
+        "automatic_prefix_selection": false,
+        "seed_placements": 0,
+        "nodes_expanded": 3,
+        "children_evaluated": 608,
+        "passes_completed": [
+          1
+        ],
+        "interrupted": false,
+        "direction": "X",
+        "queue_sizes": [
+          1
+        ]
+      },
+      "fixed_state_and_counters_equal": true,
+      "root_physical_action_orders_X_Y_equal": true,
+      "root_actions": 547,
+      "profile_functions": [
+        {
+          "module": "contour_constructor.py",
+          "name": "complete_board",
+          "line": 271,
+          "calls": 1,
+          "self_seconds": 0.00067162,
+          "cumulative_seconds": 0.020907792
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_actions",
+          "line": 232,
+          "calls": 611,
+          "self_seconds": 0.00371964,
+          "cumulative_seconds": 0.013287904000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_open",
+          "line": 48,
+          "calls": 10664,
+          "self_seconds": 0.001042306,
+          "cumulative_seconds": 0.00772951
+        },
+        {
+          "module": "contour_order.py",
+          "name": "require_open",
+          "line": 21,
+          "calls": 10664,
+          "self_seconds": 0.001901523,
+          "cumulative_seconds": 0.006687204
+        },
+        {
+          "module": "budget.py",
+          "name": "require_open",
+          "line": 79,
+          "calls": 10664,
+          "self_seconds": 0.00149645,
+          "cumulative_seconds": 0.0036618680000000004
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_advance",
+          "line": 153,
+          "calls": 608,
+          "self_seconds": 0.000918711,
+          "cumulative_seconds": 0.002591752
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_problem",
+          "line": 53,
+          "calls": 1,
+          "self_seconds": 0.00036932,
+          "cumulative_seconds": 0.002261375
+        },
+        {
+          "module": "budget.py",
+          "name": "now",
+          "line": 63,
+          "calls": 21328,
+          "self_seconds": 0.0015105420000000001,
+          "cumulative_seconds": 0.0022517680000000003
+        },
+        {
+          "module": "budget.py",
+          "name": "expired",
+          "line": 75,
+          "calls": 10664,
+          "self_seconds": 0.001037463,
+          "cumulative_seconds": 0.002165418
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_identity",
+          "line": 220,
+          "calls": 3038,
+          "self_seconds": 0.000437183,
+          "cumulative_seconds": 0.0012600390000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_best_key",
+          "line": 228,
+          "calls": 1216,
+          "self_seconds": 0.000157892,
+          "cumulative_seconds": 0.000705137
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_queue_key",
+          "line": 224,
+          "calls": 911,
+          "self_seconds": 0.000142168,
+          "cumulative_seconds": 0.0006756920000000001
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 262,
+          "calls": 3035,
+          "self_seconds": 0.000218056,
+          "cumulative_seconds": 0.00038013600000000005
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 221,
+          "calls": 6378,
+          "self_seconds": 0.000356391,
+          "cumulative_seconds": 0.000356391
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 261,
+          "calls": 7169,
+          "self_seconds": 0.000344906,
+          "cumulative_seconds": 0.000344906
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 260,
+          "calls": 7139,
+          "self_seconds": 0.00034474900000000004,
+          "cumulative_seconds": 0.00034474900000000004
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 176,
+          "calls": 1884,
+          "self_seconds": 0.000176073,
+          "cumulative_seconds": 0.000257861
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "guide_value",
+          "line": 214,
+          "calls": 911,
+          "self_seconds": 0.000151767,
+          "cumulative_seconds": 0.00017599800000000002
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_overlaps",
+          "line": 93,
+          "calls": 1274,
+          "self_seconds": 0.00016208000000000002,
+          "cumulative_seconds": 0.00016208000000000002
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "__init__",
+          "line": 126,
+          "calls": 608,
+          "self_seconds": 0.000146796,
+          "cumulative_seconds": 0.00015150500000000002
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<dictcomp>",
+          "line": 317,
+          "calls": 303,
+          "self_seconds": 3.7856000000000005e-05,
+          "cumulative_seconds": 0.00014978500000000002
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<setcomp>",
+          "line": 255,
+          "calls": 1638,
+          "self_seconds": 0.000146338,
+          "cumulative_seconds": 0.000146338
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<setcomp>",
+          "line": 256,
+          "calls": 1638,
+          "self_seconds": 0.000145301,
+          "cumulative_seconds": 0.000145301
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "remaining",
+          "line": 139,
+          "calls": 64,
+          "self_seconds": 3.7017e-05,
+          "cumulative_seconds": 7.7002e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 142,
+          "calls": 1247,
+          "self_seconds": 3.9985000000000004e-05,
+          "cumulative_seconds": 3.9985000000000004e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_make_state",
+          "line": 183,
+          "calls": 1,
+          "self_seconds": 7.49e-07,
+          "cumulative_seconds": 3.9916e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_derived",
+          "line": 99,
+          "calls": 1,
+          "self_seconds": 2.0830000000000002e-05,
+          "cumulative_seconds": 3.9167e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 75,
+          "calls": 625,
+          "self_seconds": 3.7464e-05,
+          "cumulative_seconds": 3.7464e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<dictcomp>",
+          "line": 79,
+          "calls": 1,
+          "self_seconds": 1.775e-05,
+          "cumulative_seconds": 1.775e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 80,
+          "calls": 625,
+          "self_seconds": 1.4961000000000001e-05,
+          "cumulative_seconds": 1.4961000000000001e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 117,
+          "calls": 625,
+          "self_seconds": 1.3503000000000001e-05,
+          "cumulative_seconds": 1.3503000000000001e-05
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_as_state",
+          "line": 146,
+          "calls": 1,
+          "self_seconds": 9.160000000000001e-07,
+          "cumulative_seconds": 1.875e-06
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "_boxes",
+          "line": 84,
+          "calls": 7,
+          "self_seconds": 1.085e-06,
+          "cumulative_seconds": 1.085e-06
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 112,
+          "calls": 2,
+          "self_seconds": 3.75e-07,
+          "cumulative_seconds": 4.5800000000000005e-07
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 304,
+          "calls": 6,
+          "self_seconds": 4.5800000000000005e-07,
+          "cumulative_seconds": 4.5800000000000005e-07
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 305,
+          "calls": 6,
+          "self_seconds": 4.16e-07,
+          "cumulative_seconds": 4.16e-07
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 290,
+          "calls": 2,
+          "self_seconds": 2.91e-07,
+          "cumulative_seconds": 2.91e-07
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<setcomp>",
+          "line": 102,
+          "calls": 1,
+          "self_seconds": 8.3e-08,
+          "cumulative_seconds": 8.3e-08
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<setcomp>",
+          "line": 113,
+          "calls": 1,
+          "self_seconds": 8.3e-08,
+          "cumulative_seconds": 8.3e-08
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 114,
+          "calls": 1,
+          "self_seconds": 8.3e-08,
+          "cumulative_seconds": 8.3e-08
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 106,
+          "calls": 1,
+          "self_seconds": 4.2000000000000006e-08,
+          "cumulative_seconds": 4.2000000000000006e-08
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 111,
+          "calls": 1,
+          "self_seconds": 4.2000000000000006e-08,
+          "cumulative_seconds": 4.2000000000000006e-08
+        },
+        {
+          "module": "contour_constructor.py",
+          "name": "<genexpr>",
+          "line": 115,
+          "calls": 1,
+          "self_seconds": 4.2000000000000006e-08,
+          "cumulative_seconds": 4.2000000000000006e-08
+        }
+      ]
+    }
+  ],
+  "scalar_preference_checks": [
+    {
+      "case": "F13",
+      "both_patterns_source_geometry_valid": true,
+      "scalar_incumbent_prefers_contour": true,
+      "first_profit_percent_change": 3.7896527689064152,
+      "first_product_utilization_percentage_point_change": -0.49640553614619726,
+      "full_order_contour_minus_type_boards": 1
+    },
+    {
+      "case": "F15",
+      "both_patterns_source_geometry_valid": true,
+      "scalar_incumbent_prefers_contour": true,
+      "first_profit_percent_change": 1.4245499855483956,
+      "first_product_utilization_percentage_point_change": -2.4232061273851113,
+      "full_order_contour_minus_type_boards": 1
+    },
+    {
+      "case": "F22",
+      "both_patterns_source_geometry_valid": true,
+      "scalar_incumbent_prefers_contour": true,
+      "first_profit_percent_change": 2.0610147237681398,
+      "first_product_utilization_percentage_point_change": -3.7006181134103735,
+      "full_order_contour_minus_type_boards": 1
+    }
+  ],
+  "source_unchanged": true,
+  "automatic_prefix_selection": false,
+  "new_full_order_runs": 0,
+  "interpretation": {
+    "confirmed": [
+      "Nonempty legal subset is committed without checking selected-state closure.",
+      "4960 of 7074 committed boards had no attempted direction finish q1. This flag alone does not determine layout quality.",
+      "32 of 828 complete-candidate boards have a legal positive-profit insertion;24 of these had all attempted directions finishq1.",
+      "Keeping the sealed prefix fixed,16 of 17 unfinished cases are already forced to lose toTYPE;F21 can at best tie.",
+      "Three saved first-board comparisons prefer higher profit despite lower product area.",
+      "Initial/preparation before first-board allocation consumed at most 5.578725 seconds in 26 uncapped cases; full-stage historical timings are not logged."
+    ],
+    "not_established": [
+      "How many boards closure repair would save.",
+      "The causal board-count contribution of the profit exponent.",
+      "Per-phase time shares of the original54runs.",
+      "Global ineffectiveness of contour search or restricted prefixes."
+    ]
+  },
+  "next_priority": "Define and verify completion of the selected board state before irreversible sealing; then separate basic construction from optional wide search; retain current scoring until a separate objective ablation.",
+  "source_sha256": {
+    "src/inrp/contour_order.py": "fafa5214eff0b66e206884a1f7571bfdf922a452474042879d9653400bb930f2",
+    "src/inrp/contour_constructor.py": "d96695e3aaf48667d2b08e323af5346b0cf8e29540617c6ec6e9113cd8fc0258",
+    "src/inrp/independent_constructor.py": "c692f8d19950c29db5cc390512e1ee5eff8ba83e133e1c7a927dfd6f7c6d3932"
+  },
+  "limitations": [
+    "Microprofile timings are new diagnostics, not observed phase durations of the original54runs.",
+    "Passing q1 does not certify packing quality or optimality.",
+    "Saved profit preference contradictions do not isolate a causal effect on full-order count.",
+    "32 extra final boards from 17 fallback cases is an accounting decomposition, not a guaranteed gain from repair.",
+    "Sealed-prefix board bounds assume the driver keeps those closed boards fixed."
+  ],
+  "verification": {
+    "independent_exact_insertions_verified": 32,
+    "all_old_outputs_and_inputs_unchanged": true,
+    "full_suite_passed": 658,
+    "skipped": 3,
+    "new_full_order_runs": 0,
+    "algorithm_changes": 0
+  }
+}

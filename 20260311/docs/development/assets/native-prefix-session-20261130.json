@@ -1,0 +1,141 @@
+{
+  "order": "F15",
+  "parts": 624,
+  "modes": [
+    {
+      "mode": "independent",
+      "constructions": 5,
+      "construction_seconds": 0.0013890820000000003,
+      "elapsed_seconds": 0.209865167,
+      "queries": [
+        {
+          "query": 0,
+          "prefix_length": 0,
+          "complete": true,
+          "boards": 87,
+          "status": "searched",
+          "prefix_cache_hits": 0,
+          "prefix_expansions": 0,
+          "nodes_expanded": 624,
+          "solve_seconds": 0.0402915
+        },
+        {
+          "query": 1,
+          "prefix_length": 1,
+          "complete": true,
+          "boards": 85,
+          "status": "searched",
+          "prefix_cache_hits": 0,
+          "prefix_expansions": 1,
+          "nodes_expanded": 623,
+          "solve_seconds": 0.04213075
+        },
+        {
+          "query": 2,
+          "prefix_length": 2,
+          "complete": true,
+          "boards": 85,
+          "status": "searched",
+          "prefix_cache_hits": 0,
+          "prefix_expansions": 2,
+          "nodes_expanded": 622,
+          "solve_seconds": 0.042805
+        },
+        {
+          "query": 3,
+          "prefix_length": 2,
+          "complete": true,
+          "boards": 86,
+          "status": "searched",
+          "prefix_cache_hits": 0,
+          "prefix_expansions": 2,
+          "nodes_expanded": 622,
+          "solve_seconds": 0.042767541
+        },
+        {
+          "query": 4,
+          "prefix_length": 1,
+          "complete": true,
+          "boards": 86,
+          "status": "searched",
+          "prefix_cache_hits": 0,
+          "prefix_expansions": 1,
+          "nodes_expanded": 623,
+          "solve_seconds": 0.039922333
+        }
+      ]
+    },
+    {
+      "mode": "shared",
+      "constructions": 1,
+      "construction_seconds": 0.000260417,
+      "elapsed_seconds": 0.206782334,
+      "queries": [
+        {
+          "query": 0,
+          "prefix_length": 0,
+          "complete": true,
+          "boards": 87,
+          "status": "searched",
+          "prefix_cache_hits": 0,
+          "prefix_expansions": 0,
+          "nodes_expanded": 624,
+          "solve_seconds": 0.040316208
+        },
+        {
+          "query": 1,
+          "prefix_length": 1,
+          "complete": true,
+          "boards": 85,
+          "status": "searched",
+          "prefix_cache_hits": 0,
+          "prefix_expansions": 1,
+          "nodes_expanded": 623,
+          "solve_seconds": 0.042772375
+        },
+        {
+          "query": 2,
+          "prefix_length": 2,
+          "complete": true,
+          "boards": 85,
+          "status": "searched",
+          "prefix_cache_hits": 1,
+          "prefix_expansions": 1,
+          "nodes_expanded": 622,
+          "solve_seconds": 0.042169875
+        },
+        {
+          "query": 3,
+          "prefix_length": 2,
+          "complete": true,
+          "boards": 86,
+          "status": "searched",
+          "prefix_cache_hits": 1,
+          "prefix_expansions": 1,
+          "nodes_expanded": 622,
+          "solve_seconds": 0.041201375
+        },
+        {
+          "query": 4,
+          "prefix_length": 1,
+          "complete": true,
+          "boards": 86,
+          "status": "searched",
+          "prefix_cache_hits": 0,
+          "prefix_expansions": 1,
+          "nodes_expanded": 623,
+          "solve_seconds": 0.039643541
+        }
+      ]
+    }
+  ],
+  "actual_puct": 0,
+  "whole_order_improvement_claim": false,
+  "native_checks_passed": 19,
+  "shared_frontier_resumption": false,
+  "global_incumbent_used_for_candidate_pruning": false,
+  "fixed_queue_width": 1,
+  "guide_id": 0,
+  "direction": "X",
+  "factory_orders": 1
+}

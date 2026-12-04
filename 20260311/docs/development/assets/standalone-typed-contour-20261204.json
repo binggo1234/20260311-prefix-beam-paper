@@ -1,0 +1,187 @@
+{
+  "summary": {
+    "date": "2026-12-04",
+    "case": "F15",
+    "parts": 624,
+    "current_boards": 85,
+    "standalone_boards": 82,
+    "current_utilization_percent": 90.58719837330256,
+    "standalone_utilization_percent": 93.90136416744778,
+    "gain_percentage_points": 3.314165794145225,
+    "standalone_seconds": 10.078078709,
+    "same86board_initial": true,
+    "runtime_dependencies": [
+      "system libc++",
+      "system libSystem"
+    ],
+    "upstream_runtime_used": false,
+    "subprocess_calls": 82,
+    "all_subprocesses_are_project_core": true,
+    "posthoc_known_patterns_matched": 55,
+    "posthoc_known_patterns_compared": 82,
+    "no_saved_layout_input": true,
+    "no_prefix_increment_claim": true,
+    "not_a_novel_algorithm_claim": true
+  },
+  "paired_runs": [
+    {
+      "arm": "CURRENT",
+      "status": "passed",
+      "boards": 85,
+      "parts": 624,
+      "net_utilization_percent": 90.58719837330256,
+      "elapsed_seconds": 54.045472958000005,
+      "initial_boards": 86,
+      "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+      "best_source": "contour",
+      "source_geometry_and_inventory_verified": true,
+      "output_sha256": "6f1ea609c13fded10d8c34a0b4b0a421fe275cebd19f1379bac0443eae4e4cc7",
+      "upstream_runtime_used": false,
+      "worker_wall_seconds": 54.095357833
+    },
+    {
+      "arm": "STANDALONE",
+      "status": "passed",
+      "boards": 82,
+      "parts": 624,
+      "net_utilization_percent": 93.90136416744778,
+      "elapsed_seconds": 10.078078709,
+      "initial_boards": 86,
+      "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+      "best_source": "board_candidate",
+      "source_geometry_and_inventory_verified": true,
+      "output_sha256": "ee644f1876e5c090c5ca4b056f0af6a1608626696ac07c0f99e8d533cdbb7170",
+      "upstream_runtime_used": false,
+      "candidate_complete": true,
+      "candidate_boards": 82,
+      "backend_error": null,
+      "interrupted": false,
+      "board_calls": 82,
+      "nodes": 155530,
+      "children": 32043167,
+      "dominance_rejections": 34901,
+      "worker_wall_seconds": 10.151314083000003
+    }
+  ],
+  "diagnostics": [
+    {
+      "board": 1,
+      "status": "failed",
+      "error": "BudgetExpired: standalone_core_process",
+      "seconds": 3,
+      "reserve_seconds": 0.15,
+      "observed_parent_timeout_seconds": 2.845445334,
+      "original_run_aborted_before_second_target": true
+    },
+    {
+      "board": 42,
+      "status": "passed",
+      "parts": 6,
+      "profit": 272410119035.98932,
+      "reference_profit": 272410119035.9893,
+      "ratio": 1.0000000000000002,
+      "seconds": 0.087682792,
+      "geometry_verified": true,
+      "meta": {
+        "backend": "project standalone typed contour",
+        "profit": 272410119035.9893,
+        "direction": "X",
+        "interrupted": false,
+        "nodes_expanded": 1553,
+        "children_generated": 342759,
+        "dominance_rejections": 194,
+        "upstream_runtime_used": false
+      }
+    }
+  ],
+  "post_timeout_debug": {
+    "scope": "Post-timeout diagnosis, not a replacement for the failed3s observation",
+    "provided_core_allowance": 1,
+    "parts": 5,
+    "geometry_verified": true,
+    "profit": 308657419159.28827,
+    "reference_profit": 308657419159.28827
+  },
+  "protocol": {
+    "total_seconds": 60,
+    "closing_reserve": 6,
+    "watchdog": 70,
+    "runs_each": 1,
+    "order": [
+      "CURRENT",
+      "STANDALONE"
+    ],
+    "profit_exponent": 1.1,
+    "guide": 5,
+    "widths": [
+      1,
+      128
+    ],
+    "X_Y_parallel": true,
+    "no_parameter_tuning": true,
+    "separately_frozen_review_fix_confirmation": true
+  },
+  "tests": {
+    "full_passed": 702,
+    "skipped": 3,
+    "standalone_passed": 8,
+    "sanitized_cases": 24
+  },
+  "pre_review_paired_runs": [
+    {
+      "arm": "CURRENT",
+      "status": "passed",
+      "boards": 85,
+      "parts": 624,
+      "net_utilization_percent": 90.58719837330256,
+      "elapsed_seconds": 54.049921624999996,
+      "initial_boards": 86,
+      "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+      "best_source": "contour",
+      "source_geometry_and_inventory_verified": true,
+      "output_sha256": "1091876dc50b21ee90baa70651a12db2ffa417db4f491edf6161e962d6071ecd",
+      "upstream_runtime_used": false,
+      "worker_wall_seconds": 54.103722291
+    },
+    {
+      "arm": "STANDALONE",
+      "status": "passed",
+      "boards": 82,
+      "parts": 624,
+      "net_utilization_percent": 93.90136416744778,
+      "elapsed_seconds": 9.021265833,
+      "initial_boards": 86,
+      "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+      "best_source": "board_candidate",
+      "source_geometry_and_inventory_verified": true,
+      "output_sha256": "736a33d73f2d87f0e6641581bd9178dc424d258504d9f4ce76a52d28e3e0ccad",
+      "upstream_runtime_used": false,
+      "candidate_complete": true,
+      "candidate_boards": 82,
+      "backend_error": null,
+      "interrupted": false,
+      "board_calls": 82,
+      "nodes": 155530,
+      "children": 32043167,
+      "dominance_rejections": 34901,
+      "worker_wall_seconds": 9.105769917000003
+    }
+  ],
+  "review": {
+    "critical": [],
+    "important": [
+      "Invalidated history iterator after swap/pop",
+      "Positive low-profit complete child lost to floating-point tie; also X/Y merge"
+    ],
+    "minor_deferred": [
+      "Strict direction/interruption response-header validation"
+    ],
+    "declined_to_judge": [],
+    "iterator_reproduction_limit": "Apple libc++ runtime did not reproduce a crash; Clang iterator analyzer produced no warning. Source review confirms invalidation; use safe index traversal and sanitizer stress.",
+    "important_resolved": [
+      "Index traversal replaces invalidated history iterator",
+      "Equal rounded profit favors more pieces at node and X/Y result selection"
+    ]
+  },
+  "revision": "post-review safety/numerical fix confirmation; no search tuning"
+}

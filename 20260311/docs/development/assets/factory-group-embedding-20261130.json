@@ -1,0 +1,124 @@
+[
+  {
+    "task": "F15",
+    "pieces": 624,
+    "baseline_span": 545,
+    "cells": [
+      {
+        "cell": "original",
+        "candidate_boards": 85,
+        "net_util_pct": 90.58719837330254,
+        "target_boards": 3,
+        "max_exact_on_one": 2,
+        "max_same_shape_on_one": 3
+      },
+      {
+        "cell": "order",
+        "candidate_boards": 85,
+        "net_util_pct": 90.58719837330254,
+        "target_boards": 3,
+        "max_exact_on_one": 2,
+        "max_same_shape_on_one": 3
+      },
+      {
+        "cell": "adjacent",
+        "candidate_boards": 85,
+        "net_util_pct": 90.58719837330254,
+        "target_boards": 3,
+        "max_exact_on_one": 2,
+        "max_same_shape_on_one": 3
+      },
+      {
+        "cell": "both",
+        "candidate_boards": 85,
+        "net_util_pct": 90.58719837330254,
+        "target_boards": 3,
+        "max_exact_on_one": 2,
+        "max_same_shape_on_one": 3
+      }
+    ],
+    "archived_traces": {
+      "SINGLE": {
+        "distinct_complete": 200,
+        "min_exact_span": 545,
+        "exact_four_on_one": 0,
+        "shape_four_on_one": 0
+      },
+      "PAIR_RANDOM": {
+        "distinct_complete": 140,
+        "min_exact_span": 529,
+        "exact_four_on_one": 0,
+        "shape_four_on_one": 0
+      }
+    },
+    "joint_cell_entry": {
+      "previous_pieces": 4,
+      "open_boards": 4,
+      "required_envelope_pct_of_trimmed_board": 99.04948474645444,
+      "largest_remaining_area_pct": 64.01469237832875,
+      "first_target_on_existing_board": true,
+      "first_split_at_piece": 2
+    }
+  },
+  {
+    "task": "F24",
+    "pieces": 739,
+    "baseline_span": 677,
+    "cells": [
+      {
+        "cell": "original",
+        "candidate_boards": 95,
+        "net_util_pct": 91.26223266948614,
+        "target_boards": 3,
+        "max_exact_on_one": 2,
+        "max_same_shape_on_one": 2
+      },
+      {
+        "cell": "order",
+        "candidate_boards": 96,
+        "net_util_pct": 90.31158441251232,
+        "target_boards": 3,
+        "max_exact_on_one": 2,
+        "max_same_shape_on_one": 3
+      },
+      {
+        "cell": "adjacent",
+        "candidate_boards": 96,
+        "net_util_pct": 90.31158441251232,
+        "target_boards": 2,
+        "max_exact_on_one": 3,
+        "max_same_shape_on_one": 3
+      },
+      {
+        "cell": "both",
+        "candidate_boards": 96,
+        "net_util_pct": 90.31158441251232,
+        "target_boards": 2,
+        "max_exact_on_one": 3,
+        "max_same_shape_on_one": 3
+      }
+    ],
+    "archived_traces": {
+      "SINGLE": {
+        "distinct_complete": 153,
+        "min_exact_span": 472,
+        "exact_four_on_one": 0,
+        "shape_four_on_one": 0
+      },
+      "PAIR_RANDOM": {
+        "distinct_complete": 114,
+        "min_exact_span": 472,
+        "exact_four_on_one": 0,
+        "shape_four_on_one": 0
+      }
+    },
+    "joint_cell_entry": {
+      "previous_pieces": 2,
+      "open_boards": 2,
+      "required_envelope_pct_of_trimmed_board": 99.36467367275448,
+      "largest_remaining_area_pct": 58.824745774240725,
+      "first_target_on_existing_board": true,
+      "first_split_at_piece": 2
+    }
+  }
+]

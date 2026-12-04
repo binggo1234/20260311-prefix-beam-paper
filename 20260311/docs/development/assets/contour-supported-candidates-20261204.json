@@ -1,0 +1,475 @@
+{
+  "date": "2026-12-04",
+  "scope": "One exact candidate traversal optimization; two fixed real single-board subproblems and one paired full F15 order",
+  "only_production_change": "Remove unsupported standalone flush-wall coordinates from _actions",
+  "reference": "PackingSolver 0.1.1397 compact contour/type candidate design; independent derivation using existing support rules, no upstream code copied",
+  "fixed_work": [
+    {
+      "board": 1,
+      "direction": "X",
+      "parents": 25,
+      "children": 10943,
+      "all_fields_and_action_order_equal": true,
+      "top128_equal": true,
+      "fixed160_expansion_state_and_counters_equal": true,
+      "baseline_budget_polls": 123632,
+      "optimized_budget_polls": 72288,
+      "times": {
+        "baseline": [
+          0.10739112500000003,
+          0.10843008399999987,
+          0.10913829200000014
+        ],
+        "optimized": [
+          0.08079704200000004,
+          0.0794797920000001,
+          0.08019562499999999
+        ]
+      },
+      "baseline_median": 0.10843008399999987,
+      "optimized_median": 0.08019562499999999,
+      "speed_ratio": 1.3520698167761631
+    },
+    {
+      "board": 1,
+      "direction": "Y",
+      "parents": 25,
+      "children": 10943,
+      "all_fields_and_action_order_equal": true,
+      "top128_equal": true,
+      "fixed160_expansion_state_and_counters_equal": true,
+      "baseline_budget_polls": 123632,
+      "optimized_budget_polls": 72288,
+      "times": {
+        "baseline": [
+          0.10856512499999971,
+          0.10776062500000005,
+          0.10935529200000005
+        ],
+        "optimized": [
+          0.08181787500000004,
+          0.08022533400000009,
+          0.07985395799999928
+        ]
+      },
+      "baseline_median": 0.10856512499999971,
+      "optimized_median": 0.08022533400000009,
+      "speed_ratio": 1.3532523903234803
+    },
+    {
+      "board": 42,
+      "direction": "X",
+      "parents": 25,
+      "children": 13774,
+      "all_fields_and_action_order_equal": true,
+      "top128_equal": true,
+      "fixed160_expansion_state_and_counters_equal": true,
+      "baseline_budget_polls": 117982,
+      "optimized_budget_polls": 78371,
+      "times": {
+        "baseline": [
+          0.11502666600000033,
+          0.11418116699999992,
+          0.11261991599999988
+        ],
+        "optimized": [
+          0.09137054199999994,
+          0.09181270799999997,
+          0.09244641599999959
+        ]
+      },
+      "baseline_median": 0.11418116699999992,
+      "optimized_median": 0.09181270799999997,
+      "speed_ratio": 1.2436314044892343
+    },
+    {
+      "board": 42,
+      "direction": "Y",
+      "parents": 25,
+      "children": 13774,
+      "all_fields_and_action_order_equal": true,
+      "top128_equal": true,
+      "fixed160_expansion_state_and_counters_equal": true,
+      "baseline_budget_polls": 117982,
+      "optimized_budget_polls": 78371,
+      "times": {
+        "baseline": [
+          0.11519558300000021,
+          0.1138373339999994,
+          0.11505325000000077
+        ],
+        "optimized": [
+          0.09222141599999922,
+          0.09300270800000021,
+          0.09219533300000116
+        ]
+      },
+      "baseline_median": 0.11505325000000077,
+      "optimized_median": 0.09222141599999922,
+      "speed_ratio": 1.2475762679679712
+    }
+  ],
+  "timed_single_board": [
+    {
+      "board": 1,
+      "version": "baseline",
+      "parts": 3,
+      "profit": 308202120729.95544,
+      "reference_profit": 308657419159.28827,
+      "profit_ratio": 0.9985249068997825,
+      "geometry_and_state_verified": true,
+      "worker_seconds": 2.852023542,
+      "directions": [
+        {
+          "automatic_prefix_selection": false,
+          "seed_placements": 0,
+          "nodes_expanded": 231,
+          "children_evaluated": 93128,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "direction": "X",
+          "queue_sizes": [
+            1,
+            128
+          ],
+          "profit": 308202120729.95544,
+          "parts": 3
+        },
+        {
+          "automatic_prefix_selection": false,
+          "seed_placements": 0,
+          "nodes_expanded": 232,
+          "children_evaluated": 93914,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "direction": "Y",
+          "queue_sizes": [
+            1,
+            128
+          ],
+          "profit": 308202120729.95544,
+          "parts": 3
+        }
+      ]
+    },
+    {
+      "board": 1,
+      "version": "optimized",
+      "parts": 4,
+      "profit": 308268704673.9383,
+      "reference_profit": 308657419159.28827,
+      "profit_ratio": 0.9987406280840139,
+      "geometry_and_state_verified": true,
+      "worker_seconds": 2.8520372920000003,
+      "directions": [
+        {
+          "automatic_prefix_selection": false,
+          "seed_placements": 0,
+          "nodes_expanded": 419,
+          "children_evaluated": 96345,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "direction": "X",
+          "queue_sizes": [
+            1,
+            128
+          ],
+          "profit": 308268704673.9383,
+          "parts": 4
+        },
+        {
+          "automatic_prefix_selection": false,
+          "seed_placements": 0,
+          "nodes_expanded": 417,
+          "children_evaluated": 96660,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "direction": "Y",
+          "queue_sizes": [
+            1,
+            128
+          ],
+          "profit": 308268704673.9383,
+          "parts": 4
+        }
+      ]
+    },
+    {
+      "board": 42,
+      "version": "baseline",
+      "parts": 7,
+      "profit": 258424422188.4187,
+      "reference_profit": 272410119035.9893,
+      "profit_ratio": 0.9486594077449712,
+      "geometry_and_state_verified": true,
+      "worker_seconds": 2.8515596249999993,
+      "directions": [
+        {
+          "automatic_prefix_selection": false,
+          "seed_placements": 0,
+          "nodes_expanded": 201,
+          "children_evaluated": 100994,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "direction": "X",
+          "queue_sizes": [
+            1,
+            128
+          ],
+          "profit": 258424422188.4187,
+          "parts": 7
+        },
+        {
+          "automatic_prefix_selection": false,
+          "seed_placements": 0,
+          "nodes_expanded": 214,
+          "children_evaluated": 100597,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "direction": "Y",
+          "queue_sizes": [
+            1,
+            128
+          ],
+          "profit": 256959875217.16553,
+          "parts": 8
+        }
+      ]
+    },
+    {
+      "board": 42,
+      "version": "optimized",
+      "parts": 7,
+      "profit": 258424422188.4187,
+      "reference_profit": 272410119035.9893,
+      "profit_ratio": 0.9486594077449712,
+      "geometry_and_state_verified": true,
+      "worker_seconds": 2.851624375,
+      "directions": [
+        {
+          "automatic_prefix_selection": false,
+          "seed_placements": 0,
+          "nodes_expanded": 251,
+          "children_evaluated": 123625,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "direction": "X",
+          "queue_sizes": [
+            1,
+            128
+          ],
+          "profit": 258424422188.4187,
+          "parts": 7
+        },
+        {
+          "automatic_prefix_selection": false,
+          "seed_placements": 0,
+          "nodes_expanded": 264,
+          "children_evaluated": 121450,
+          "passes_completed": [
+            1
+          ],
+          "interrupted": true,
+          "direction": "Y",
+          "queue_sizes": [
+            1,
+            128
+          ],
+          "profit": 256959875217.16553,
+          "parts": 8
+        }
+      ]
+    }
+  ],
+  "full_F15_order": [
+    {
+      "version": "baseline",
+      "status": "passed",
+      "boards": 85,
+      "net_utilization_percent": 90.58719837330256,
+      "initial_boards": 86,
+      "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+      "initial_seconds": 0.310807417,
+      "elapsed_seconds": 54.038785959,
+      "basic_complete": true,
+      "wide_complete": false,
+      "selected_candidate_phase": "basic",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 85,
+          "boards_completed": 85,
+          "items_packed": 624,
+          "closed_states_verified": 85,
+          "appendable_states": 0,
+          "elapsed_seconds": 5.847157542,
+          "work_by_role": {
+            "basic": {
+              "calls": 169,
+              "nodes": 1389,
+              "children": 231714,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 16,
+          "items_packed": 63,
+          "closed_states_verified": 16,
+          "appendable_states": 0,
+          "elapsed_seconds": 47.839627667,
+          "work_by_role": {
+            "basic": {
+              "calls": 32,
+              "nodes": 154,
+              "children": 33089,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 32,
+              "nodes": 7256,
+              "children": 3104980,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 32,
+              "nodes": 38,
+              "children": 89,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ],
+      "source_and_geometry_verified": true,
+      "output_sha256": "194c81030e4b1c154b9ba117a317d6e27e2a68d3b8bef0b173fdb43f3c37dc36",
+      "worker_wall_seconds": 54.649094833999996
+    },
+    {
+      "version": "optimized",
+      "status": "passed",
+      "boards": 85,
+      "net_utilization_percent": 90.58719837330256,
+      "initial_boards": 86,
+      "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+      "initial_seconds": 0.304859625,
+      "elapsed_seconds": 54.039197208000004,
+      "basic_complete": true,
+      "wide_complete": false,
+      "selected_candidate_phase": "basic",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 85,
+          "boards_completed": 85,
+          "items_packed": 624,
+          "closed_states_verified": 85,
+          "appendable_states": 0,
+          "elapsed_seconds": 4.197587166,
+          "work_by_role": {
+            "basic": {
+              "calls": 169,
+              "nodes": 1389,
+              "children": 231714,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 17,
+          "items_packed": 74,
+          "closed_states_verified": 17,
+          "appendable_states": 0,
+          "elapsed_seconds": 49.494991875000004,
+          "work_by_role": {
+            "basic": {
+              "calls": 34,
+              "nodes": 163,
+              "children": 34848,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 34,
+              "nodes": 12453,
+              "children": 3428086,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 34,
+              "nodes": 33,
+              "children": 0,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ],
+      "source_and_geometry_verified": true,
+      "output_sha256": "cb04e42304fcb1e1dc9bd78bc9b443c128af1e6c510ffffc3b0a981d09d0dfda",
+      "worker_wall_seconds": 54.651032959000005
+    }
+  ],
+  "material_board_savings": 0,
+  "full_order_geometries_verified": true,
+  "same_initial_layout": true,
+  "tests": {
+    "targeted_passed": 57,
+    "full_passed": 676,
+    "skipped": 3
+  },
+  "limits": [
+    "Single-board profit ratio is not utilization",
+    "Shallow timings are not whole-solver speedups",
+    "One timed observation per version; no statistical stability claim",
+    "TYPE84 and native82 are historical witnesses, not concurrent arms",
+    "No full27 rerun and no prefix increment evaluated"
+  ]
+}

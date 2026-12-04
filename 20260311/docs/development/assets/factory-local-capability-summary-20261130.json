@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-30",
+  "tables": 2,
+  "scope": "two exposed four-piece subsets, not full factory orders or an online policy comparison",
+  "cases": [
+    {
+      "task": "F15",
+      "valid": true,
+      "table_complete": true,
+      "family": {
+        "initial_boards": [
+          2,
+          2
+        ],
+        "initial_best": 2,
+        "distinct_initial_sequences": 1,
+        "expected_complete_starts": 25,
+        "K1_sequences": 4,
+        "K2_sequences": 12,
+        "ALL24_sequences": 24,
+        "K1_min": 1,
+        "K2_min": 1,
+        "ALL24_min": 1,
+        "initial_plus_K1_min": 1,
+        "initial_plus_K2_min": 1,
+        "K1_one_board_sequences": 1,
+        "K2_one_board_sequences": 2,
+        "ALL24_one_board_sequences": 3,
+        "interpretation": "one_item_family_reaches_one_board"
+      },
+      "geometry_records": 26,
+      "initial_starts": 2,
+      "candidate_starts": 23,
+      "candidate_completed": 23,
+      "total_starts": 25,
+      "unique_sequences": 24,
+      "proposals": 24,
+      "duplicates": 1,
+      "stop_reason": "proposal_quota",
+      "pipeline_s": 0.203318375,
+      "parent_s": 0.2797321669999999,
+      "audit_execution_attempts": []
+    },
+    {
+      "task": "F24",
+      "valid": true,
+      "table_complete": true,
+      "family": {
+        "initial_boards": [
+          2,
+          2
+        ],
+        "initial_best": 2,
+        "distinct_initial_sequences": 1,
+        "expected_complete_starts": 25,
+        "K1_sequences": 4,
+        "K2_sequences": 12,
+        "ALL24_sequences": 24,
+        "K1_min": 1,
+        "K2_min": 1,
+        "ALL24_min": 1,
+        "initial_plus_K1_min": 1,
+        "initial_plus_K2_min": 1,
+        "K1_one_board_sequences": 1,
+        "K2_one_board_sequences": 1,
+        "ALL24_one_board_sequences": 1,
+        "interpretation": "one_item_family_reaches_one_board"
+      },
+      "geometry_records": 26,
+      "initial_starts": 2,
+      "candidate_starts": 23,
+      "candidate_completed": 23,
+      "total_starts": 25,
+      "unique_sequences": 24,
+      "proposals": 24,
+      "duplicates": 1,
+      "stop_reason": "proposal_quota",
+      "pipeline_s": 0.20707925,
+      "parent_s": 0.2767270420000001,
+      "audit_execution_attempts": []
+    }
+  ],
+  "frozen_files_unchanged": 2526,
+  "external_solver_calls": 0,
+  "production_default_changed": false,
+  "prefix_limit_changed": false,
+  "new_heuristic": false,
+  "full_order_saving_or_innovation_proven": false
+}

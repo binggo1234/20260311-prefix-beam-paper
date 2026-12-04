@@ -1,0 +1,3 @@
+arm,boards,parts,net_utilization_percent,elapsed_seconds,worker_wall_seconds,initial_boards,source_geometry_and_inventory_verified,upstream_runtime_used
+CURRENT,85,624,90.58719837330256,54.045472958000005,54.095357833,86,True,False
+STANDALONE,82,624,93.90136416744778,10.078078709,10.151314083000003,86,True,False

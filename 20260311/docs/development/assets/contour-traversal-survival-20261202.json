@@ -1,0 +1,940 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "beff1e3abd88f51a01151930c8addc17292d2c9c",
+  "production_algorithm_changed": false,
+  "automatic_prefix_selection": false,
+  "profit_guide_candidates_ties_and_queue_unchanged": true,
+  "protocol": {
+    "fixed_targets": [
+      1,
+      42
+    ],
+    "directions": [
+      "X",
+      "Y"
+    ],
+    "hotspot_work": "root plus first 24 parents among top-128 first-layer states, per case/direction",
+    "candidate_sequences_checked": 100,
+    "output_actions_checked": 49434,
+    "trace_queue_sizes": [
+      1,
+      128
+    ],
+    "diagnostic_seconds_cap_per_trace": 60,
+    "trace_stop": "first completed layer with no compatible state, witness depth, or budget expiry",
+    "profile_timing_is_not_runtime_benchmark": true
+  },
+  "results": [
+    {
+      "board": 1,
+      "hotspots": [
+        {
+          "direction": "X",
+          "parents": 25,
+          "all_candidate_sequences_equal": true,
+          "counters": {
+            "remaining_ids_scanned": 15576,
+            "canonical_types": 8156,
+            "orientations_seen": 16312,
+            "orientations_fit_board": 13656,
+            "coordinate_pairs": 75774,
+            "left_support_failed": 37518,
+            "bottom_support_failed": 28983,
+            "support_passed": 24052,
+            "yielded": 10943,
+            "pairs_with_globally_unsupported_flush_coordinate": 51344,
+            "support_rejected": 51722,
+            "collision_box_checks": 23505,
+            "collision_rejected": 13109
+          },
+          "globally_unsupported_pair_percent": 67.7593897642991,
+          "profile_seconds": 0.11831816700000003,
+          "profile_functions": [
+            {
+              "name": "_actions",
+              "line": 232,
+              "calls": 10968,
+              "self_seconds": 0.040301750000000004,
+              "cumulative_seconds": 0.11762333500000001
+            },
+            {
+              "name": "_open",
+              "line": 48,
+              "calls": 91350,
+              "self_seconds": 0.008301521000000001,
+              "cumulative_seconds": 0.039083947
+            },
+            {
+              "name": "<genexpr>",
+              "line": 262,
+              "calls": 47557,
+              "self_seconds": 0.003375233,
+              "cumulative_seconds": 0.006089608000000001
+            },
+            {
+              "name": "<genexpr>",
+              "line": 261,
+              "calls": 93960,
+              "self_seconds": 0.0049471310000000004,
+              "cumulative_seconds": 0.0049471310000000004
+            },
+            {
+              "name": "<genexpr>",
+              "line": 260,
+              "calls": 76926,
+              "self_seconds": 0.0035396190000000004,
+              "cumulative_seconds": 0.0035396190000000004
+            },
+            {
+              "name": "_overlaps",
+              "line": 93,
+              "calls": 23505,
+              "self_seconds": 0.002714375,
+              "cumulative_seconds": 0.002714375
+            },
+            {
+              "name": "<setcomp>",
+              "line": 256,
+              "calls": 13656,
+              "self_seconds": 0.0013223100000000002,
+              "cumulative_seconds": 0.0013223100000000002
+            },
+            {
+              "name": "<setcomp>",
+              "line": 255,
+              "calls": 13656,
+              "self_seconds": 0.001216564,
+              "cumulative_seconds": 0.001216564
+            },
+            {
+              "name": "_boxes",
+              "line": 84,
+              "calls": 49,
+              "self_seconds": 8.453e-06,
+              "cumulative_seconds": 8.453e-06
+            },
+            {
+              "name": "remaining",
+              "line": 139,
+              "calls": 24,
+              "self_seconds": 3.5840000000000003e-06,
+              "cumulative_seconds": 3.5840000000000003e-06
+            }
+          ]
+        },
+        {
+          "direction": "Y",
+          "parents": 25,
+          "all_candidate_sequences_equal": true,
+          "counters": {
+            "remaining_ids_scanned": 15576,
+            "canonical_types": 8156,
+            "orientations_seen": 16312,
+            "orientations_fit_board": 13656,
+            "coordinate_pairs": 75774,
+            "left_support_failed": 28983,
+            "bottom_support_failed": 37518,
+            "support_passed": 24052,
+            "yielded": 10943,
+            "pairs_with_globally_unsupported_flush_coordinate": 51344,
+            "support_rejected": 51722,
+            "collision_box_checks": 23505,
+            "collision_rejected": 13109
+          },
+          "globally_unsupported_pair_percent": 67.7593897642991,
+          "profile_seconds": 0.12084087500000029,
+          "profile_functions": [
+            {
+              "name": "_actions",
+              "line": 232,
+              "calls": 10968,
+              "self_seconds": 0.041348338000000005,
+              "cumulative_seconds": 0.12013838700000001
+            },
+            {
+              "name": "_open",
+              "line": 48,
+              "calls": 91350,
+              "self_seconds": 0.008482318,
+              "cumulative_seconds": 0.039960657000000004
+            },
+            {
+              "name": "<genexpr>",
+              "line": 262,
+              "calls": 47557,
+              "self_seconds": 0.0034646990000000003,
+              "cumulative_seconds": 0.005951409
+            },
+            {
+              "name": "<genexpr>",
+              "line": 260,
+              "calls": 93960,
+              "self_seconds": 0.005231462,
+              "cumulative_seconds": 0.005231462
+            },
+            {
+              "name": "<genexpr>",
+              "line": 261,
+              "calls": 76926,
+              "self_seconds": 0.0035094880000000003,
+              "cumulative_seconds": 0.0035094880000000003
+            },
+            {
+              "name": "_overlaps",
+              "line": 93,
+              "calls": 23505,
+              "self_seconds": 0.00248671,
+              "cumulative_seconds": 0.00248671
+            },
+            {
+              "name": "<setcomp>",
+              "line": 255,
+              "calls": 13656,
+              "self_seconds": 0.00138481,
+              "cumulative_seconds": 0.00138481
+            },
+            {
+              "name": "<setcomp>",
+              "line": 256,
+              "calls": 13656,
+              "self_seconds": 0.0011801230000000002,
+              "cumulative_seconds": 0.0011801230000000002
+            },
+            {
+              "name": "_boxes",
+              "line": 84,
+              "calls": 49,
+              "self_seconds": 7.71e-06,
+              "cumulative_seconds": 7.71e-06
+            },
+            {
+              "name": "remaining",
+              "line": 139,
+              "calls": 24,
+              "self_seconds": 2.542e-06,
+              "cumulative_seconds": 2.542e-06
+            }
+          ]
+        }
+      ],
+      "survival": [
+        {
+          "direction": "X",
+          "stop_reason": "witness_depth_completed",
+          "diagnostic_seconds_instrumented": 2.4376228749999997,
+          "layers": [
+            {
+              "depth": 1,
+              "generated": 547,
+              "compatible_generated": 1,
+              "batch_events": 3,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 2,
+              "generated": 89033,
+              "compatible_generated": 1,
+              "batch_events": 689,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 3,
+              "generated": 4423,
+              "compatible_generated": 1,
+              "batch_events": 33,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 4,
+              "generated": 1734,
+              "compatible_generated": 1,
+              "batch_events": 12,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 5,
+              "generated": 507,
+              "compatible_generated": 1,
+              "batch_events": 2,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            }
+          ],
+          "compatible_end_layer_ranks": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              74
+            ],
+            [
+              6
+            ]
+          ],
+          "batch_pruning_losses": [],
+          "complete_witness_survives": true
+        },
+        {
+          "direction": "Y",
+          "stop_reason": "witness_depth_completed",
+          "diagnostic_seconds_instrumented": 2.476712459,
+          "layers": [
+            {
+              "depth": 1,
+              "generated": 547,
+              "compatible_generated": 1,
+              "batch_events": 3,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 2,
+              "generated": 89033,
+              "compatible_generated": 1,
+              "batch_events": 689,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 3,
+              "generated": 5324,
+              "compatible_generated": 1,
+              "batch_events": 40,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 4,
+              "generated": 1148,
+              "compatible_generated": 1,
+              "batch_events": 7,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 5,
+              "generated": 202,
+              "compatible_generated": 1,
+              "batch_events": 0,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            }
+          ],
+          "compatible_end_layer_ranks": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              7
+            ],
+            [
+              67
+            ],
+            [
+              2
+            ]
+          ],
+          "batch_pruning_losses": [],
+          "complete_witness_survives": true
+        }
+      ]
+    },
+    {
+      "board": 42,
+      "hotspots": [
+        {
+          "direction": "X",
+          "parents": 25,
+          "all_candidate_sequences_equal": true,
+          "counters": {
+            "remaining_ids_scanned": 10176,
+            "canonical_types": 4759,
+            "orientations_seen": 9518,
+            "orientations_fit_board": 8732,
+            "coordinate_pairs": 66834,
+            "left_support_failed": 34032,
+            "bottom_support_failed": 34573,
+            "support_passed": 22156,
+            "yielded": 13774,
+            "pairs_with_globally_unsupported_flush_coordinate": 39611,
+            "support_rejected": 44678,
+            "collision_box_checks": 21806,
+            "collision_rejected": 8382
+          },
+          "globally_unsupported_pair_percent": 59.267737977676035,
+          "profile_seconds": 0.10883108400000019,
+          "profile_functions": [
+            {
+              "name": "_actions",
+              "line": 232,
+              "calls": 13799,
+              "self_seconds": 0.035132647,
+              "cumulative_seconds": 0.108009349
+            },
+            {
+              "name": "_open",
+              "line": 48,
+              "calls": 77010,
+              "self_seconds": 0.007229725,
+              "cumulative_seconds": 0.034129885
+            },
+            {
+              "name": "<genexpr>",
+              "line": 262,
+              "calls": 43962,
+              "self_seconds": 0.0031569230000000003,
+              "cumulative_seconds": 0.005474261
+            },
+            {
+              "name": "<genexpr>",
+              "line": 260,
+              "calls": 85162,
+              "self_seconds": 0.004604052,
+              "cumulative_seconds": 0.004604052
+            },
+            {
+              "name": "<genexpr>",
+              "line": 261,
+              "calls": 84076,
+              "self_seconds": 0.0043675400000000005,
+              "cumulative_seconds": 0.0043675400000000005
+            },
+            {
+              "name": "_overlaps",
+              "line": 93,
+              "calls": 21806,
+              "self_seconds": 0.002317338,
+              "cumulative_seconds": 0.002317338
+            },
+            {
+              "name": "<setcomp>",
+              "line": 255,
+              "calls": 8732,
+              "self_seconds": 0.000904177,
+              "cumulative_seconds": 0.000904177
+            },
+            {
+              "name": "<setcomp>",
+              "line": 256,
+              "calls": 8732,
+              "self_seconds": 0.0008773520000000001,
+              "cumulative_seconds": 0.0008773520000000001
+            },
+            {
+              "name": "_boxes",
+              "line": 84,
+              "calls": 49,
+              "self_seconds": 7.128e-06,
+              "cumulative_seconds": 7.128e-06
+            },
+            {
+              "name": "remaining",
+              "line": 139,
+              "calls": 24,
+              "self_seconds": 2.334e-06,
+              "cumulative_seconds": 2.334e-06
+            }
+          ]
+        },
+        {
+          "direction": "Y",
+          "parents": 25,
+          "all_candidate_sequences_equal": true,
+          "counters": {
+            "remaining_ids_scanned": 10176,
+            "canonical_types": 4759,
+            "orientations_seen": 9518,
+            "orientations_fit_board": 8732,
+            "coordinate_pairs": 66834,
+            "left_support_failed": 34573,
+            "bottom_support_failed": 34032,
+            "support_passed": 22156,
+            "yielded": 13774,
+            "pairs_with_globally_unsupported_flush_coordinate": 39611,
+            "support_rejected": 44678,
+            "collision_box_checks": 21806,
+            "collision_rejected": 8382
+          },
+          "globally_unsupported_pair_percent": 59.267737977676035,
+          "profile_seconds": 0.11061675000000015,
+          "profile_functions": [
+            {
+              "name": "_actions",
+              "line": 232,
+              "calls": 13799,
+              "self_seconds": 0.035312314000000004,
+              "cumulative_seconds": 0.10975357200000001
+            },
+            {
+              "name": "_open",
+              "line": 48,
+              "calls": 77010,
+              "self_seconds": 0.007423113,
+              "cumulative_seconds": 0.034996139
+            },
+            {
+              "name": "<genexpr>",
+              "line": 262,
+              "calls": 43962,
+              "self_seconds": 0.0032318380000000003,
+              "cumulative_seconds": 0.005563442
+            },
+            {
+              "name": "<genexpr>",
+              "line": 260,
+              "calls": 84076,
+              "self_seconds": 0.0046716940000000005,
+              "cumulative_seconds": 0.0046716940000000005
+            },
+            {
+              "name": "<genexpr>",
+              "line": 261,
+              "calls": 85162,
+              "self_seconds": 0.0046188240000000005,
+              "cumulative_seconds": 0.0046188240000000005
+            },
+            {
+              "name": "_overlaps",
+              "line": 93,
+              "calls": 21806,
+              "self_seconds": 0.002331604,
+              "cumulative_seconds": 0.002331604
+            },
+            {
+              "name": "<setcomp>",
+              "line": 255,
+              "calls": 8732,
+              "self_seconds": 0.0009277440000000001,
+              "cumulative_seconds": 0.0009277440000000001
+            },
+            {
+              "name": "<setcomp>",
+              "line": 256,
+              "calls": 8732,
+              "self_seconds": 0.000891966,
+              "cumulative_seconds": 0.000891966
+            },
+            {
+              "name": "_boxes",
+              "line": 84,
+              "calls": 49,
+              "self_seconds": 7.502e-06,
+              "cumulative_seconds": 7.502e-06
+            },
+            {
+              "name": "remaining",
+              "line": 139,
+              "calls": 24,
+              "self_seconds": 2.334e-06,
+              "cumulative_seconds": 2.334e-06
+            }
+          ]
+        }
+      ],
+      "survival": [
+        {
+          "direction": "X",
+          "stop_reason": "witness_depth_completed",
+          "diagnostic_seconds_instrumented": 4.017756833000001,
+          "layers": [
+            {
+              "depth": 1,
+              "generated": 350,
+              "compatible_generated": 1,
+              "batch_events": 1,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 2,
+              "generated": 71596,
+              "compatible_generated": 2,
+              "batch_events": 554,
+              "compatible_batch_removals": 1,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 3,
+              "generated": 57046,
+              "compatible_generated": 2,
+              "batch_events": 441,
+              "compatible_batch_removals": 1,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 4,
+              "generated": 34842,
+              "compatible_generated": 1,
+              "batch_events": 269,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 5,
+              "generated": 2889,
+              "compatible_generated": 1,
+              "batch_events": 21,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 6,
+              "generated": 186,
+              "compatible_generated": 1,
+              "batch_events": 0,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            }
+          ],
+          "compatible_end_layer_ranks": [
+            [
+              11
+            ],
+            [
+              92
+            ],
+            [
+              87
+            ],
+            [
+              5
+            ],
+            [
+              15
+            ],
+            [
+              1
+            ]
+          ],
+          "batch_pruning_losses": [
+            {
+              "depth": 2,
+              "pool": 257,
+              "compatible_in": 2,
+              "compatible_kept": 1,
+              "compatible_ranks": [
+                81,
+                197
+              ]
+            },
+            {
+              "depth": 3,
+              "pool": 257,
+              "compatible_in": 2,
+              "compatible_kept": 1,
+              "compatible_ranks": [
+                61,
+                131
+              ]
+            }
+          ],
+          "complete_witness_survives": true
+        },
+        {
+          "direction": "Y",
+          "stop_reason": "witness_depth_completed",
+          "diagnostic_seconds_instrumented": 3.9389000000000003,
+          "layers": [
+            {
+              "depth": 1,
+              "generated": 350,
+              "compatible_generated": 1,
+              "batch_events": 1,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 2,
+              "generated": 71596,
+              "compatible_generated": 2,
+              "batch_events": 554,
+              "compatible_batch_removals": 1,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 3,
+              "generated": 49118,
+              "compatible_generated": 1,
+              "batch_events": 379,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 4,
+              "generated": 15308,
+              "compatible_generated": 2,
+              "batch_events": 117,
+              "compatible_batch_removals": 1,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 5,
+              "generated": 2398,
+              "compatible_generated": 1,
+              "batch_events": 17,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            },
+            {
+              "depth": 6,
+              "generated": 583,
+              "compatible_generated": 1,
+              "batch_events": 3,
+              "compatible_batch_removals": 0,
+              "layer_completed": true,
+              "compatible_retained": 1,
+              "frontier_size": 128
+            }
+          ],
+          "compatible_end_layer_ranks": [
+            [
+              11
+            ],
+            [
+              79
+            ],
+            [
+              88
+            ],
+            [
+              13
+            ],
+            [
+              9
+            ],
+            [
+              1
+            ]
+          ],
+          "batch_pruning_losses": [
+            {
+              "depth": 2,
+              "pool": 257,
+              "compatible_in": 1,
+              "compatible_kept": 0,
+              "compatible_ranks": [
+                131
+              ]
+            },
+            {
+              "depth": 4,
+              "pool": 257,
+              "compatible_in": 2,
+              "compatible_kept": 1,
+              "compatible_ranks": [
+                10,
+                193
+              ]
+            }
+          ],
+          "complete_witness_survives": true
+        }
+      ]
+    }
+  ],
+  "fixed_depth_semantic_verification": [
+    {
+      "kind": "over_capacity_fixture",
+      "direction": "X",
+      "final_state_and_all_counters_equal": true,
+      "passes_completed": [
+        1,
+        128
+      ]
+    },
+    {
+      "kind": "over_capacity_fixture",
+      "direction": "Y",
+      "final_state_and_all_counters_equal": true,
+      "passes_completed": [
+        1,
+        128
+      ]
+    },
+    {
+      "kind": "real_fixed_depth",
+      "board": 1,
+      "direction": "X",
+      "final_state_and_all_counters_equal": true,
+      "parent_sequence_hash_equal": true,
+      "events_match_original_trace": true,
+      "expanded_parents": 516,
+      "complete_witness_survivors": 1,
+      "best_profit_ratio": 1.0,
+      "packed_parts": 5,
+      "meta": {
+        "automatic_prefix_selection": false,
+        "seed_placements": 0,
+        "nodes_expanded": 517,
+        "children_evaluated": 96852,
+        "passes_completed": [
+          1
+        ],
+        "interrupted": true,
+        "direction": "X",
+        "queue_sizes": [
+          1,
+          128
+        ]
+      }
+    },
+    {
+      "kind": "real_fixed_depth",
+      "board": 1,
+      "direction": "Y",
+      "final_state_and_all_counters_equal": true,
+      "parent_sequence_hash_equal": true,
+      "events_match_original_trace": true,
+      "expanded_parents": 516,
+      "complete_witness_survivors": 1,
+      "best_profit_ratio": 1.0,
+      "packed_parts": 5,
+      "meta": {
+        "automatic_prefix_selection": false,
+        "seed_placements": 0,
+        "nodes_expanded": 517,
+        "children_evaluated": 96862,
+        "passes_completed": [
+          1
+        ],
+        "interrupted": true,
+        "direction": "Y",
+        "queue_sizes": [
+          1,
+          128
+        ]
+      }
+    },
+    {
+      "kind": "real_fixed_depth",
+      "board": 42,
+      "direction": "X",
+      "final_state_and_all_counters_equal": true,
+      "parent_sequence_hash_equal": true,
+      "events_match_original_trace": true,
+      "expanded_parents": 649,
+      "complete_witness_survivors": 1,
+      "best_profit_ratio": 1.0000000000000002,
+      "packed_parts": 6,
+      "meta": {
+        "automatic_prefix_selection": false,
+        "seed_placements": 0,
+        "nodes_expanded": 650,
+        "children_evaluated": 168503,
+        "passes_completed": [
+          1
+        ],
+        "interrupted": true,
+        "direction": "X",
+        "queue_sizes": [
+          1,
+          128
+        ]
+      }
+    },
+    {
+      "kind": "real_fixed_depth",
+      "board": 42,
+      "direction": "Y",
+      "final_state_and_all_counters_equal": true,
+      "parent_sequence_hash_equal": true,
+      "events_match_original_trace": true,
+      "expanded_parents": 650,
+      "complete_witness_survivors": 1,
+      "best_profit_ratio": 1.0000000000000002,
+      "packed_parts": 6,
+      "meta": {
+        "automatic_prefix_selection": false,
+        "seed_placements": 0,
+        "nodes_expanded": 651,
+        "children_evaluated": 140645,
+        "passes_completed": [
+          1
+        ],
+        "interrupted": true,
+        "direction": "Y",
+        "queue_sizes": [
+          1,
+          128
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "regression_passed": 649,
+    "skipped": 3,
+    "seconds": 3.13,
+    "valid_surviving_witness_states": 4,
+    "original_native_uid_match_required": false,
+    "helper_assertion_failures_retained": 2
+  },
+  "source_sha256": {
+    "src/inrp/contour_constructor.py": "d96695e3aaf48667d2b08e323af5346b0cf8e29540617c6ec6e9113cd8fc0258",
+    "tests/test_contour_constructor.py": "760b9e3cf6e9bd22d57627be40a83e27a7e999b0849621f8002143381c605c0a",
+    "src/inrp/independent_constructor.py": "c692f8d19950c29db5cc390512e1ee5eff8ba83e133e1c7a927dfd6f7c6d3932"
+  },
+  "interpretation": "At least one canonical-copy witness path survives the actual beam in every case/direction. Previously fixed 3-second progress is insufficient to reach that depth; no new same-budget quality claim.",
+  "next_scope": "Remove only globally unsupported flush coordinates after proving exact action sequence equality. Do not change candidate family, profit, guide, width or prefix.",
+  "limitations": [
+    "Geometry-equivalent interchangeable source copies; not exact original native UIDs.",
+    "These known feasible witnesses are not certified optimum.",
+    "Fixed-depth diagnostics are not the earlier shared 3-second X/Y experiment.",
+    "No new full-order result or independent 82-board claim.",
+    "Coordinate rejection counts do not predict runtime acceleration."
+  ]
+}

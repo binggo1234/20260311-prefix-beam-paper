@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-02",
+  "order": "F15",
+  "parts": 624,
+  "previously_exposed": true,
+  "native_project": "PackingSolver",
+  "native_version": "0.1.1397",
+  "schedule": [
+    {
+      "arm": "A",
+      "mode": "OUTER_OFF_GUIDE5"
+    },
+    {
+      "arm": "B",
+      "mode": "OUTER_OFF_GUIDE5_INNER_OFF"
+    }
+  ],
+  "factory_calls": 2,
+  "no_retries": true,
+  "cold_start": true,
+  "seed_supplied": false,
+  "total_seconds": 60,
+  "closing_reserve_seconds": 6,
+  "root_reduction": false,
+  "svc_main_guides": [
+    5
+  ],
+  "tree_queue_limit": 128,
+  "maximal_spaces_queue_limit": 16,
+  "outer_svc_iterations": 1,
+  "changed_factor": "Reduction at SVC single-board optimize entry",
+  "native_postprocess_and_other_entries_retained": true,
+  "whole_program_preprocessing_disabled": false,
+  "frozen_binary_sha256": "1bd6ac86e3a83d50ce7b8e009a9880968654e7ecb436c63f0bd2e5fc69a2cdba",
+  "comparison": {
+    "A_boards": 82,
+    "B_boards": 82,
+    "A_reproduces_prior_joint_csv": true,
+    "complete_and_audited_runs": 2,
+    "factory_calls": 2,
+    "no_retries": true
+  },
+  "results": [
+    {
+      "arm": "A",
+      "mode": "OUTER_OFF_GUIDE5",
+      "boards": 82,
+      "items": 624,
+      "full": true,
+      "feasible": true,
+      "net_utilization_percent": 93.90136416744778,
+      "first_full_seconds": 8.657171042,
+      "worker_wall_seconds": 25.630255333,
+      "final_csv_sha256": "e9ed3bb253abda419eaa1b026215079d5a4f652f0c5a4ef8f62eeb19bf8e505f",
+      "final_source_geometry_verified": true,
+      "policy_and_trace_verified": true,
+      "svc_entry_reduction_enabled": true,
+      "original_embedding": {
+        "original_coordinate_geometry_verified": true,
+        "final_board_type_groups_match": true,
+        "no_removed_types_and_per_id_copies_verified": true,
+        "dimension_changed_types": 0,
+        "orientation_restricted_types": 0
+      },
+      "single_board_calls": 82,
+      "sources": [
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "X",
+          "winning_queue": 128,
+          "boards": 65,
+          "patterns": 65
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "X",
+          "winning_queue": 1,
+          "boards": 1,
+          "patterns": 1
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "Y",
+          "winning_queue": 128,
+          "boards": 14,
+          "patterns": 14
+        },
+        {
+          "backend": "maximal_spaces",
+          "guide": null,
+          "direction": null,
+          "winning_queue": 16,
+          "boards": 1,
+          "patterns": 1
+        },
+        {
+          "backend": "maximal_spaces",
+          "guide": null,
+          "direction": null,
+          "winning_queue": 1,
+          "boards": 1,
+          "patterns": 1
+        }
+      ],
+      "unknown_source_boards": 0
+    },
+    {
+      "arm": "B",
+      "mode": "OUTER_OFF_GUIDE5_INNER_OFF",
+      "boards": 82,
+      "items": 624,
+      "full": true,
+      "feasible": true,
+      "net_utilization_percent": 93.90136416744778,
+      "first_full_seconds": 7.641733916,
+      "worker_wall_seconds": 21.793300916,
+      "final_csv_sha256": "beb5e65b2e3aea91d85af9f2aca4aa72dda5c9e18f22ff13a6332ca8d52a4138",
+      "final_source_geometry_verified": true,
+      "policy_and_trace_verified": true,
+      "svc_entry_reduction_enabled": false,
+      "original_embedding": {
+        "original_coordinate_geometry_verified": true,
+        "final_board_type_groups_match": true,
+        "no_removed_types_and_per_id_copies_verified": true,
+        "dimension_changed_types": 0,
+        "orientation_restricted_types": 0
+      },
+      "single_board_calls": 82,
+      "sources": [
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "X",
+          "winning_queue": 128,
+          "boards": 65,
+          "patterns": 65
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "X",
+          "winning_queue": 1,
+          "boards": 2,
+          "patterns": 2
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "Y",
+          "winning_queue": 128,
+          "boards": 14,
+          "patterns": 14
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "Y",
+          "winning_queue": 1,
+          "boards": 1,
+          "patterns": 1
+        }
+      ],
+      "unknown_source_boards": 0
+    }
+  ],
+  "B_all82_adopted_labels_tree_search_guide5": true,
+  "new_best_board_gain": 0,
+  "independent_constructor_modified": false,
+  "independent_constructor_existing_boards": {
+    "F15": 84,
+    "F24": 95
+  },
+  "source_dependency_pruning_implemented": false,
+  "independent_contour_implementation_started": false,
+  "original_geometry_coordinates_and_source_mapping_published": false,
+  "tests": {
+    "passed": 619,
+    "skipped": 3
+  },
+  "native_ctest": 2
+}

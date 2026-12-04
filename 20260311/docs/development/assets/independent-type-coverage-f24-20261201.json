@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-01",
+  "order": "F24",
+  "parts": 739,
+  "previously_exposed": true,
+  "implementation_commit": "ff0e099e7ca10d9de7799c867cf1d582e1ca47a8",
+  "implementation_sha256": "afea2761ac9b86ec0df98182e9f21127e1c0d508be9e1ebee3a18ad0cd21449e",
+  "input_sha256": "bd0fc2a6232d2e9c144d7b9564b18d20c4a196ba10434b1eb9283bc194710ba8",
+  "rule_unchanged_since_F15": true,
+  "total_limit_seconds_per_mode": 60,
+  "closing_reserve_seconds": 6,
+  "beam_width": 8,
+  "actions_per_state": 8,
+  "nodes_per_board": 256,
+  "same_initial_layout_verified": true,
+  "board_gain": 1,
+  "utilization_gain_percentage_points": 0.9506482569738068,
+  "all_full_and_source_geometry_verified": true,
+  "results": [
+    {
+      "boards": 96,
+      "meta": {
+        "initial_boards": 96,
+        "initial_completed": 3,
+        "beam_nodes": 5832,
+        "beam_complete": false,
+        "beam_interrupted": false,
+        "beam_pruned": true,
+        "beam_attempted": true,
+        "beam_boards_completed": 96,
+        "beam_items_packed": 717,
+        "initial_interrupted": false,
+        "beam_width": 8,
+        "branch_limit": 8,
+        "node_limit": 256,
+        "events": [
+          {
+            "phase": "initial",
+            "boards": 96,
+            "elapsed_s": 0.124102042
+          }
+        ],
+        "candidate_mode": "area",
+        "beam_candidate_boards": null,
+        "best_source": "initial",
+        "initial_layout_sha256": "92ad9cdb34fa02b22a24aa532f67316e96130acbd9c1a7d3b3617f58c207aaa1",
+        "area_lower_bound": 90
+      },
+      "full": true,
+      "feasible": true,
+      "net_utilization_percent": 90.31158441251232,
+      "elapsed_seconds": 5.1922457920000005,
+      "order": "F24",
+      "parts": 739,
+      "mode": "area",
+      "worker_wall_seconds": 5.23747125,
+      "source_inventory_and_geometry_verified": true,
+      "final_layout_sha256": "72d6dbf1c4865af99805cb57c896a89d9328c818887e3276bfba8a601ef06718",
+      "first_root_selected_types": 2,
+      "mean_root_selected_types": 1.6145833333333333,
+      "root_count": 96,
+      "known_reference_boards": 93
+    },
+    {
+      "boards": 95,
+      "meta": {
+        "initial_boards": 96,
+        "initial_completed": 3,
+        "beam_nodes": 6000,
+        "beam_complete": true,
+        "beam_interrupted": false,
+        "beam_pruned": false,
+        "beam_attempted": true,
+        "beam_boards_completed": 95,
+        "beam_items_packed": 739,
+        "initial_interrupted": false,
+        "beam_width": 8,
+        "branch_limit": 8,
+        "node_limit": 256,
+        "events": [
+          {
+            "phase": "initial",
+            "boards": 96,
+            "elapsed_s": 0.12670016699999997
+          },
+          {
+            "phase": "beam",
+            "boards": 95,
+            "elapsed_s": 5.911666834
+          }
+        ],
+        "candidate_mode": "type",
+        "beam_candidate_boards": 95,
+        "best_source": "beam",
+        "initial_layout_sha256": "92ad9cdb34fa02b22a24aa532f67316e96130acbd9c1a7d3b3617f58c207aaa1",
+        "area_lower_bound": 90
+      },
+      "full": true,
+      "feasible": true,
+      "net_utilization_percent": 91.26223266948612,
+      "elapsed_seconds": 5.919129959,
+      "order": "F24",
+      "parts": 739,
+      "mode": "type",
+      "worker_wall_seconds": 5.9531877920000005,
+      "source_inventory_and_geometry_verified": true,
+      "final_layout_sha256": "873fdc951f3310e1c31e090dd89a3cfcb2a8ff20371a191c95b3895f26b92aab",
+      "first_root_selected_types": 8,
+      "mean_root_selected_types": 7.947368421052632,
+      "root_count": 95,
+      "known_reference_boards": 93
+    }
+  ],
+  "two_order_pooled": {
+    "area": {
+      "boards": 182,
+      "net_utilization_percent": 89.94408772160385
+    },
+    "type": {
+      "boards": 179,
+      "net_utilization_percent": 91.45153053258045
+    }
+  },
+  "factory_orders_tested_with_f15": 2,
+  "full27_win_rate_established": false,
+  "independent_algorithmic_novelty_established": false
+}

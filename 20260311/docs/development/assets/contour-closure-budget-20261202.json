@@ -1,0 +1,2544 @@
+{
+  "date": "2026-12-02",
+  "protocol": {
+    "base_commit": "5c7377041ac8fd0d7e6e5a202ea0efcedcd8a97e",
+    "total_seconds_per_arm": 60,
+    "reserve_seconds": 6,
+    "watchdog_seconds": 70,
+    "case_count": 27,
+    "parts": 39267,
+    "serial_alternating_arm_order": true,
+    "runs_per_case_arm": 1,
+    "byte_identical_requests_to_old_cohort": true,
+    "common_initial_rules_with_deduplication": true,
+    "basic_first": true,
+    "optional_search_window_cap_seconds": 3,
+    "score_guide_candidate_family_and_prefix_unchanged": true,
+    "no_tuning_or_retries": true
+  },
+  "summary": {
+    "cases_attempted": 27,
+    "parts": 39267,
+    "runs_attempted": 54,
+    "runs_passed": 54,
+    "valid_pairs": 27,
+    "wins": 0,
+    "ties": 14,
+    "losses": 13,
+    "type_total_boards": 5346,
+    "new_total_boards": 5374,
+    "net_boards_saved": -28,
+    "type_aggregate_net_utilization_percent": 90.78069909356638,
+    "new_aggregate_net_utilization_percent": 90.30770698812911,
+    "same_initial_pairs": 27,
+    "basic_complete_cases": 16,
+    "contour_candidate_complete_cases": 16,
+    "wide_attempted_cases": 16,
+    "wide_complete_cases": 1,
+    "selected_wide_cases": 0,
+    "selected_contour_cases": 9,
+    "closed_states_verified": 4638,
+    "appendable_states": 0,
+    "historical_old_contour_boards": 5381,
+    "type_cases_changed_from_historical": 0,
+    "type_median_seconds": 15.994106292,
+    "new_median_seconds": 54.066465291,
+    "failures": []
+  },
+  "cases": [
+    {
+      "case": "F01",
+      "parts": 2819,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 350,
+      "new_final_boards": 350,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 89.89032454793258,
+      "new_net_utilization_percent": 89.89032454793258,
+      "common_initial_boards": 350,
+      "initial_hash_equal": true,
+      "type_seconds": 54.044397667,
+      "new_seconds": 54.069692208,
+      "type_wall_seconds": 54.076887292,
+      "new_wall_seconds": 54.120835292,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 48.362587999999995,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 183,
+      "appendable_states": 0,
+      "all_pass_nodes": 2433,
+      "all_pass_children": 2144384,
+      "old_contour_final_boards": 350,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F02",
+      "parts": 2429,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 390,
+      "new_final_boards": 394,
+      "delta_new_minus_type": 4,
+      "type_net_utilization_percent": 89.19502445406873,
+      "new_net_utilization_percent": 88.28949121088021,
+      "common_initial_boards": 394,
+      "initial_hash_equal": true,
+      "type_seconds": 54.010244791000005,
+      "new_seconds": 54.087837541999995,
+      "type_wall_seconds": 54.05860154199999,
+      "new_wall_seconds": 54.140472167,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 49.89783625,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 330,
+      "appendable_states": 0,
+      "all_pass_nodes": 4163,
+      "all_pass_children": 2505134,
+      "old_contour_final_boards": 394,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F03",
+      "parts": 1234,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 173,
+      "new_final_boards": 175,
+      "delta_new_minus_type": 2,
+      "type_net_utilization_percent": 90.99287535554338,
+      "new_net_utilization_percent": 89.95295678005145,
+      "common_initial_boards": 176,
+      "initial_hash_equal": true,
+      "type_seconds": 15.994106292,
+      "new_seconds": 54.077861958999996,
+      "type_wall_seconds": 16.046249791000008,
+      "new_wall_seconds": 54.11869208300001,
+      "basic_complete": true,
+      "basic_boards": 175,
+      "basic_seconds": 18.588844041,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 34.293829333000005,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 175,
+      "best_source": "contour",
+      "closed_states_verified": 187,
+      "appendable_states": 0,
+      "all_pass_nodes": 5462,
+      "all_pass_children": 3438400,
+      "old_contour_final_boards": 176,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F04",
+      "parts": 1713,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 217,
+      "new_final_boards": 219,
+      "delta_new_minus_type": 2,
+      "type_net_utilization_percent": 91.15220441305233,
+      "new_net_utilization_percent": 90.31976419010209,
+      "common_initial_boards": 221,
+      "initial_hash_equal": true,
+      "type_seconds": 31.378952166999998,
+      "new_seconds": 54.098737916,
+      "type_wall_seconds": 31.43018920899999,
+      "new_wall_seconds": 54.15701033300002,
+      "basic_complete": true,
+      "basic_boards": 219,
+      "basic_seconds": 41.144534208,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 10.886084832999998,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 219,
+      "best_source": "contour",
+      "closed_states_verified": 223,
+      "appendable_states": 0,
+      "all_pass_nodes": 4520,
+      "all_pass_children": 2363937,
+      "old_contour_final_boards": 221,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F05",
+      "parts": 2373,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 404,
+      "new_final_boards": 404,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 89.70770354271049,
+      "new_net_utilization_percent": 89.70770354271049,
+      "common_initial_boards": 404,
+      "initial_hash_equal": true,
+      "type_seconds": 50.122489667,
+      "new_seconds": 54.091146417,
+      "type_wall_seconds": 50.165124209,
+      "new_wall_seconds": 54.13743291700001,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 50.025291792,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 358,
+      "appendable_states": 0,
+      "all_pass_nodes": 4406,
+      "all_pass_children": 2654420,
+      "old_contour_final_boards": 404,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F06",
+      "parts": 2465,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 307,
+      "new_final_boards": 307,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 89.10896803904593,
+      "new_net_utilization_percent": 89.10896803904593,
+      "common_initial_boards": 307,
+      "initial_hash_equal": true,
+      "type_seconds": 54.035736166,
+      "new_seconds": 54.067475625,
+      "type_wall_seconds": 54.092285625000045,
+      "new_wall_seconds": 54.10789891700006,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 49.677181084000004,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 185,
+      "appendable_states": 0,
+      "all_pass_nodes": 2576,
+      "all_pass_children": 2146385,
+      "old_contour_final_boards": 307,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F07",
+      "parts": 2109,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 245,
+      "new_final_boards": 245,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 92.8978942735385,
+      "new_net_utilization_percent": 92.8978942735385,
+      "common_initial_boards": 245,
+      "initial_hash_equal": true,
+      "type_seconds": 54.033152333000004,
+      "new_seconds": 54.065259084000004,
+      "type_wall_seconds": 54.07571120800003,
+      "new_wall_seconds": 54.111274166000044,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 50.668950792,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 178,
+      "appendable_states": 0,
+      "all_pass_nodes": 2512,
+      "all_pass_children": 2319470,
+      "old_contour_final_boards": 245,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F08",
+      "parts": 1649,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 198,
+      "new_final_boards": 199,
+      "delta_new_minus_type": 1,
+      "type_net_utilization_percent": 92.04035587329896,
+      "new_net_utilization_percent": 91.57784152217687,
+      "common_initial_boards": 202,
+      "initial_hash_equal": true,
+      "type_seconds": 31.742109292000002,
+      "new_seconds": 54.09163575,
+      "type_wall_seconds": 31.79780779200007,
+      "new_wall_seconds": 54.1400900000001,
+      "basic_complete": true,
+      "basic_boards": 199,
+      "basic_seconds": 45.089639667,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 7.008341582999996,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 199,
+      "best_source": "contour",
+      "closed_states_verified": 202,
+      "appendable_states": 0,
+      "all_pass_nodes": 4093,
+      "all_pass_children": 2146283,
+      "old_contour_final_boards": 202,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F09",
+      "parts": 1244,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 175,
+      "new_final_boards": 177,
+      "delta_new_minus_type": 2,
+      "type_net_utilization_percent": 91.77975697777096,
+      "new_net_utilization_percent": 90.74269757689218,
+      "common_initial_boards": 178,
+      "initial_hash_equal": true,
+      "type_seconds": 15.744194708,
+      "new_seconds": 54.078298125,
+      "type_wall_seconds": 15.800251708000019,
+      "new_wall_seconds": 54.11666216599997,
+      "basic_complete": true,
+      "basic_boards": 177,
+      "basic_seconds": 18.85704175,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 34.043766917,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 177,
+      "best_source": "contour",
+      "closed_states_verified": 189,
+      "appendable_states": 0,
+      "all_pass_nodes": 5548,
+      "all_pass_children": 3445274,
+      "old_contour_final_boards": 178,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F10",
+      "parts": 1114,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 153,
+      "new_final_boards": 153,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 91.53000966735345,
+      "new_net_utilization_percent": 91.53000966735345,
+      "common_initial_boards": 154,
+      "initial_hash_equal": true,
+      "type_seconds": 14.250726083,
+      "new_seconds": 54.065358124999996,
+      "type_wall_seconds": 14.30030499999998,
+      "new_wall_seconds": 54.11973179100005,
+      "basic_complete": true,
+      "basic_boards": 153,
+      "basic_seconds": 16.816369165999998,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 36.268738375,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 153,
+      "best_source": "contour",
+      "closed_states_verified": 165,
+      "appendable_states": 0,
+      "all_pass_nodes": 5541,
+      "all_pass_children": 3627379,
+      "old_contour_final_boards": 152,
+      "old_contour_candidate_complete": true,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F11",
+      "parts": 2082,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 240,
+      "new_final_boards": 240,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 92.35168651460181,
+      "new_net_utilization_percent": 92.35168651460181,
+      "common_initial_boards": 240,
+      "initial_hash_equal": true,
+      "type_seconds": 54.040645459,
+      "new_seconds": 54.061736625,
+      "type_wall_seconds": 54.081923083000106,
+      "new_wall_seconds": 54.1189442079999,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 50.842732082999994,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 181,
+      "appendable_states": 0,
+      "all_pass_nodes": 2627,
+      "all_pass_children": 2199821,
+      "old_contour_final_boards": 240,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F12",
+      "parts": 2460,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 364,
+      "new_final_boards": 364,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 90.7372055387672,
+      "new_net_utilization_percent": 90.7372055387672,
+      "common_initial_boards": 364,
+      "initial_hash_equal": true,
+      "type_seconds": 54.040338166,
+      "new_seconds": 54.079218917,
+      "type_wall_seconds": 54.092765082999904,
+      "new_wall_seconds": 54.13219583299997,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 49.306251375,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 246,
+      "appendable_states": 0,
+      "all_pass_nodes": 3196,
+      "all_pass_children": 2273474,
+      "old_contour_final_boards": 364,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F13",
+      "parts": 787,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 98,
+      "new_final_boards": 98,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 92.62107826031514,
+      "new_net_utilization_percent": 92.62107826031514,
+      "common_initial_boards": 99,
+      "initial_hash_equal": true,
+      "type_seconds": 9.393433625,
+      "new_seconds": 54.045263208,
+      "type_wall_seconds": 9.43787291700005,
+      "new_wall_seconds": 54.09062087500001,
+      "basic_complete": true,
+      "basic_boards": 98,
+      "basic_seconds": 15.414881249999999,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 38.085832125,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 98,
+      "best_source": "contour",
+      "closed_states_verified": 111,
+      "appendable_states": 0,
+      "all_pass_nodes": 5970,
+      "all_pass_children": 3321061,
+      "old_contour_final_boards": 99,
+      "old_contour_candidate_complete": true,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F14",
+      "parts": 989,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 151,
+      "new_final_boards": 152,
+      "delta_new_minus_type": 1,
+      "type_net_utilization_percent": 90.37389550937849,
+      "new_net_utilization_percent": 89.7793304073431,
+      "common_initial_boards": 153,
+      "initial_hash_equal": true,
+      "type_seconds": 10.158580417,
+      "new_seconds": 54.064203958,
+      "type_wall_seconds": 10.20552504200009,
+      "new_wall_seconds": 54.109969999999976,
+      "basic_complete": true,
+      "basic_boards": 152,
+      "basic_seconds": 11.212706707999999,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 42.069713666,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 152,
+      "best_source": "contour",
+      "closed_states_verified": 166,
+      "appendable_states": 0,
+      "all_pass_nodes": 6707,
+      "all_pass_children": 3593626,
+      "old_contour_final_boards": 152,
+      "old_contour_candidate_complete": true,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F15",
+      "parts": 624,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 84,
+      "new_final_boards": 85,
+      "delta_new_minus_type": 1,
+      "type_net_utilization_percent": 91.66561740155616,
+      "new_net_utilization_percent": 90.58719837330256,
+      "common_initial_boards": 86,
+      "initial_hash_equal": true,
+      "type_seconds": 5.119053666,
+      "new_seconds": 54.038994375,
+      "type_wall_seconds": 5.162819333000016,
+      "new_wall_seconds": 54.071491583000125,
+      "basic_complete": true,
+      "basic_boards": 85,
+      "basic_seconds": 6.205432042,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 47.4853745,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 85,
+      "best_source": "contour",
+      "closed_states_verified": 101,
+      "appendable_states": 0,
+      "all_pass_nodes": 8522,
+      "all_pass_children": 3314293,
+      "old_contour_final_boards": 85,
+      "old_contour_candidate_complete": true,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F16",
+      "parts": 546,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 78,
+      "new_final_boards": 78,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 90.16847520397053,
+      "new_net_utilization_percent": 90.16847520397053,
+      "common_initial_boards": 78,
+      "initial_hash_equal": true,
+      "type_seconds": 3.545796625,
+      "new_seconds": 54.03902325000001,
+      "type_wall_seconds": 3.5874021250001533,
+      "new_wall_seconds": 54.09056112500002,
+      "basic_complete": true,
+      "basic_boards": 78,
+      "basic_seconds": 4.008672417,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 49.755152208,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 78,
+      "best_source": "initial",
+      "closed_states_verified": 95,
+      "appendable_states": 0,
+      "all_pass_nodes": 11720,
+      "all_pass_children": 2810383,
+      "old_contour_final_boards": 78,
+      "old_contour_candidate_complete": true,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F17",
+      "parts": 2135,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 273,
+      "new_final_boards": 277,
+      "delta_new_minus_type": 4,
+      "type_net_utilization_percent": 92.59466926404242,
+      "new_net_utilization_percent": 91.25756212665553,
+      "common_initial_boards": 277,
+      "initial_hash_equal": true,
+      "type_seconds": 53.611720291000005,
+      "new_seconds": 54.066465291,
+      "type_wall_seconds": 53.647038416999976,
+      "new_wall_seconds": 54.12034566600005,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 50.700767084000006,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 213,
+      "appendable_states": 0,
+      "all_pass_nodes": 3099,
+      "all_pass_children": 2099091,
+      "old_contour_final_boards": 277,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F18",
+      "parts": 2137,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 294,
+      "new_final_boards": 299,
+      "delta_new_minus_type": 5,
+      "type_net_utilization_percent": 93.08159292405487,
+      "new_net_utilization_percent": 91.52504454739844,
+      "common_initial_boards": 299,
+      "initial_hash_equal": true,
+      "type_seconds": 53.065834708,
+      "new_seconds": 54.071568916,
+      "type_wall_seconds": 53.12116174999983,
+      "new_wall_seconds": 54.121442875000184,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 50.676107208999994,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 234,
+      "appendable_states": 0,
+      "all_pass_nodes": 3203,
+      "all_pass_children": 2119390,
+      "old_contour_final_boards": 299,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F19",
+      "parts": 202,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 33,
+      "new_final_boards": 33,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 78.62106324261156,
+      "new_net_utilization_percent": 78.62106324261156,
+      "common_initial_boards": 33,
+      "initial_hash_equal": true,
+      "type_seconds": 0.5616852499999999,
+      "new_seconds": 54.021233167,
+      "type_wall_seconds": 0.5936359170000287,
+      "new_wall_seconds": 54.056843957999945,
+      "basic_complete": true,
+      "basic_boards": 34,
+      "basic_seconds": 0.561085708,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 53.402853083,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 34,
+      "best_source": "initial",
+      "closed_states_verified": 55,
+      "appendable_states": 0,
+      "all_pass_nodes": 28114,
+      "all_pass_children": 1930697,
+      "old_contour_final_boards": 33,
+      "old_contour_candidate_complete": true,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F20",
+      "parts": 178,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 28,
+      "new_final_boards": 28,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 86.78585975592199,
+      "new_net_utilization_percent": 86.78585975592199,
+      "common_initial_boards": 28,
+      "initial_hash_equal": true,
+      "type_seconds": 0.432592375,
+      "new_seconds": 54.019949999999994,
+      "type_wall_seconds": 0.48582616699991377,
+      "new_wall_seconds": 54.07746212500001,
+      "basic_complete": true,
+      "basic_boards": 28,
+      "basic_seconds": 0.39006520899999997,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 53.578674832999994,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 28,
+      "best_source": "initial",
+      "closed_states_verified": 54,
+      "appendable_states": 0,
+      "all_pass_nodes": 42177,
+      "all_pass_children": 1569339,
+      "old_contour_final_boards": 27,
+      "old_contour_candidate_complete": true,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F21",
+      "parts": 301,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 50,
+      "new_final_boards": 50,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 82.27334688255846,
+      "new_net_utilization_percent": 82.27334688255846,
+      "common_initial_boards": 50,
+      "initial_hash_equal": true,
+      "type_seconds": 1.074932417,
+      "new_seconds": 54.023516458,
+      "type_wall_seconds": 1.1059935830000995,
+      "new_wall_seconds": 54.055392167000036,
+      "basic_complete": true,
+      "basic_boards": 50,
+      "basic_seconds": 1.0382018750000002,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 52.882254791,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 50,
+      "best_source": "initial",
+      "closed_states_verified": 68,
+      "appendable_states": 0,
+      "all_pass_nodes": 24204,
+      "all_pass_children": 1908677,
+      "old_contour_final_boards": 50,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F22",
+      "parts": 851,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 104,
+      "new_final_boards": 105,
+      "delta_new_minus_type": 1,
+      "type_net_utilization_percent": 91.42123230547,
+      "new_net_utilization_percent": 90.55055390256075,
+      "common_initial_boards": 105,
+      "initial_hash_equal": true,
+      "type_seconds": 9.283819750000001,
+      "new_seconds": 54.053240958,
+      "type_wall_seconds": 9.337426542000003,
+      "new_wall_seconds": 54.099448790999986,
+      "basic_complete": true,
+      "basic_boards": 105,
+      "basic_seconds": 11.958628375,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 41.483234375,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 105,
+      "best_source": "initial",
+      "closed_states_verified": 119,
+      "appendable_states": 0,
+      "all_pass_nodes": 6118,
+      "all_pass_children": 3620018,
+      "old_contour_final_boards": 105,
+      "old_contour_candidate_complete": true,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F23",
+      "parts": 1,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 1,
+      "new_final_boards": 1,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 3.9908626713249125,
+      "new_net_utilization_percent": 3.9908626713249125,
+      "common_initial_boards": 1,
+      "initial_hash_equal": true,
+      "type_seconds": 0.0004704999999999987,
+      "new_seconds": 0.0007366669999999999,
+      "type_wall_seconds": 0.04323241700012659,
+      "new_wall_seconds": 0.030764208000164217,
+      "basic_complete": true,
+      "basic_boards": 1,
+      "basic_seconds": 8.287499999999962e-05,
+      "wide_attempted": true,
+      "wide_complete": true,
+      "wide_interrupted": false,
+      "wide_boards": 1,
+      "wide_seconds": 0.00010166699999999973,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 1,
+      "best_source": "initial",
+      "closed_states_verified": 2,
+      "appendable_states": 0,
+      "all_pass_nodes": 2,
+      "all_pass_children": 4,
+      "old_contour_final_boards": 1,
+      "old_contour_candidate_complete": true,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F24",
+      "parts": 739,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 95,
+      "new_final_boards": 96,
+      "delta_new_minus_type": 1,
+      "type_net_utilization_percent": 91.26223266948612,
+      "new_net_utilization_percent": 90.31158441251232,
+      "common_initial_boards": 96,
+      "initial_hash_equal": true,
+      "type_seconds": 5.87791925,
+      "new_seconds": 54.047601750000005,
+      "type_wall_seconds": 5.927247749999879,
+      "new_wall_seconds": 54.078976582999985,
+      "basic_complete": true,
+      "basic_boards": 96,
+      "basic_seconds": 7.576063584,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 45.982444209,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 96,
+      "best_source": "initial",
+      "closed_states_verified": 112,
+      "appendable_states": 0,
+      "all_pass_nodes": 9099,
+      "all_pass_children": 3092062,
+      "old_contour_final_boards": 96,
+      "old_contour_candidate_complete": true,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F25",
+      "parts": 2416,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 367,
+      "new_final_boards": 369,
+      "delta_new_minus_type": 2,
+      "type_net_utilization_percent": 90.85667384540355,
+      "new_net_utilization_percent": 90.3642257486805,
+      "common_initial_boards": 369,
+      "initial_hash_equal": true,
+      "type_seconds": 53.861059542,
+      "new_seconds": 54.089093083,
+      "type_wall_seconds": 53.909142500000144,
+      "new_wall_seconds": 54.14372437499992,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 50.158389166,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 286,
+      "appendable_states": 0,
+      "all_pass_nodes": 3600,
+      "all_pass_children": 2415256,
+      "old_contour_final_boards": 369,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F26",
+      "parts": 1189,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 157,
+      "new_final_boards": 159,
+      "delta_new_minus_type": 2,
+      "type_net_utilization_percent": 91.41386774281621,
+      "new_net_utilization_percent": 90.26400777120845,
+      "common_initial_boards": 160,
+      "initial_hash_equal": true,
+      "type_seconds": 13.7239915,
+      "new_seconds": 54.07049,
+      "type_wall_seconds": 13.76990187499996,
+      "new_wall_seconds": 54.12129241699995,
+      "basic_complete": true,
+      "basic_boards": 159,
+      "basic_seconds": 16.501414167,
+      "wide_attempted": true,
+      "wide_complete": false,
+      "wide_interrupted": true,
+      "wide_boards": null,
+      "wide_seconds": 36.507849375,
+      "selected_candidate_phase": "basic",
+      "contour_candidate_complete": true,
+      "contour_candidate_boards": 159,
+      "best_source": "contour",
+      "closed_states_verified": 171,
+      "appendable_states": 0,
+      "all_pass_nodes": 5944,
+      "all_pass_children": 3470715,
+      "old_contour_final_boards": 160,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    },
+    {
+      "case": "F27",
+      "parts": 2481,
+      "paired_valid": true,
+      "type_status": "passed",
+      "new_status": "passed",
+      "type_boards": 317,
+      "new_final_boards": 317,
+      "delta_new_minus_type": 0,
+      "type_net_utilization_percent": 90.17838456513759,
+      "new_net_utilization_percent": 90.17838456513759,
+      "common_initial_boards": 317,
+      "initial_hash_equal": true,
+      "type_seconds": 54.035948,
+      "new_seconds": 54.075449082999995,
+      "type_wall_seconds": 54.076794666000296,
+      "new_wall_seconds": 54.121263,
+      "basic_complete": false,
+      "basic_boards": null,
+      "basic_seconds": 49.823099542,
+      "wide_attempted": false,
+      "wide_complete": false,
+      "wide_interrupted": false,
+      "wide_boards": null,
+      "wide_seconds": null,
+      "selected_candidate_phase": null,
+      "contour_candidate_complete": false,
+      "contour_candidate_boards": null,
+      "best_source": "initial",
+      "closed_states_verified": 224,
+      "appendable_states": 0,
+      "all_pass_nodes": 3170,
+      "all_pass_children": 2229306,
+      "old_contour_final_boards": 317,
+      "old_contour_candidate_complete": false,
+      "type_change_vs_historical": 0
+    }
+  ],
+  "phase_work": [
+    {
+      "case": "F01",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 183,
+          "items_packed": 1017,
+          "closed_states_verified": 183,
+          "appendable_states": 0,
+          "elapsed_seconds": 48.362587999999995,
+          "work_by_role": {
+            "basic": {
+              "calls": 368,
+              "nodes": 2433,
+              "children": 2144384,
+              "validation_interruptions": 1
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F02",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 330,
+          "items_packed": 1776,
+          "closed_states_verified": 330,
+          "appendable_states": 0,
+          "elapsed_seconds": 49.89783625,
+          "work_by_role": {
+            "basic": {
+              "calls": 662,
+              "nodes": 4163,
+              "children": 2505134,
+              "validation_interruptions": 1
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F03",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 175,
+          "boards_completed": 175,
+          "items_packed": 1234,
+          "closed_states_verified": 175,
+          "appendable_states": 0,
+          "elapsed_seconds": 18.588844041,
+          "work_by_role": {
+            "basic": {
+              "calls": 349,
+              "nodes": 2786,
+              "children": 841691,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 12,
+          "items_packed": 48,
+          "closed_states_verified": 12,
+          "appendable_states": 0,
+          "elapsed_seconds": 34.293829333000005,
+          "work_by_role": {
+            "basic": {
+              "calls": 24,
+              "nodes": 125,
+              "children": 50691,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 24,
+              "nodes": 2526,
+              "children": 2545984,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 24,
+              "nodes": 25,
+              "children": 34,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F04",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 219,
+          "boards_completed": 219,
+          "items_packed": 1713,
+          "closed_states_verified": 219,
+          "appendable_states": 0,
+          "elapsed_seconds": 41.144534208,
+          "work_by_role": {
+            "basic": {
+              "calls": 437,
+              "nodes": 3831,
+              "children": 1554423,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 4,
+          "items_packed": 12,
+          "closed_states_verified": 4,
+          "appendable_states": 0,
+          "elapsed_seconds": 10.886084832999998,
+          "work_by_role": {
+            "basic": {
+              "calls": 8,
+              "nodes": 36,
+              "children": 15036,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 8,
+              "nodes": 645,
+              "children": 794423,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 8,
+              "nodes": 8,
+              "children": 55,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F05",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 358,
+          "items_packed": 1857,
+          "closed_states_verified": 358,
+          "appendable_states": 0,
+          "elapsed_seconds": 50.025291792,
+          "work_by_role": {
+            "basic": {
+              "calls": 718,
+              "nodes": 4406,
+              "children": 2654420,
+              "validation_interruptions": 1
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F06",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 185,
+          "items_packed": 1099,
+          "closed_states_verified": 185,
+          "appendable_states": 0,
+          "elapsed_seconds": 49.677181084000004,
+          "work_by_role": {
+            "basic": {
+              "calls": 372,
+              "nodes": 2576,
+              "children": 2146385,
+              "validation_interruptions": 1
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F07",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 178,
+          "items_packed": 1077,
+          "closed_states_verified": 178,
+          "appendable_states": 0,
+          "elapsed_seconds": 50.668950792,
+          "work_by_role": {
+            "basic": {
+              "calls": 358,
+              "nodes": 2512,
+              "children": 2319470,
+              "validation_interruptions": 1
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F08",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 199,
+          "boards_completed": 199,
+          "items_packed": 1649,
+          "closed_states_verified": 199,
+          "appendable_states": 0,
+          "elapsed_seconds": 45.089639667,
+          "work_by_role": {
+            "basic": {
+              "calls": 397,
+              "nodes": 3642,
+              "children": 1617736,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 3,
+          "items_packed": 8,
+          "closed_states_verified": 3,
+          "appendable_states": 0,
+          "elapsed_seconds": 7.008341582999996,
+          "work_by_role": {
+            "basic": {
+              "calls": 6,
+              "nodes": 24,
+              "children": 12110,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 6,
+              "nodes": 422,
+              "children": 516437,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 6,
+              "nodes": 5,
+              "children": 0,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F09",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 177,
+          "boards_completed": 177,
+          "items_packed": 1244,
+          "closed_states_verified": 177,
+          "appendable_states": 0,
+          "elapsed_seconds": 18.85704175,
+          "work_by_role": {
+            "basic": {
+              "calls": 353,
+              "nodes": 2801,
+              "children": 819198,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 12,
+          "items_packed": 42,
+          "closed_states_verified": 12,
+          "appendable_states": 0,
+          "elapsed_seconds": 34.043766917,
+          "work_by_role": {
+            "basic": {
+              "calls": 24,
+              "nodes": 104,
+              "children": 38724,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 24,
+              "nodes": 2616,
+              "children": 2587100,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 24,
+              "nodes": 27,
+              "children": 252,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F10",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 153,
+          "boards_completed": 153,
+          "items_packed": 1114,
+          "closed_states_verified": 153,
+          "appendable_states": 0,
+          "elapsed_seconds": 16.816369165999998,
+          "work_by_role": {
+            "basic": {
+              "calls": 305,
+              "nodes": 2502,
+              "children": 733354,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 12,
+          "items_packed": 39,
+          "closed_states_verified": 12,
+          "appendable_states": 0,
+          "elapsed_seconds": 36.268738375,
+          "work_by_role": {
+            "basic": {
+              "calls": 24,
+              "nodes": 104,
+              "children": 33853,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 24,
+              "nodes": 2906,
+              "children": 2860054,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 24,
+              "nodes": 29,
+              "children": 118,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F11",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 181,
+          "items_packed": 1135,
+          "closed_states_verified": 181,
+          "appendable_states": 0,
+          "elapsed_seconds": 50.842732082999994,
+          "work_by_role": {
+            "basic": {
+              "calls": 364,
+              "nodes": 2627,
+              "children": 2199821,
+              "validation_interruptions": 1
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F12",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 246,
+          "items_packed": 1359,
+          "closed_states_verified": 246,
+          "appendable_states": 0,
+          "elapsed_seconds": 49.306251375,
+          "work_by_role": {
+            "basic": {
+              "calls": 492,
+              "nodes": 3196,
+              "children": 2273474,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F13",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 98,
+          "boards_completed": 98,
+          "items_packed": 787,
+          "closed_states_verified": 98,
+          "appendable_states": 0,
+          "elapsed_seconds": 15.414881249999999,
+          "work_by_role": {
+            "basic": {
+              "calls": 195,
+              "nodes": 1745,
+              "children": 492261,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 13,
+          "items_packed": 41,
+          "closed_states_verified": 13,
+          "appendable_states": 0,
+          "elapsed_seconds": 38.085832125,
+          "work_by_role": {
+            "basic": {
+              "calls": 26,
+              "nodes": 102,
+              "children": 36136,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 26,
+              "nodes": 4090,
+              "children": 2792573,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 26,
+              "nodes": 33,
+              "children": 91,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F14",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 152,
+          "boards_completed": 152,
+          "items_packed": 989,
+          "closed_states_verified": 152,
+          "appendable_states": 0,
+          "elapsed_seconds": 11.212706707999999,
+          "work_by_role": {
+            "basic": {
+              "calls": 303,
+              "nodes": 2225,
+              "children": 526588,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 14,
+          "items_packed": 48,
+          "closed_states_verified": 14,
+          "appendable_states": 0,
+          "elapsed_seconds": 42.069713666,
+          "work_by_role": {
+            "basic": {
+              "calls": 28,
+              "nodes": 124,
+              "children": 31901,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 28,
+              "nodes": 4329,
+              "children": 3035125,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 28,
+              "nodes": 29,
+              "children": 12,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F15",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 85,
+          "boards_completed": 85,
+          "items_packed": 624,
+          "closed_states_verified": 85,
+          "appendable_states": 0,
+          "elapsed_seconds": 6.205432042,
+          "work_by_role": {
+            "basic": {
+              "calls": 169,
+              "nodes": 1389,
+              "children": 231714,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 16,
+          "items_packed": 63,
+          "closed_states_verified": 16,
+          "appendable_states": 0,
+          "elapsed_seconds": 47.4853745,
+          "work_by_role": {
+            "basic": {
+              "calls": 32,
+              "nodes": 154,
+              "children": 33089,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 32,
+              "nodes": 6941,
+              "children": 3049401,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 32,
+              "nodes": 38,
+              "children": 89,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F16",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 78,
+          "boards_completed": 78,
+          "items_packed": 546,
+          "closed_states_verified": 78,
+          "appendable_states": 0,
+          "elapsed_seconds": 4.008672417,
+          "work_by_role": {
+            "basic": {
+              "calls": 156,
+              "nodes": 1229,
+              "children": 170170,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 17,
+          "items_packed": 63,
+          "closed_states_verified": 17,
+          "appendable_states": 0,
+          "elapsed_seconds": 49.755152208,
+          "work_by_role": {
+            "basic": {
+              "calls": 34,
+              "nodes": 152,
+              "children": 22447,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 34,
+              "nodes": 10306,
+              "children": 2617766,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 34,
+              "nodes": 33,
+              "children": 0,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F17",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 213,
+          "items_packed": 1335,
+          "closed_states_verified": 213,
+          "appendable_states": 0,
+          "elapsed_seconds": 50.700767084000006,
+          "work_by_role": {
+            "basic": {
+              "calls": 426,
+              "nodes": 3099,
+              "children": 2099091,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F18",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 234,
+          "items_packed": 1352,
+          "closed_states_verified": 234,
+          "appendable_states": 0,
+          "elapsed_seconds": 50.676107208999994,
+          "work_by_role": {
+            "basic": {
+              "calls": 470,
+              "nodes": 3203,
+              "children": 2119390,
+              "validation_interruptions": 1
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F19",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 34,
+          "boards_completed": 34,
+          "items_packed": 202,
+          "closed_states_verified": 34,
+          "appendable_states": 0,
+          "elapsed_seconds": 0.561085708,
+          "work_by_role": {
+            "basic": {
+              "calls": 67,
+              "nodes": 461,
+              "children": 30334,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 21,
+          "items_packed": 119,
+          "closed_states_verified": 21,
+          "appendable_states": 0,
+          "elapsed_seconds": 53.402853083,
+          "work_by_role": {
+            "basic": {
+              "calls": 42,
+              "nodes": 258,
+              "children": 16271,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 42,
+              "nodes": 27354,
+              "children": 1884092,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 42,
+              "nodes": 41,
+              "children": 0,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F20",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 28,
+          "boards_completed": 28,
+          "items_packed": 178,
+          "closed_states_verified": 28,
+          "appendable_states": 0,
+          "elapsed_seconds": 0.39006520899999997,
+          "work_by_role": {
+            "basic": {
+              "calls": 55,
+              "nodes": 394,
+              "children": 16951,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 26,
+          "items_packed": 172,
+          "closed_states_verified": 26,
+          "appendable_states": 0,
+          "elapsed_seconds": 53.578674832999994,
+          "work_by_role": {
+            "basic": {
+              "calls": 52,
+              "nodes": 354,
+              "children": 13674,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 52,
+              "nodes": 41378,
+              "children": 1538714,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 52,
+              "nodes": 51,
+              "children": 0,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F21",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 50,
+          "boards_completed": 50,
+          "items_packed": 301,
+          "closed_states_verified": 50,
+          "appendable_states": 0,
+          "elapsed_seconds": 1.0382018750000002,
+          "work_by_role": {
+            "basic": {
+              "calls": 99,
+              "nodes": 693,
+              "children": 54380,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 18,
+          "items_packed": 102,
+          "closed_states_verified": 18,
+          "appendable_states": 0,
+          "elapsed_seconds": 52.882254791,
+          "work_by_role": {
+            "basic": {
+              "calls": 36,
+              "nodes": 219,
+              "children": 16603,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 36,
+              "nodes": 23256,
+              "children": 1837693,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 36,
+              "nodes": 36,
+              "children": 1,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F22",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 105,
+          "boards_completed": 105,
+          "items_packed": 851,
+          "closed_states_verified": 105,
+          "appendable_states": 0,
+          "elapsed_seconds": 11.958628375,
+          "work_by_role": {
+            "basic": {
+              "calls": 209,
+              "nodes": 1860,
+              "children": 457621,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 14,
+          "items_packed": 46,
+          "closed_states_verified": 14,
+          "appendable_states": 0,
+          "elapsed_seconds": 41.483234375,
+          "work_by_role": {
+            "basic": {
+              "calls": 28,
+              "nodes": 114,
+              "children": 33074,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 28,
+              "nodes": 4116,
+              "children": 3129316,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 28,
+              "nodes": 28,
+              "children": 7,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F23",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 1,
+          "boards_completed": 1,
+          "items_packed": 1,
+          "closed_states_verified": 1,
+          "appendable_states": 0,
+          "elapsed_seconds": 8.287499999999962e-05,
+          "work_by_role": {
+            "basic": {
+              "calls": 1,
+              "nodes": 1,
+              "children": 2,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 1,
+          "boards_completed": 1,
+          "items_packed": 1,
+          "closed_states_verified": 1,
+          "appendable_states": 0,
+          "elapsed_seconds": 0.00010166699999999973,
+          "work_by_role": {
+            "basic": {
+              "calls": 1,
+              "nodes": 1,
+              "children": 2,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F24",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 96,
+          "boards_completed": 96,
+          "items_packed": 739,
+          "closed_states_verified": 96,
+          "appendable_states": 0,
+          "elapsed_seconds": 7.576063584,
+          "work_by_role": {
+            "basic": {
+              "calls": 192,
+              "nodes": 1645,
+              "children": 276984,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 16,
+          "items_packed": 52,
+          "closed_states_verified": 16,
+          "appendable_states": 0,
+          "elapsed_seconds": 45.982444209,
+          "work_by_role": {
+            "basic": {
+              "calls": 32,
+              "nodes": 154,
+              "children": 30179,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 32,
+              "nodes": 7267,
+              "children": 2784875,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 32,
+              "nodes": 33,
+              "children": 24,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F25",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 286,
+          "items_packed": 1514,
+          "closed_states_verified": 286,
+          "appendable_states": 0,
+          "elapsed_seconds": 50.158389166,
+          "work_by_role": {
+            "basic": {
+              "calls": 574,
+              "nodes": 3600,
+              "children": 2415256,
+              "validation_interruptions": 1
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F26",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": true,
+          "interrupted": false,
+          "candidate_boards": 159,
+          "boards_completed": 159,
+          "items_packed": 1189,
+          "closed_states_verified": 159,
+          "appendable_states": 0,
+          "elapsed_seconds": 16.501414167,
+          "work_by_role": {
+            "basic": {
+              "calls": 317,
+              "nodes": 2680,
+              "children": 660803,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        },
+        {
+          "phase": "wide",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 12,
+          "items_packed": 38,
+          "closed_states_verified": 12,
+          "appendable_states": 0,
+          "elapsed_seconds": 36.507849375,
+          "work_by_role": {
+            "basic": {
+              "calls": 24,
+              "nodes": 106,
+              "children": 34992,
+              "validation_interruptions": 0
+            },
+            "search": {
+              "calls": 24,
+              "nodes": 3124,
+              "children": 2774617,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 24,
+              "nodes": 34,
+              "children": 303,
+              "validation_interruptions": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "F27",
+      "passes": [
+        {
+          "phase": "basic",
+          "complete": false,
+          "interrupted": true,
+          "candidate_boards": null,
+          "boards_completed": 224,
+          "items_packed": 1354,
+          "closed_states_verified": 224,
+          "appendable_states": 0,
+          "elapsed_seconds": 49.823099542,
+          "work_by_role": {
+            "basic": {
+              "calls": 450,
+              "nodes": 3170,
+              "children": 2229306,
+              "validation_interruptions": 1
+            },
+            "search": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            },
+            "finish": {
+              "calls": 0,
+              "nodes": 0,
+              "children": 0,
+              "validation_interruptions": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "src/inrp/contour_constructor.py": "6e68314209ab4eb6eab11222903f3af0b08febb9928180e88c2760a28f6f87e1",
+    "src/inrp/contour_order.py": "846ec170cb884654c6cf75b74f2d0703e0f1ef176ea6e0293711e97669f2b505",
+    "src/inrp/independent_constructor.py": "c692f8d19950c29db5cc390512e1ee5eff8ba83e133e1c7a927dfd6f7c6d3932",
+    "src/inrp/budget.py": "23ae24fa08c33725abb9d6c09ea3ae9629d1d2bf284aa1f5064412523fbe9439",
+    "tests/test_contour_constructor.py": "3625b63f05593f068375bf6696457882a8831139ceb39f9496c81908863baca9",
+    "tests/test_contour_order.py": "9109d1fffbb19368abdcb08ee0d83bf8ff04d93a505a5c057e45e4daacb42300"
+  },
+  "validation": {
+    "full_suite_passed": 667,
+    "skipped": 3,
+    "closure_witness_regressions_passed": 32,
+    "related_cases_passed": 48,
+    "read_only_review_synthetic_orders": 18,
+    "read_only_review_sealed_states": 60
+  },
+  "limitations": [
+    "Closure is only with respect to the unchanged candidate family, not global optimality.",
+    "Basic completion, optional-wide completion, selected complete contour and final incumbent are different metrics.",
+    "3s caps only optional tree search, not basic construction or finishing.",
+    "All pass and failed-board work is counted; same time cap is not equal realized work.",
+    "Closure plus scheduling is a combined intervention, not isolated causal effects.",
+    "Historical old-contour results are not a fresh concurrent control.",
+    "Single run per arm/task; all27factorycases historically exposed."
+  ]
+}

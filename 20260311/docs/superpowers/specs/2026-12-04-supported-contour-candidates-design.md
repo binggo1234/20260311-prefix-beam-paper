@@ -1,0 +1,9 @@
+# Supported contour candidate traversal
+
+Reduce provably unsupported coordinate pairs in `_actions`, retaining every legal action in the same order. Existing candidates include zero, board size minus item size, and placed right/top edges. A nonzero board-edge coordinate that matches no placed edge cannot satisfy the existing left/bottom support predicate. Remove the standalone board-edge entries; zero and coincident placed edges remain naturally.
+
+Alternatives were changing profits/guide or replacing candidates and dominance with native-style contour insertions. Those change search semantics and would obscure this already diagnosed cost. This first change is only two coordinate-set expressions. It borrows the compact-candidate design direction from PackingSolver 0.1.1397 `src/rectangle/tree_search.cpp::insertions`, but is derived independently from our own support predicates, with no upstream code copied and no equivalence claim to its candidate family.
+
+Keep scope, source identity, rotations, trim/tool geometry, guide, profit, queue sizes, default solver and total deadline unchanged. Risks are dropping zero or coincident wall placements, and fewer budget polls changing the interruption point. Fixed-work outputs must match; timed search may advance further and is reported separately.
+
+The user has opted out of repeated approval questions and authorized autonomous implementation and publishing. Implement in the existing checkout, preserving unrelated edits. Test hand-known root work and an independent small integer-grid geometry oracle first. Then check the two frozen real subproblems with fixed work and the existing 3-second protocol, followed by one old/new complete F15 pair at 60 seconds with 6 seconds reserved. No retries or tuning. Single-board progress is not whole-order material improvement. Raw geometry remains private in QA.

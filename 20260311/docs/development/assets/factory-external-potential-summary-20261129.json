@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-29",
+  "scope": "external exploratory layout-potential probe; no equal-budget method or 27-task win-rate claim",
+  "package_version": "0.1.1397",
+  "runs": 4,
+  "complete_valid_layouts": 2,
+  "strict_new_witnesses": 2,
+  "source_parts_in_valid_layouts": 1363,
+  "frozen_files_unchanged": 2462,
+  "cases": [
+    {
+      "task": "F01",
+      "parts": 2819,
+      "historical_best": 348,
+      "complete": false,
+      "feasible": false,
+      "external_boards": null,
+      "strict_new_witness": false,
+      "native_solve_s": 53.96020616701571,
+      "parent_s": 54.094418541993946,
+      "reason": "no complete layout returned within frozen budget; zero is not a saving result"
+    },
+    {
+      "task": "F15",
+      "parts": 624,
+      "historical_best": 85,
+      "complete": true,
+      "feasible": true,
+      "external_boards": 82,
+      "strict_new_witness": true,
+      "native_solve_s": 53.99603604100412,
+      "parent_s": 54.125599499966484,
+      "delta_boards": -3,
+      "net_utilization_pct": "93.90136416744777498836530961",
+      "nominal_area_mm2": "229210976.3"
+    },
+    {
+      "task": "F24",
+      "parts": 739,
+      "historical_best": 95,
+      "complete": true,
+      "feasible": true,
+      "external_boards": 93,
+      "strict_new_witness": true,
+      "native_solve_s": 53.99680091702612,
+      "parent_s": 54.097620749962516,
+      "delta_boards": -2,
+      "net_utilization_pct": "93.22486132904497287987678188",
+      "nominal_area_mm2": "258085943.5"
+    },
+    {
+      "task": "F25",
+      "parts": 2416,
+      "historical_best": 371,
+      "complete": false,
+      "feasible": false,
+      "external_boards": null,
+      "strict_new_witness": false,
+      "native_solve_s": 53.96877595898695,
+      "parent_s": 54.09221066697501,
+      "reason": "no complete layout returned within frozen budget; zero is not a saving result"
+    }
+  ],
+  "production_default_changed": false,
+  "project_prefix_increment_or_innovation_proven": false,
+  "full27_win_rate_test": false
+}

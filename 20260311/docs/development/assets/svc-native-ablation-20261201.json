@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-01",
+  "order": "F15",
+  "parts": 624,
+  "previously_exposed": true,
+  "native_project": "PackingSolver",
+  "native_version": "0.1.1397",
+  "outer_svc_iterations": 1,
+  "total_seconds": 60,
+  "closing_reserve_seconds": 6,
+  "tree_queue_limit": 128,
+  "maximal_spaces_queue_limit": 16,
+  "auto_backend_and_direction_rules_retained": true,
+  "native_postprocess_retained": true,
+  "frozen_factory_binary_sha256": "98eb26faf2b45979242c72130d50a4e53ab53805fed183d7f93546f314aec601",
+  "current_metadata_safe_binary_sha256": "ada2ecad7fa01737347625c5fc275fd1cd2898faff9e55bf0d500cf3fc6866aa",
+  "fixed_schedule": [
+    {
+      "arm": "A",
+      "mode": "BASE"
+    },
+    {
+      "arm": "B",
+      "mode": "OUTER_OFF"
+    },
+    {
+      "arm": "C",
+      "mode": "GUIDE4"
+    },
+    {
+      "arm": "D",
+      "mode": "GUIDE5"
+    }
+  ],
+  "factory_calls": 4,
+  "no_retries": true,
+  "equal_actual_evaluations": false,
+  "comparison": {
+    "baseline_boards": 82,
+    "baseline_csv_matches_prior82": true,
+    "full_source_valid_runs": 4,
+    "factory_calls": 4,
+    "no_retries": true,
+    "raw_customer_data_public": false
+  },
+  "preregistered_modes_and_result_metadata_offline_verified": true,
+  "results": [
+    {
+      "arm": "A",
+      "mode": "BASE",
+      "boards": 82,
+      "parts": 624,
+      "full": true,
+      "feasible": true,
+      "net_utilization_percent": 93.90136416744778,
+      "first_full_seconds": 22.354311,
+      "worker_wall_seconds": 34.083943500000004,
+      "final_csv_sha256": "92f6b9550b381d38362171aa73d64198cd311d7be735defc2b5c78b6585e030a",
+      "final_source_geometry_verified": true,
+      "trace_policy_and_geometry_verified": true,
+      "original_embedding": {
+        "original_coordinate_geometry_verified": true,
+        "final_board_type_groups_match": true,
+        "no_removed_types_and_per_id_copies_verified": true,
+        "dimension_changed_types": 29,
+        "orientation_restricted_types": 107
+      },
+      "subproblem_calls": 82,
+      "sources": [
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "X",
+          "winning_queue": 128,
+          "boards": 47,
+          "patterns": 47
+        },
+        {
+          "backend": "tree_search",
+          "guide": 4,
+          "direction": "X",
+          "winning_queue": 128,
+          "boards": 21,
+          "patterns": 21
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "Y",
+          "winning_queue": 128,
+          "boards": 9,
+          "patterns": 9
+        },
+        {
+          "backend": "tree_search",
+          "guide": 4,
+          "direction": "Y",
+          "winning_queue": 128,
+          "boards": 3,
+          "patterns": 3
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "X",
+          "winning_queue": 1,
+          "boards": 1,
+          "patterns": 1
+        },
+        {
+          "backend": "maximal_spaces",
+          "guide": null,
+          "direction": null,
+          "winning_queue": 1,
+          "boards": 1,
+          "patterns": 1
+        }
+      ],
+      "unknown_source_boards": 0,
+      "first_pass_profits_equal_internal_area_power_1_1": true
+    },
+    {
+      "arm": "B",
+      "mode": "OUTER_OFF",
+      "boards": 82,
+      "parts": 624,
+      "full": true,
+      "feasible": true,
+      "net_utilization_percent": 93.90136416744778,
+      "first_full_seconds": 20.1918955,
+      "worker_wall_seconds": 32.983218916999995,
+      "final_csv_sha256": "28aafcc7cba602531a1e7009e817ab49802804b05931fa0e9b298210db267100",
+      "final_source_geometry_verified": true,
+      "trace_policy_and_geometry_verified": true,
+      "original_embedding": {
+        "original_coordinate_geometry_verified": true,
+        "final_board_type_groups_match": true,
+        "no_removed_types_and_per_id_copies_verified": true,
+        "dimension_changed_types": 0,
+        "orientation_restricted_types": 0
+      },
+      "subproblem_calls": 82,
+      "sources": [
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "X",
+          "winning_queue": 128,
+          "boards": 48,
+          "patterns": 48
+        },
+        {
+          "backend": "tree_search",
+          "guide": 4,
+          "direction": "X",
+          "winning_queue": 128,
+          "boards": 18,
+          "patterns": 18
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "Y",
+          "winning_queue": 128,
+          "boards": 9,
+          "patterns": 9
+        },
+        {
+          "backend": "tree_search",
+          "guide": 4,
+          "direction": "Y",
+          "winning_queue": 128,
+          "boards": 4,
+          "patterns": 4
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "X",
+          "winning_queue": 1,
+          "boards": 1,
+          "patterns": 1
+        },
+        {
+          "backend": "maximal_spaces",
+          "guide": null,
+          "direction": null,
+          "winning_queue": 1,
+          "boards": 2,
+          "patterns": 2
+        }
+      ],
+      "unknown_source_boards": 0,
+      "first_pass_profits_equal_internal_area_power_1_1": true
+    },
+    {
+      "arm": "C",
+      "mode": "GUIDE4",
+      "boards": 83,
+      "parts": 624,
+      "full": true,
+      "feasible": true,
+      "net_utilization_percent": 92.77002243049057,
+      "first_full_seconds": 17.418193167,
+      "worker_wall_seconds": 31.229503916999988,
+      "final_csv_sha256": "69e0cad2d9a30765f8283d1b90ef16170db842a96da30a04177b862c8739a702",
+      "final_source_geometry_verified": true,
+      "trace_policy_and_geometry_verified": true,
+      "original_embedding": {
+        "original_coordinate_geometry_verified": true,
+        "final_board_type_groups_match": true,
+        "no_removed_types_and_per_id_copies_verified": true,
+        "dimension_changed_types": 29,
+        "orientation_restricted_types": 107
+      },
+      "subproblem_calls": 83,
+      "sources": [
+        {
+          "backend": "tree_search",
+          "guide": 4,
+          "direction": "X",
+          "winning_queue": 128,
+          "boards": 63,
+          "patterns": 63
+        },
+        {
+          "backend": "tree_search",
+          "guide": 4,
+          "direction": "Y",
+          "winning_queue": 128,
+          "boards": 16,
+          "patterns": 16
+        },
+        {
+          "backend": "tree_search",
+          "guide": 4,
+          "direction": "X",
+          "winning_queue": 1,
+          "boards": 4,
+          "patterns": 4
+        }
+      ],
+      "unknown_source_boards": 0,
+      "first_pass_profits_equal_internal_area_power_1_1": true
+    },
+    {
+      "arm": "D",
+      "mode": "GUIDE5",
+      "boards": 82,
+      "parts": 624,
+      "full": true,
+      "feasible": true,
+      "net_utilization_percent": 93.90136416744778,
+      "first_full_seconds": 10.144996041,
+      "worker_wall_seconds": 23.030980791999994,
+      "final_csv_sha256": "4ef057ff776a522808a8c052dabef7a9bf17a0f816660a38a0cd87735b7c5615",
+      "final_source_geometry_verified": true,
+      "trace_policy_and_geometry_verified": true,
+      "original_embedding": {
+        "original_coordinate_geometry_verified": true,
+        "final_board_type_groups_match": true,
+        "no_removed_types_and_per_id_copies_verified": true,
+        "dimension_changed_types": 29,
+        "orientation_restricted_types": 107
+      },
+      "subproblem_calls": 82,
+      "sources": [
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "X",
+          "winning_queue": 128,
+          "boards": 66,
+          "patterns": 66
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "X",
+          "winning_queue": 1,
+          "boards": 2,
+          "patterns": 2
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "Y",
+          "winning_queue": 128,
+          "boards": 12,
+          "patterns": 12
+        },
+        {
+          "backend": "tree_search",
+          "guide": 5,
+          "direction": "Y",
+          "winning_queue": 1,
+          "boards": 1,
+          "patterns": 1
+        },
+        {
+          "backend": "maximal_spaces",
+          "guide": null,
+          "direction": null,
+          "winning_queue": 1,
+          "boards": 1,
+          "patterns": 1
+        }
+      ],
+      "unknown_source_boards": 0,
+      "first_pass_profits_equal_internal_area_power_1_1": true
+    }
+  ],
+  "new_best_board_gain": 0,
+  "guide5_vs_guide4_fewer_boards": 1,
+  "outer_reduction_is_not_all_preprocessing": true,
+  "internal_svc_reductions_retained": true,
+  "guide_control_scope": "SVC single-board main-search guides; internal reduction auxiliary solves retained",
+  "guides4_and5_share_contour_profit_ratio": true,
+  "not_an_on_off_ablation_of_all_profit_guidance": true,
+  "native_guide_formula": {
+    "guide4": "G/P",
+    "guide5": "G/P*n/A"
+  },
+  "joint_outer_off_and_guide5_tested": false,
+  "other_factory_orders_tested": false,
+  "independent_core_modified": false,
+  "factory_snapshot_note": "Factory used frozen v1. After review, metadata serialization, cross-arm audit and default CMake target were fixed without solver reruns; policy-control function bodies and native overlay unchanged.",
+  "customer_dimensions_coordinates_and_type_mapping_published": false
+}

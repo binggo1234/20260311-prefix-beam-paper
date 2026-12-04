@@ -1,0 +1,62 @@
+{
+  "task": "F15",
+  "parts": 624,
+  "controlled_backend": "upstream SVC, one iteration, native tree guide4/X/beam8",
+  "search_nodes_per_board_limit": 256,
+  "reports": [
+    {
+      "boards": 84,
+      "elapsed_seconds": 0.645007959,
+      "feasible": true,
+      "full": true,
+      "items": 624,
+      "mode": "DIRECT",
+      "nodes_per_board_limit": 256,
+      "prefix_completion_calls": 83,
+      "search_nodes_expanded": 6979,
+      "single_board_calls": 83,
+      "svc_iterations_limit": 1,
+      "upstream_framework": "PackingSolver 0.1.1397 SVC",
+      "net_utilization_pct": "91.66561740155616129816613558",
+      "verified": true,
+      "max_prefix_depth": 0
+    },
+    {
+      "boards": 84,
+      "elapsed_seconds": 1.029423375,
+      "feasible": true,
+      "full": true,
+      "items": 624,
+      "mode": "SINGLE",
+      "nodes_per_board_limit": 256,
+      "prefix_completion_calls": 164,
+      "search_nodes_expanded": 12214,
+      "single_board_calls": 82,
+      "svc_iterations_limit": 1,
+      "upstream_framework": "PackingSolver 0.1.1397 SVC",
+      "net_utilization_pct": "91.66561740155616129816613558",
+      "verified": true,
+      "max_prefix_depth": 1
+    },
+    {
+      "boards": 84,
+      "elapsed_seconds": 0.633358167,
+      "feasible": true,
+      "full": true,
+      "items": 624,
+      "mode": "PAIR",
+      "nodes_per_board_limit": 256,
+      "prefix_completion_calls": 168,
+      "search_nodes_expanded": 9485,
+      "single_board_calls": 84,
+      "svc_iterations_limit": 1,
+      "upstream_framework": "PackingSolver 0.1.1397 SVC",
+      "net_utilization_pct": "91.66561740155616129816613558",
+      "verified": true,
+      "max_prefix_depth": 2
+    }
+  ],
+  "default_combination_reference_boards": 82,
+  "upstream_framework_attributed": true,
+  "independent_novelty_established": false
+}

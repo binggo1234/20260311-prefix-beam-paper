@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-01",
+  "order": "F15",
+  "parts": 624,
+  "previously_exposed": true,
+  "factory_orders_tested": 1,
+  "total_limit_seconds_per_mode": 60,
+  "closing_reserve_seconds": 6,
+  "beam_width": 8,
+  "actions_per_state": 8,
+  "nodes_per_board": 256,
+  "only_mechanism_changed": "candidate truncation",
+  "input_sha256": "0c2bfb37a2c151f4263e05686cda4ad2abfc0cca7774f91bec4a1c98e5b021e3",
+  "implementation_sha256": "afea2761ac9b86ec0df98182e9f21127e1c0d508be9e1ebee3a18ad0cd21449e",
+  "same_initial_layout_verified": true,
+  "board_gain": 2,
+  "utilization_gain_percentage_points": 2.1317585442222367,
+  "all_full_and_source_geometry_verified": true,
+  "independent_algorithmic_novelty_established": false,
+  "results": [
+    {
+      "boards": 86,
+      "meta": {
+        "initial_boards": 86,
+        "initial_completed": 3,
+        "beam_nodes": 5063,
+        "beam_complete": true,
+        "beam_interrupted": false,
+        "beam_pruned": false,
+        "beam_attempted": true,
+        "beam_boards_completed": 86,
+        "beam_items_packed": 624,
+        "initial_interrupted": false,
+        "beam_width": 8,
+        "branch_limit": 8,
+        "node_limit": 256,
+        "events": [
+          {
+            "phase": "initial",
+            "boards": 87,
+            "elapsed_s": 0.098199333
+          },
+          {
+            "phase": "initial",
+            "boards": 86,
+            "elapsed_s": 0.20063133300000002
+          }
+        ],
+        "candidate_mode": "area",
+        "beam_candidate_boards": 86,
+        "best_source": "initial",
+        "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+        "area_lower_bound": 80
+      },
+      "full": true,
+      "feasible": true,
+      "net_utilization_percent": 89.53385885733393,
+      "elapsed_seconds": 4.425391791,
+      "order": "F15",
+      "parts": 624,
+      "mode": "area",
+      "worker_wall_seconds": 4.498317166,
+      "source_inventory_and_geometry_verified": true,
+      "final_layout_sha256": "d8704471656a951a6cd381be18adb5a5b4ca0399b5eb1c824848a1e03bd67151",
+      "first_root_selected_types": 2,
+      "mean_root_selected_types": 1.697674418604651,
+      "root_count": 86,
+      "known_reference_boards": 82
+    },
+    {
+      "boards": 84,
+      "meta": {
+        "initial_boards": 86,
+        "initial_completed": 3,
+        "beam_nodes": 5065,
+        "beam_complete": true,
+        "beam_interrupted": false,
+        "beam_pruned": false,
+        "beam_attempted": true,
+        "beam_boards_completed": 84,
+        "beam_items_packed": 624,
+        "initial_interrupted": false,
+        "beam_width": 8,
+        "branch_limit": 8,
+        "node_limit": 256,
+        "events": [
+          {
+            "phase": "initial",
+            "boards": 87,
+            "elapsed_s": 0.092944708
+          },
+          {
+            "phase": "initial",
+            "boards": 86,
+            "elapsed_s": 0.191599083
+          },
+          {
+            "phase": "beam",
+            "boards": 84,
+            "elapsed_s": 5.4257536250000005
+          }
+        ],
+        "candidate_mode": "type",
+        "beam_candidate_boards": 84,
+        "best_source": "beam",
+        "initial_layout_sha256": "3d3a03d7ee1815f7b032d844edda4ebca916e3935746cb0b09c9c5b2348ef68a",
+        "area_lower_bound": 80
+      },
+      "full": true,
+      "feasible": true,
+      "net_utilization_percent": 91.66561740155616,
+      "elapsed_seconds": 5.432409458,
+      "order": "F15",
+      "parts": 624,
+      "mode": "type",
+      "worker_wall_seconds": 5.467476625,
+      "source_inventory_and_geometry_verified": true,
+      "final_layout_sha256": "1330ead8cfea79329b4261b730451c58079df6b16821fdb8d5e350f859b06386",
+      "first_root_selected_types": 8,
+      "mean_root_selected_types": 8.0,
+      "root_count": 84,
+      "known_reference_boards": 82
+    }
+  ]
+}

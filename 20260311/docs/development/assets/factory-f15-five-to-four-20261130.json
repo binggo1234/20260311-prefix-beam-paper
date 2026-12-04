@@ -1,0 +1,30 @@
+{
+  "original_order_parts": 624,
+  "baseline_boards": 85,
+  "fixed_boards": 80,
+  "group_parts": 34,
+  "group_boards": 5,
+  "target_group_boards": 4,
+  "area_in_boards": 3.9349253477536306,
+  "external_complete": true,
+  "native_solve_s": 54.05464383296203,
+  "target_certificate": false,
+  "external_group_boards": 5,
+  "assembled_boards": 85,
+  "assembled_net_util_pct": 90.58719837330256,
+  "solver_reported_bin_bound": 4,
+  "section_bounds": [
+    3.948844710511553,
+    3.9366975306330247
+  ],
+  "local_optimum_known_interval": [
+    4,
+    5
+  ],
+  "method_comparison_run": false,
+  "external_package": "packingsolver 0.1.1397",
+  "external_worker_limit_s": 60,
+  "allow_rotation": true,
+  "trim_mm": 5,
+  "tool_diameter_mm": 6
+}

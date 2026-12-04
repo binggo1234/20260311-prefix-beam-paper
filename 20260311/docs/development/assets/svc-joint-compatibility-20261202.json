@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-02",
+  "order": "F15",
+  "parts": 624,
+  "previously_exposed": true,
+  "mode": "OUTER_OFF_GUIDE5",
+  "trial_kind": "joint compatibility, not single-factor increment",
+  "factory_runs": 1,
+  "cold_start": true,
+  "seed_supplied": false,
+  "total_seconds": 60,
+  "closing_reserve_seconds": 6,
+  "root_reduction": false,
+  "svc_main_guides": [
+    5
+  ],
+  "internal_svc_reductions": true,
+  "auxiliary_reduction_searches_retained": true,
+  "native_postprocess_retained": true,
+  "tree_queue_limit": 128,
+  "maximal_spaces_queue_limit": 16,
+  "native_project": "PackingSolver",
+  "native_version": "0.1.1397",
+  "frozen_binary_sha256": "6d748d9ecc44b011c779d9d54dc3441ce894fbe2d63c1bbd983d6902ab91e16b",
+  "boards": 82,
+  "items": 624,
+  "full": true,
+  "feasible": true,
+  "first_full_seconds": 8.462262584,
+  "worker_wall_seconds": 27.733874125,
+  "net_utilization_percent": 93.90136416744778,
+  "acceptance_passed": true,
+  "final_source_geometry_verified": true,
+  "policy_and_trace_verified": true,
+  "original_embedding": {
+    "original_coordinate_geometry_verified": true,
+    "final_board_type_groups_match": true,
+    "no_removed_types_and_per_id_copies_verified": true,
+    "dimension_changed_types": 0,
+    "orientation_restricted_types": 0
+  },
+  "final_csv_sha256": "e9ed3bb253abda419eaa1b026215079d5a4f652f0c5a4ef8f62eeb19bf8e505f",
+  "single_board_calls": 82,
+  "sources": [
+    {
+      "backend": "tree_search",
+      "guide": 5,
+      "direction": "X",
+      "winning_queue": 128,
+      "boards": 65,
+      "patterns": 65
+    },
+    {
+      "backend": "tree_search",
+      "guide": 5,
+      "direction": "X",
+      "winning_queue": 1,
+      "boards": 1,
+      "patterns": 1
+    },
+    {
+      "backend": "tree_search",
+      "guide": 5,
+      "direction": "Y",
+      "winning_queue": 128,
+      "boards": 14,
+      "patterns": 14
+    },
+    {
+      "backend": "maximal_spaces",
+      "guide": null,
+      "direction": null,
+      "winning_queue": 16,
+      "boards": 1,
+      "patterns": 1
+    },
+    {
+      "backend": "maximal_spaces",
+      "guide": null,
+      "direction": null,
+      "winning_queue": 1,
+      "boards": 1,
+      "patterns": 1
+    }
+  ],
+  "unknown_source_boards": 0,
+  "historical_reference_boards": {
+    "BASE": 82,
+    "OUTER_OFF": 82,
+    "GUIDE4": 83,
+    "GUIDE5": 82
+  },
+  "historical_references_not_rerun": true,
+  "new_best_board_gain": 0,
+  "independent_core_modified": false,
+  "other_factory_orders_tested": false,
+  "whole_program_preprocessing_disabled": false,
+  "source_file_dependency_pruning_implemented": false,
+  "test_suite": {
+    "passed": 617,
+    "skipped": 3
+  },
+  "native_ctest_targets": 2,
+  "customer_dimensions_coordinates_and_identity_mapping_published": false
+}

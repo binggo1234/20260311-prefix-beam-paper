@@ -1,0 +1,35 @@
+{
+  "package": "packingsolver 0.1.1397",
+  "synthetic_cases": [
+    {
+      "case": "fill_remainder",
+      "expected_boards": 1,
+      "boards": 1,
+      "occupied_board_charged_externally": true,
+      "merged_geometry_valid": true
+    },
+    {
+      "case": "new_board_required",
+      "expected_boards": 2,
+      "boards": 2,
+      "occupied_board_charged_externally": true,
+      "merged_geometry_valid": true
+    },
+    {
+      "case": "unused_frozen_board_counts",
+      "expected_boards": 2,
+      "boards": 2,
+      "occupied_board_charged_externally": true,
+      "merged_geometry_valid": true
+    },
+    {
+      "case": "rotation_required",
+      "expected_boards": 1,
+      "boards": 1,
+      "occupied_board_charged_externally": true,
+      "merged_geometry_valid": true
+    }
+  ],
+  "factory_runs": 0,
+  "prefix_method_gain_verified": false
+}
